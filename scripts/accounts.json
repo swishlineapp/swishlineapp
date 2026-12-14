@@ -1,7 +1,7 @@
 {
-  "enabled": false,
+  "enabled": true,
   "supabase_url": "https://rboqnixphtvodjlzqsng.supabase.co",
   "supabase_anon_key": "sb_publishable_nyokjwwt1JSB5PXSmQrQgw_4LsJTkBi",
-  "controller": "",
+  "controller": "the owner",
   "contact": "swishlineapp@gmail.com"
 }
