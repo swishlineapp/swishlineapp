@@ -182,8 +182,8 @@
   function matrix() {
     $("matrix").innerHTML = Object.entries(MARKETS).map(([k, v]) => {
       const l = defLine(k), x = vals(k);
-      const cells = [5, 10, 20, 0].map(n => { const hn = hits(x, l, n); return `<td><span class="rate ${cls(hn)}">${hn[0]}/${hn[1]}</span></td>`; }).join("");
-      return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono">${k in YESNO ? "YES" : "o" + l}</td>${cells}</tr>`;
+      const cells = [5, 10, 20, 0].map(n => { const hn = hits(x, l, n); return `<td class="c"><span class="rate ${cls(hn)}">${hn[0]}/${hn[1]}</span></td>`; }).join("");
+      return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono c">${k in YESNO ? "YES" : "o" + l}</td>${cells}</tr>`;
     }).join("");
   }
   $("matrix").addEventListener("click", e => {

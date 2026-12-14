@@ -391,7 +391,7 @@ def player_page(pl, model):
     ww_html = f"""<section>
   {sec('With / without')}
   <p class="intro muted">{E(pl['name'].split(' ')[-1])}'s averages when a key teammate played → when he didn't. Small samples, so treat with care.</p>
-  <div class="box flush tw"><table class="tbl">
+  <div class="box flush tw"><table class="tbl num">
     <thead><tr><th>When this teammate sat</th><th class="c">MIN</th><th class="c">PTS</th><th class="c hs">REB</th><th class="c hs">AST</th><th class="c">PRA</th></tr></thead>
     <tbody>{ww_rows}</tbody></table></div>
 </section>""" if ww else ""
@@ -421,8 +421,8 @@ def player_page(pl, model):
     <div class="chart" id="chart"></div>
     <p class="note" id="cnote">Last 20 games, oldest on the left. Green = cleared the line.</p>
   </div>
-  <div class="box flush tw" style="margin-top:14px"><table class="tbl">
-    <thead><tr><th>Market</th><th>Line</th><th class="c">L5</th><th class="c">L10</th><th class="c">L20</th><th class="c">Season</th></tr></thead>
+  <div class="box flush tw" style="margin-top:14px"><table class="tbl num mx">
+    <thead><tr><th>Market</th><th class="c">Line</th><th class="c">L5</th><th class="c">L10</th><th class="c">L20</th><th class="c">Season</th></tr></thead>
     <tbody id="matrix"></tbody></table></div>
 </section>
 
@@ -430,7 +430,7 @@ def player_page(pl, model):
 
 <section>
   {sec('Game log')}
-  <div class="box flush tw"><table class="tbl">
+  <div class="box flush tw"><table class="tbl num glog">
     <thead><tr><th>Date</th><th>Opponent</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c">3PM</th><th class="c">PRA</th></tr></thead>
     <tbody>{rows}</tbody></table></div>
 </section>
@@ -470,7 +470,7 @@ def game_page(g, model):
             <td class="c">{l10(p, 'min')}</td><td class="c"><b>{l10(p, 'pts')}</b></td><td class="c">{l10(p, 'reb')}</td>
             <td class="c">{l10(p, 'ast')}</td><td class="c hs">{l10(p, 'fg3m')}</td></tr>""" for p in pls[:9])
         return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), '<span class="muted small">Last 10 avg</span>')}
-          <div class="box flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th></tr></thead>
+          <div class="box flush tw"><table class="tbl num"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th></tr></thead>
           <tbody>{rows or '<tr><td colspan="6" class="muted">No data yet</td></tr>'}</tbody></table></div></div>"""
 
     h2h = [x for x in model["results"] if {x["home"], x["away"]} == {g["home"], g["away"]}]
@@ -513,7 +513,7 @@ def final_page(x, model):
             <td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for p, e in rows)
         top = max(rows, key=lambda pe: pe[1]["pts"], default=None)
         return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), (f'<span class="muted small">Top scorer: {E(top[0]["name"])}, {top[1]["pts"]}</span>' if top else ''))}
-          <div class="box flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th>
+          <div class="box flush tw"><table class="tbl num"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th>
           <th class="c hs">3PM</th><th class="c hs">STL</th><th class="c hs">BLK</th><th class="c">PRA</th></tr></thead>
           <tbody>{body or '<tr><td colspan="9" class="muted">No box score available.</td></tr>'}</tbody></table></div></div>"""
 
@@ -584,7 +584,7 @@ def teams_page(model):
               <td class="c"><b>{st['w']}</b></td><td class="c">{st['l']}</td><td class="c hs">{('%.3f' % st['pct']).lstrip('0')}</td>
               <td class="c hs">{'–' if gb == 0 else ('%g' % gb)}</td><td class="c hs">{st['l10']}-{st['l10n'] - st['l10']}</td>
               <td class="c">{E(st['streak'])}</td><td class="c hs {'pos' if st['net'] > 0 else 'neg' if st['net'] < 0 else ''}">{'+' if st['net'] > 0 else ''}{st['net']}</td></tr>"""
-        blocks.append(f"""<div>{sec(conf + 'ern Conference')}<div class="box flush tw"><table class="tbl stand">
+        blocks.append(f"""<div>{sec(conf + 'ern Conference')}<div class="box flush tw"><table class="tbl num stand">
           <thead><tr><th class="c">#</th><th>Team</th><th class="c">W</th><th class="c">L</th><th class="c hs">PCT</th><th class="c hs">GB</th><th class="c hs">L10</th><th class="c">STRK</th><th class="c hs">NET</th></tr></thead>
           <tbody>{rows}</tbody></table></div></div>""")
     body = f"""
@@ -658,7 +658,7 @@ def team_page(t, model):
 {tr_html}
 <section>
   {sec('Roster', '<span class="muted small">Season averages</span>')}
-  <div class="box flush tw"><table class="tbl">
+  <div class="box flush tw"><table class="tbl num">
     <thead><tr><th>Player</th><th class="c">GP</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th><th class="c hs">PRA</th></tr></thead>
     <tbody>{rows or '<tr><td colspan="8" class="muted">No data yet</td></tr>'}</tbody></table></div>
 </section>

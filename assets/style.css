@@ -347,3 +347,22 @@ body > main{flex:1 0 auto;width:100%}
 a.h2h:hover b{color:var(--violet-ink)}
 a.tk.done:hover{background:var(--soft)}
 .mhead.final .at{font-family:"DM Sans",system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.01em}
+
+/* number tables: fixed, equal columns so stacked tables line up */
+.tbl.num{table-layout:fixed;width:100%}
+.tbl.num th:first-child{width:30%}
+.tbl.num.mx th:first-child{width:24%}
+.tbl.num.glog th:first-child{width:11%}
+.tbl.num.glog th:nth-child(2){width:15%}
+.tbl.num.stand th:first-child{width:6%}
+.tbl.num.stand th:nth-child(2){width:32%}
+.tbl.num td:first-child{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:720px){
+  .tbl.num th:first-child{width:38%}
+  .tbl.num.stand th:nth-child(2){width:40%}
+}
+.chart{min-width:0}
+.chart .col{flex:1 1 0;min-width:0}
+@media (max-width:560px){.chart{gap:3px}.chart .o{font-size:9px}}
+.stack{grid-template-columns:minmax(0,1fr)}
+.sec-h{flex-wrap:wrap;row-gap:4px}
