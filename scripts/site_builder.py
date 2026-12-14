@@ -100,7 +100,7 @@ def bio_html(bio):
     if bio.get("country"):
         facts.append(("Country", str(bio["country"])))
     if bio.get("college"):
-        facts.append(("College", str(bio["college"])))
+        facts.append(("College / Club", str(bio["college"])))
     if bio.get("draft_year"):
         d = str(bio["draft_year"])
         if bio.get("draft_round") and bio.get("draft_number"):
