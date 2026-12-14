@@ -70,7 +70,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.02em;display:flex;align-items
 
 /* ---------- scores ticker ---------- */
 .ticker{background:var(--card);border-bottom:1px solid var(--line)}
-.tk-in{display:flex;overflow-x:auto;scrollbar-width:none}
+.tk-in{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tk-track{display:flex;width:max-content;will-change:transform}
+.tk-in.static{overflow-x:auto;scrollbar-width:none;touch-action:auto}
+.tk-in.static .tk-track{will-change:auto}
+.tk-sep.tn{color:var(--violet-ink)}
 .tk-in::-webkit-scrollbar{display:none}
 .tk-sep{display:flex;align-items:center;padding:0 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);border-left:1px solid var(--line);white-space:nowrap}
 .tk-sep.first{border-left:0;padding-left:0;color:var(--violet-ink)}
@@ -324,3 +328,11 @@ section{margin-top:40px}
 .res:first-child{border-top:0}
 .res .ro{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .res b{text-align:right}
+
+/* ---------- page frame: footer stays at the bottom, no sideways jump on short pages ---------- */
+html{scrollbar-gutter:stable;background:var(--bg)}
+body{min-height:100vh;display:flex;flex-direction:column}
+body > main{flex:1 0 auto;width:100%}
+.prose{max-width:780px;margin:34px 0 10px}
+.nf{margin:34px auto 10px}
+.ticker .tk-in{max-width:none}

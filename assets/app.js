@@ -78,6 +78,54 @@
     });
   });
 
+  /* ---- games bar: scrolls by itself, stops while you hover, focus or drag it ---- */
+  (function () {
+    const box = document.querySelector(".tk-in"), track = box && box.querySelector(".tk-track");
+    if (!track) return;
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || track.scrollWidth <= box.clientWidth + 4) { box.classList.add("static"); return; }
+    const orig = [...track.children];
+    orig.forEach(n => {
+      const c = n.cloneNode(true);
+      c.classList.remove("first");
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a").forEach(a => a.tabIndex = -1);
+      if (c.tagName === "A") c.tabIndex = -1;
+      track.appendChild(c);
+    });
+    const firstClone = track.children[orig.length];
+    let loop = 0, pos = 0, hover = false, holdUntil = 0, last = performance.now(), drag = null;
+    const measure = () => { loop = firstClone.offsetLeft - orig[0].offsetLeft; };
+    measure(); addEventListener("resize", measure);
+    const SPEED = 30; // pixels per second
+    function frame(t) {
+      const dt = Math.min(t - last, 100) / 1000; last = t;
+      if (!hover && !drag && t > holdUntil) pos += SPEED * dt;
+      if (loop > 0) { pos %= loop; if (pos < 0) pos += loop; }
+      track.style.transform = "translate3d(" + (-pos).toFixed(2) + "px,0,0)";
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    box.addEventListener("mouseenter", () => { hover = true; });
+    box.addEventListener("mouseleave", () => { hover = false; });
+    box.addEventListener("focusin", () => { hover = true; });
+    box.addEventListener("focusout", () => { hover = false; });
+    box.addEventListener("pointerdown", e => { drag = { x: e.clientX, pos, moved: false }; });
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 5) drag.moved = true;
+      if (drag.moved) pos = drag.pos - dx;
+    });
+    const end = () => {
+      if (!drag) return;
+      if (drag.moved) box.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+      drag = null; holdUntil = performance.now() + 2500;
+    };
+    addEventListener("pointerup", end); addEventListener("pointercancel", end);
+    box.addEventListener("dragstart", e => e.preventDefault());
+  })();
+
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
   const showPane = t => {

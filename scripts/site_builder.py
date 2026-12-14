@@ -176,7 +176,7 @@ def ticker(model, depth):
           <span class="tk-r {'' if aw else 'w'}">{badge(x['home'])}<b>{x['home_pts']}</b></span></div>"""
     if finals:
         finals = '<span class="tk-sep">Last night</span>' + finals
-    return f"""<div class="ticker"><div class="wrap tk-in"><span class="tk-sep first">Tonight</span>{chips or '<span class="muted small">No games tonight</span>'}{finals}</div></div>"""
+    return f"""<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span>{chips or '<span class="muted small tk-none">No games tonight</span>'}{finals}</div></div></div>"""
 
 
 def page(title, body, description, model, depth=0, active="", root=None):
@@ -230,7 +230,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="{root}" aria-label="Swishline home">{logo(root, True)}</a>
-    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">18+</span></p>
+    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
     <div class="foot-links">
       <a href="{root}about/">About</a>
       <a href="{root}privacy/">Privacy</a>
@@ -647,7 +647,7 @@ ABOUT = """
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
 <h2>What Swishline is not</h2>
-<p>Swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose. You must be 18 or older.</p>
+<p>Swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
 <h2>Contact</h2>
 <p>Questions, corrections or ideas: <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a> or <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">@swishlineapp</a> on X.</p>
 """
@@ -673,7 +673,7 @@ PRIVACY = """
 RESPONSIBLE = """
 <div class="eyebrow">Play responsibly</div>
 <h1>Betting should stay fun.</h1>
-<p>Swishline shows statistics. It doesn't take bets and doesn't tell you what to bet. Past hit rates don't guarantee anything about tonight. Betting is only for adults (18+).</p>
+<p>Swishline shows statistics. It doesn't take bets and doesn't tell you what to bet. Past hit rates don't guarantee anything about tonight. In Belgium you must be 21 or older to gamble, including sports betting. Elsewhere, check your country's legal age.</p>
 <h2>Keep it under control</h2>
 <ul>
 <li>Set a budget before you start, and never chase losses.</li>
