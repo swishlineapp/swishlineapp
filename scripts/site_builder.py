@@ -183,7 +183,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
-        for key, href, label in (("today", "", "Tonight"), ("trends", "trends/", "Trends")))
+        for key, href, label in (("today", "", "Tonight"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams")))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -401,7 +401,7 @@ def player_page(pl, model):
 <section class="phead" style="--tc:{color(team)}">
   {avatar(pl['name'], team, 'xl', pl.get('num'))}
   <div class="pinfo">
-    <div class="eyebrow">{E(model['team_names'].get(team, team))}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
+    <div class="eyebrow">{team_a(model, team, '../../')}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
     <h1>{E(pl['name'])}</h1>
     {('<div class="injline">' + inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret')) + ' <span class="muted small">on the latest injury report</span></div>') if pl.get('inj') else ''}
     {next_html}
@@ -469,7 +469,7 @@ def game_page(g, model):
             <td><div class="pcell">{avatar(p['name'], team, 'sm', p.get('num'))}<a href="../../players/{links[p['id']]}/">{E(p['name'])}</a></div></td>
             <td class="c">{l10(p, 'min')}</td><td class="c"><b>{l10(p, 'pts')}</b></td><td class="c">{l10(p, 'reb')}</td>
             <td class="c">{l10(p, 'ast')}</td><td class="c hs">{l10(p, 'fg3m')}</td></tr>""" for p in pls[:9])
-        return f"""<div>{sec(badge(team) + ' ' + E(model['team_names'].get(team, team)), '<span class="muted small">Last 10 avg</span>')}
+        return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), '<span class="muted small">Last 10 avg</span>')}
           <div class="box flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th></tr></thead>
           <tbody>{rows or '<tr><td colspan="6" class="muted">No data yet</td></tr>'}</tbody></table></div></div>"""
 
@@ -481,9 +481,9 @@ def game_page(g, model):
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(g['away'])} @ {E(g['home'])}</div>
 <section class="mhead">
-  <div class="mteam" style="--tc:{color(g['away'])}">{badge(g['away'], 'xl')}<b>{E(g['away_name'])}</b><span>{E(g.get('away_rec', ''))}</span>{form_html(model, g['away'])}</div>
+  <div class="mteam" style="--tc:{color(g['away'])}">{badge(g['away'], 'xl')}<b>{team_a(model, g['away'], '../../')}</b><span>{E(g.get('away_rec', ''))}</span>{form_html(model, g['away'])}</div>
   <div class="mmid"><span class="at">@</span>{tip(g['time'])}</div>
-  <div class="mteam" style="--tc:{color(g['home'])}">{badge(g['home'], 'xl')}<b>{E(g['home_name'])}</b><span>{E(g.get('home_rec', ''))}</span>{form_html(model, g['home'])}</div>
+  <div class="mteam" style="--tc:{color(g['home'])}">{badge(g['home'], 'xl')}<b>{team_a(model, g['home'], '../../')}</b><span>{E(g.get('home_rec', ''))}</span>{form_html(model, g['home'])}</div>
 </section>
 <section>{sec('Trends in this game')}{trends_table(trends, links, 2)}</section>
 {injury_report(g, model)}
@@ -492,6 +492,146 @@ def game_page(g, model):
 """
     return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · Swishline", body,
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
+
+
+# --------------------------------------------------------------------- teams
+def team_a(model, team, root):
+    ti = model.get("team_info", {}).get(team)
+    name = E(model["team_names"].get(team, team))
+    return f'<a class="tlink" href="{root}teams/{ti["slug"]}/">{name}</a>' if ti else name
+
+
+def team_stats(model, team):
+    games = [x for x in model["results"] if team in (x["home"], x["away"])]
+    out = {"w": 0, "l": 0, "hw": 0, "hl": 0, "aw": 0, "al": 0, "pf": 0, "pa": 0, "games": games}
+    for x in games:
+        home = x["home"] == team
+        mine, theirs = (x["home_pts"], x["away_pts"]) if home else (x["away_pts"], x["home_pts"])
+        won = mine > theirs
+        out["w" if won else "l"] += 1
+        out[("h" if home else "a") + ("w" if won else "l")] += 1
+        out["pf"] += mine
+        out["pa"] += theirs
+    n = len(games) or 1
+    out["ppg"], out["opp"] = round(out["pf"] / n, 1), round(out["pa"] / n, 1)
+    out["net"] = round(out["ppg"] - out["opp"], 1)
+    out["gp"] = len(games)
+    out["pct"] = out["w"] / len(games) if games else 0
+    l10 = games[:10]
+    out["l10"] = sum(1 for x in l10 if (x["home_pts"] > x["away_pts"]) == (x["home"] == team))
+    out["l10n"] = len(l10)
+    stk, kind = 0, None
+    for x in games:
+        won = (x["home_pts"] > x["away_pts"]) == (x["home"] == team)
+        if kind is None:
+            kind = won
+        if won != kind:
+            break
+        stk += 1
+    out["streak"] = f"{'W' if kind else 'L'}{stk}" if games else ""
+    return out
+
+
+def teams_page(model):
+    info = model.get("team_info", {})
+    blocks = []
+    for conf in ("East", "West"):
+        teams = [t for t in info.values() if t["conf"] == conf]
+        rows_data = sorted(((t, team_stats(model, t["abbr"])) for t in teams), key=lambda ts: (-ts[1]["pct"], -ts[1]["w"], -ts[1]["net"]))
+        lead = rows_data[0][1] if rows_data else None
+        rows = ""
+        for i, (t, st) in enumerate(rows_data, 1):
+            gb = ((lead["w"] - st["w"]) + (st["l"] - lead["l"])) / 2 if lead else 0
+            rows += f"""<tr onclick="location.href='{t['slug']}/'"><td class="c muted">{i}</td>
+              <td><div class="pcell">{badge(t['abbr'])}<a href="{t['slug']}/">{E(t['name'])}</a></div></td>
+              <td class="c"><b>{st['w']}</b></td><td class="c">{st['l']}</td><td class="c hs">{('%.3f' % st['pct']).lstrip('0')}</td>
+              <td class="c hs">{'–' if gb == 0 else ('%g' % gb)}</td><td class="c hs">{st['l10']}-{st['l10n'] - st['l10']}</td>
+              <td class="c">{E(st['streak'])}</td><td class="c hs {'pos' if st['net'] > 0 else 'neg' if st['net'] < 0 else ''}">{'+' if st['net'] > 0 else ''}{st['net']}</td></tr>"""
+        blocks.append(f"""<div>{sec(conf + 'ern Conference')}<div class="box flush tw"><table class="tbl stand">
+          <thead><tr><th class="c">#</th><th>Team</th><th class="c">W</th><th class="c">L</th><th class="c hs">PCT</th><th class="c hs">GB</th><th class="c hs">L10</th><th class="c">STRK</th><th class="c hs">NET</th></tr></thead>
+          <tbody>{rows}</tbody></table></div></div>""")
+    body = f"""
+<section class="pagehead"><div class="eyebrow">{E(str(model['season']))}-{str(model['season'] + 1)[2:]} season</div><h1>Teams</h1>
+<p class="muted">Standings by conference. Pick a team for its roster, form, injuries and results. NET is average points scored minus allowed.</p></section>
+<section class="stack">{''.join(blocks)}</section>
+<p class="note">Updated {tip(model['updated'], 'full')}. Regular season and NBA Cup group games.</p>
+"""
+    return page("NBA teams & standings · Swishline", body, "NBA standings with team pages: rosters, form, injuries and results.", model, 1, "teams")
+
+
+def team_page(t, model):
+    team, links = t["abbr"], model["links"]
+    st = team_stats(model, team)
+    nxt = model["next_game"].get(t["id"])
+    next_html = ""
+    if nxt:
+        next_html = f'<a class="next" href="../../games/{nxt["slug"]}/">Next: {"vs" if nxt["home"] else "@"} {badge(nxt["opp"])} {tip(nxt["time"])} →</a>'
+    tiles = "".join(f'<div class="tile"><span>{lbl}</span><b>{val}</b></div>' for lbl, val in (
+        ("RECORD", f"{st['w']}-{st['l']}"), ("HOME", f"{st['hw']}-{st['hl']}"), ("AWAY", f"{st['aw']}-{st['al']}"),
+        ("LAST 10", f"{st['l10']}-{st['l10n'] - st['l10']}"), ("PTS", st["ppg"]), ("OPP PTS", st["opp"]),
+        ("NET", f"{'+' if st['net'] > 0 else ''}{st['net']}")))
+
+    roster = [p for p in model["players"].values() if p["team"] == team]
+
+    def a(p, k, n=None):
+        log = p["log"][:n] if n else p["log"]
+        vals = [e["pts"] + e["reb"] + e["ast"] for e in log] if k == "pra" else [e[k] for e in log]
+        return round(sum(vals) / len(vals), 1) if vals else 0
+    roster.sort(key=lambda p: (-a(p, "min", 10) if len(p["log"]) >= 3 else 0, -len(p["log"])))
+    rows = "".join(f"""<tr onclick="location.href='../../players/{links[p['id']]}/'">
+        <td><div class="pcell">{avatar(p['name'], team, 'sm', p.get('num'))}<div><a href="../../players/{links[p['id']]}/">{E(p['name'])}</a> {inj_pill((p.get('inj') or {}).get('status'))}<small>{E(p.get('pos') or '')}</small></div></div></td>
+        <td class="c">{len(p['log'])}</td><td class="c">{a(p, 'min')}</td><td class="c"><b>{a(p, 'pts')}</b></td>
+        <td class="c">{a(p, 'reb')}</td><td class="c">{a(p, 'ast')}</td><td class="c hs">{a(p, 'fg3m')}</td><td class="c hs">{a(p, 'pra')}</td></tr>""" for p in roster)
+
+    res = ""
+    for x in st["games"][:12]:
+        home = x["home"] == team
+        opp = x["away"] if home else x["home"]
+        mine, theirs = (x["home_pts"], x["away_pts"]) if home else (x["away_pts"], x["home_pts"])
+        won = mine > theirs
+        ot = model.get("team_info", {}).get(opp)
+        opp_html = f'<a href="../{ot["slug"]}/">{badge(opp)}</a>' if ot else badge(opp)
+        res += f"""<div class="res"><span class="muted">{E(x['date'][5:].replace('-', '/'))}</span>
+          <span class="ro">{'vs' if home else '@'} {opp_html}</span><span class="wl {'w' if won else 'l'}">{'W' if won else 'L'}</span><b>{mine}–{theirs}</b></div>"""
+    res = res or '<div class="empty">No games yet.</div>'
+
+    trends = [x for x in model["trends"] if x["team"] == team]
+    near = [x for x in model.get("near", []) if x["team"] == team]
+    tr_html = ""
+    if trends or near:
+        tr_html = f"<section>{sec('Trends tonight')}{trends_table(trends + near, links, 2)}</section>"
+
+    hurt = [p for p in roster if p.get("inj")]
+    inj_html = "".join(f"""<a class="irow" href="../../players/{links[p['id']]}/">{avatar(p['name'], team, 'sm', p.get('num'))}
+        <b>{E(p['name'])}</b>{inj_pill(p['inj'].get('status'), p['inj'].get('ret'))}</a>""" for p in hurt) \
+        or '<div class="muted small">No players on the injury report.</div>'
+
+    body = f"""
+<div class="crumbs"><a href="../">Teams</a> / {E(t['name'])}</div>
+<section class="phead" style="--tc:{color(team)}">
+  {badge(team, 'xl')}
+  <div class="pinfo">
+    <div class="eyebrow">{E(t['conf'])}ern Conference · {E(t['div'])} division</div>
+    <h1>{E(t['name'])}</h1>
+    <div class="trow">{form_html(model, team)}<span class="muted small">Last 5</span></div>
+    {next_html}
+  </div>
+</section>
+<div class="tiles">{tiles}</div>
+{tr_html}
+<section>
+  {sec('Roster', '<span class="muted small">Season averages</span>')}
+  <div class="box flush tw"><table class="tbl">
+    <thead><tr><th>Player</th><th class="c">GP</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th><th class="c hs">PRA</th></tr></thead>
+    <tbody>{rows or '<tr><td colspan="8" class="muted">No data yet</td></tr>'}</tbody></table></div>
+</section>
+<section class="two">
+  <div>{sec('Injury report')}<div class="box ibox">{inj_html}</div></div>
+  <div>{sec('Recent results')}<div class="box">{res}</div></div>
+</section>
+"""
+    return page(f"{t['name']} roster, stats, injuries & results · Swishline", body,
+                f"{t['name']} record, form, roster averages, injury report and recent results.", model, 2, "teams")
 
 
 # -------------------------------------------------------------- static pages
@@ -561,7 +701,7 @@ def not_found_page(model):
 
 # --------------------------------------------------------------------- write
 def write_site(model, root: Path):
-    for folder in ("players", "games", "trends", "data/p", "about", "privacy", "responsible-gambling"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "about", "privacy", "responsible-gambling"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -573,12 +713,15 @@ def write_site(model, root: Path):
 
     w(root / "index.html", home_page(model))
     w(root / "trends" / "index.html", trends_page(model))
+    w(root / "teams" / "index.html", teams_page(model))
+    for t in model.get("team_info", {}).values():
+        w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What Swishline is and where its data comes from.", ABOUT))
     w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", PRIVACY))
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://swishline.app/"
-    urls = ["", "trends/", "about/", "privacy/", "responsible-gambling/"] + \
+    urls = ["", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + [f"games/{g['slug']}/" for g in model["games"]]
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")

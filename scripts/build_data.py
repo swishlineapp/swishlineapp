@@ -327,6 +327,13 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
     # an abbreviation. Current franchises have the lowest ids, so let them win.
     names = {t.get("abbreviation", ""): t.get("full_name") or t.get("abbreviation", "")
              for t in sorted(teams, key=lambda t: t.get("id") or 0, reverse=True)}
+    team_info = {}
+    for t in sorted(teams, key=lambda t: t.get("id") or 0, reverse=True):
+        ab = t.get("abbreviation", "")
+        if ab and (t.get("conference") or "").strip() and (t.get("division") or "").strip():
+            team_info[ab] = {"id": t.get("id"), "abbr": ab, "name": t.get("full_name") or ab,
+                             "city": t.get("city", ""), "conf": t.get("conference", ""),
+                             "div": t.get("division", ""), "slug": slugify(t.get("full_name") or ab)}
     players, seen, games_seen = {}, set(), {}
 
     for r in rows:
@@ -572,6 +579,7 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
         "results": results,
         "next_game": next_game,
         "team_names": names,
+        "team_info": {ab: ti for ab, ti in team_info.items() if ab in record or any(p["team"] == ab for p in players.values())},
     }
 
 
