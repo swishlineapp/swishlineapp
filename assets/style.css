@@ -404,3 +404,18 @@ a.tk.done:hover{background:var(--soft)}
 .grow b{font-size:16px;font-weight:800}
 .grow.l .gn,.grow.l b{color:var(--muted);font-weight:500}
 .grow:not(.w):not(.l) b{font-size:13px;color:var(--muted);font-weight:600}
+
+/* ---------- live scores ---------- */
+.lv{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--muted)}
+.lv.on{color:#e0283c}
+.lv i{width:7px;height:7px;border-radius:50%;background:#e0283c;animation:lvp 1.6s ease-in-out infinite}
+@keyframes lvp{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.lv i{animation:none}}
+.tk.is-live .tk-r b{font-weight:800}
+.mmid .lv{font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.mmid .lscore{display:flex;align-items:center;gap:12px;font-size:44px;font-weight:800;line-height:1.1;margin-top:6px}
+.mmid .lscore span{color:var(--muted);font-weight:500}
+.mmid .lscore .dim{color:var(--muted)}
+.gcard.is-live{border-color:#e0283c}
+.mmid .lscore b{color:var(--ink)}
+.mmid .lscore b.dim{color:var(--muted)}

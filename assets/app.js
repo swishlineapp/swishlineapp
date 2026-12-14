@@ -152,6 +152,55 @@
     if (el) { el.hidden = false; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
 
+  /* ---- live scores: ask /api/live every 30 s while tonight's games are on ---- */
+  (function () {
+    if (!document.querySelector("[data-live]")) return;
+    const api = (document.body.dataset.root || "/") + "api/live";
+    const qtr = (p) => p <= 4 ? "Q" + p : (p === 5 ? "OT" : "OT" + (p - 4));
+    const label = (g) => {
+      if (g.state === "final") return "Final" + (g.period > 4 ? (g.period === 5 ? "/OT" : "/" + (g.period - 4) + "OT") : "");
+      if (/half/i.test(g.status)) return "Half";
+      return qtr(g.period) + (g.clock ? " " + g.clock : "");
+    };
+    let timer = null;
+    async function tick() {
+      if (document.hidden) return;
+      let data;
+      try { const r = await fetch(api, { cache: "no-store" }); if (!r.ok) return; data = await r.json(); } catch (e) { return; }
+      const byKey = {};
+      (data.games || []).forEach(g => { if (!byKey[g.key] || g.state !== "scheduled") byKey[g.key] = g; });
+      let waiting = false;
+      document.querySelectorAll("[data-live]").forEach(el => {
+        const g = byKey[el.dataset.live];
+        if (!g || g.state === "scheduled") { waiting = true; return; }
+        const live = g.state !== "final";
+        if (live) waiting = true;
+        const aw = g.away_pts > g.home_pts, hw = g.home_pts > g.away_pts;
+        if (el.classList.contains("mmid")) {
+          el.innerHTML = `<span class="lv ${live ? "on" : ""}">${live ? '<i></i>LIVE · ' : ""}${label(g)}</span>
+            <span class="lscore"><b class="${aw || live ? "" : "dim"}">${g.away_pts}</b><span>–</span><b class="${hw || live ? "" : "dim"}">${g.home_pts}</b></span>`;
+          return;
+        }
+        const t = el.querySelector(".tk-t, .gtop");
+        if (t) t.innerHTML = live ? `<span class="lv on"><i></i>${label(g)}</span>` : label(g);
+        el.classList.toggle("is-live", live);
+        el.classList.toggle("done", !live);
+        el.querySelectorAll("[data-side]").forEach(row => {
+          const away = row.dataset.side === "away", pts = away ? g.away_pts : g.home_pts;
+          const win = away ? aw : hw;
+          row.classList.toggle("w", !live && win);
+          row.classList.toggle("l", !live && !win && el.classList.contains("gcard"));
+          const v = row.querySelector("em, b");
+          if (v) { const b = document.createElement("b"); b.textContent = pts; v.replaceWith(b); }
+        });
+      });
+      if (!waiting && timer) { clearInterval(timer); timer = null; }
+    }
+    tick();
+    timer = setInterval(tick, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  })();
+
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
   const showPane = t => {

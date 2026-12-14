@@ -201,10 +201,10 @@ def ticker(model, depth):
     chips = ""
     for g in model["games"]:
         ca, ch = pair_colors(g["away"], g["home"])
-        chips += f"""<a class="tk" href="{root}games/{g['slug']}/">
+        chips += f"""<a class="tk" href="{root}games/{g['slug']}/" data-live="{E(g['away'])}-{E(g['home'])}">
         <span class="tk-t">{tip(g['time'], 'time')}</span>
-        <span class="tk-r">{badge(g['away'], c=ca)}<em>{E(g.get('away_rec', ''))}</em></span>
-        <span class="tk-r">{badge(g['home'], c=ch)}<em>{E(g.get('home_rec', ''))}</em></span></a>"""
+        <span class="tk-r" data-side="away">{badge(g['away'], c=ca)}<em>{E(g.get('away_rec', ''))}</em></span>
+        <span class="tk-r" data-side="home">{badge(g['home'], c=ch)}<em>{E(g.get('home_rec', ''))}</em></span></a>"""
     prev = ""
     try:
         prev = (date.fromisoformat(model["slate_date"]) - timedelta(days=1)).isoformat()
@@ -544,7 +544,7 @@ def _game_page(g, model):
 <div class="crumbs"><a href="../../">Tonight</a> / {E(g['away'])} @ {E(g['home'])}</div>
 <section class="mhead">
   <div class="mteam" style="--tc:{color(g['away'])}">{badge(g['away'], 'xl')}<b>{team_a(model, g['away'], '../../')}</b><span>{E(g.get('away_rec', ''))}</span>{form_html(model, g['away'])}</div>
-  <div class="mmid"><span class="at">@</span>{tip(g['time'])}</div>
+  <div class="mmid" data-live="{E(g['away'])}-{E(g['home'])}"><span class="at">@</span>{tip(g['time'])}</div>
   <div class="mteam" style="--tc:{color(g['home'])}">{badge(g['home'], 'xl')}<b>{team_a(model, g['home'], '../../')}</b><span>{E(g.get('home_rec', ''))}</span>{form_html(model, g['home'])}</div>
 </section>
 <section>{sec('Trends in this game')}{trends_table(trends, links, 2)}</section>
@@ -568,10 +568,11 @@ def games_index(model):
     def card(away, home, href, top, a_val, h_val, final, a_win=False):
         ca, ch = pair_colors(away, home)
         cls = lambda win: ("w" if win else "l") if final else ""
-        return f"""<a class="gcard" href="{href}" data-teams="{E(away)} {E(home)}">
+        live = "" if final else f' data-live="{E(away)}-{E(home)}"'
+        return f"""<a class="gcard" href="{href}" data-teams="{E(away)} {E(home)}"{live}>
           <span class="gtop">{top}</span>
-          <span class="grow {cls(a_win)}">{badge(away, c=ca)}<span class="gn">{E(nick(away))}</span><b>{a_val}</b></span>
-          <span class="grow {cls(not a_win)}">{badge(home, c=ch)}<span class="gn">{E(nick(home))}</span><b>{h_val}</b></span></a>"""
+          <span class="grow {cls(a_win)}" data-side="away">{badge(away, c=ca)}<span class="gn">{E(nick(away))}</span><b>{a_val}</b></span>
+          <span class="grow {cls(not a_win)}" data-side="home">{badge(home, c=ch)}<span class="gn">{E(nick(home))}</span><b>{h_val}</b></span></a>"""
 
     tonight = "".join(card(g["away"], g["home"], f"{g['slug']}/", tip(g["time"], "time"), E(g.get("away_rec", "")), E(g.get("home_rec", "")), False)
                       for g in model["games"])
