@@ -87,6 +87,12 @@ def bio_html(bio):
     """Height, weight, country, college, draft as small facts; skips anything missing."""
     bio = bio or {}
     facts = []
+    if bio.get("age"):
+        try:
+            born = date.fromisoformat(bio["born"]).strftime("%-d %b %Y")
+            facts.append(("Age", f"{bio['age']} · born {born}"))
+        except (ValueError, KeyError, TypeError):
+            facts.append(("Age", str(bio["age"])))
     h = str(bio.get("height") or "")
     if "-" in h:
         try:
@@ -190,7 +196,7 @@ def page(title, body, description, model, depth=0, active=""):
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="{root}">{LOGO}</a>
-    <p>NBA player stats and hit rates. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">18+</span></p>
+    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">18+</span></p>
     <div class="foot-links">
       <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
       <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>

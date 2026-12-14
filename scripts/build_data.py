@@ -164,9 +164,60 @@ def team_id_of(game, side):
     return team.get("id") or game.get(f"{side}_team_id")
 
 
+# ------------------------------------------------------- birth dates (Wikidata)
+WIKIDATA_QUERY = """
+SELECT ?name ?dob WHERE {
+  { ?p wdt:P3647 ?nba } UNION { ?p wdt:P2685 ?bref }
+  ?p wdt:P569 ?dob ; rdfs:label ?name .
+  FILTER(LANG(?name) = "en")
+  FILTER(YEAR(?dob) >= 1975)
+}"""
+
+
+def name_key(name):
+    import unicodedata, re
+    n = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    n = re.sub(r"[^a-z ]", "", n)
+    return " ".join(w for w in n.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
+
+
+def fetch_birthdates(cache_path):
+    """Birth dates of NBA players from Wikidata (CC0). Falls back to the saved copy."""
+    cached = {}
+    if cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        except ValueError:
+            cached = {}
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": WIKIDATA_QUERY, "format": "json"})
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/sparql-results+json",
+        "User-Agent": "SwishlineBot/1.0 (https://swishline.app; swishlineapp@gmail.com)"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            rows = json.load(resp)["results"]["bindings"]
+    except Exception as e:  # network, timeout, bad JSON: keep yesterday's data
+        print(f"  Wikidata unavailable ({e}); using {len(cached)} saved birth dates")
+        return cached
+    found = {}
+    for r in rows:
+        key, dob = name_key(r["name"]["value"]), r["dob"]["value"][:10]
+        found.setdefault(key, set()).add(dob)
+    # two different people with the same name -> skip rather than guess
+    dates = {k: sorted(v)[0] for k, v in found.items() if len(v) == 1}
+    if len(dates) < 200:   # suspiciously small answer: keep the saved copy
+        print(f"  Wikidata returned only {len(dates)} names; using saved copy")
+        return cached or dates
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(dates, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    print(f"Birth dates from Wikidata: {len(dates)}")
+    return dates
+
+
 # --------------------------------------------------------------------- build
-def build(rows, teams, slate, slate_date, season, now_utc, bios=None):
+def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates=None):
     bios = bios or {}
+    birthdates = birthdates or {}
     abbr = {t.get("id"): t.get("abbreviation", "") for t in teams}
     # balldontlie also lists historical teams (e.g. the 1940s Washington Capitols) that reuse
     # an abbreviation. Current franchises have the lowest ids, so let them win.
@@ -233,6 +284,15 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None):
         b = {**bio_src.get(pid, {}), **{k: v for k, v in bios.get(pid, {}).items() if v not in (None, "")}}
         pl["bio"] = {k: b.get(k) for k in ("height", "weight", "country", "college",
                                             "draft_year", "draft_round", "draft_number")}
+        dob = birthdates.get(name_key(pl["name"]))
+        if dob:
+            try:
+                y, m, d = (int(x) for x in dob.split("-"))
+                today = now_utc.date()
+                pl["bio"]["age"] = today.year - y - ((today.month, today.day) < (m, d))
+                pl["bio"]["born"] = dob
+            except ValueError:
+                pass
         if b.get("jersey_number") not in (None, ""):
             pl["num"] = str(b["jersey_number"]).strip()
 
@@ -381,7 +441,8 @@ def main():
             break
     print(f"Slate: {slate_date} with {len(slate)} games")
 
-    model = build(rows, teams, slate, slate_date, season, now_utc, bios)
+    birthdates = fetch_birthdates(ROOT / "data" / "birthdates.json")
+    model = build(rows, teams, slate, slate_date, season, now_utc, bios, birthdates)
     write_site(model, ROOT)
     print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
           f"{len(model['trends'])} trends.")
