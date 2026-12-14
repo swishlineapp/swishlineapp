@@ -557,3 +557,30 @@ a.myp-nx:hover{color:var(--violet-ink)}
   .pinfo h1{font-size:28px}
   .next{white-space:normal}
 }
+
+/* ---------- phones: calmer type sizes ---------- */
+@media (max-width:560px){
+  h1,.thead h1{font-size:28px;line-height:1.12}
+  .thead{margin-bottom:24px}
+  .thead p{font-size:15.5px;line-height:1.6}
+  .prose{font-size:15.5px}
+  .tcard{font-size:15px}
+  .lead-sub{font-size:15px}
+  .tbl td,.tbl th{padding:10px 8px}
+  .tbl{font-size:14px}
+  .pcell{gap:8px}
+  .pcell a{font-size:14px;line-height:1.25}
+  .pcell .tb{flex:none}
+  .tcity{display:none}
+  .mnav{gap:0}
+  .mnav a{padding:6px 9px;font-size:13.5px}
+}
+@media (max-width:420px){
+  .lead-boxes .boxes{gap:3px}
+  .lead-boxes .boxes i{min-width:22px;height:24px;font-size:11px}
+  .mast-in{position:relative}
+  .search{flex:0 0 40px;width:40px;padding:0;justify-content:center;cursor:pointer}
+  .search input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .search:focus-within{position:absolute;left:12px;right:12px;width:auto;flex:none;padding:0 14px;justify-content:flex-start;z-index:5}
+  .search:focus-within input{position:static;opacity:1;cursor:text}
+}

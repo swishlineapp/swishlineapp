@@ -8,16 +8,17 @@
     const d = new Date(el.dataset.t);
     if (!el.dataset.t || isNaN(d)) return;
     const f = el.dataset.fmt;
+    const T = { hour: "numeric", minute: "2-digit", hour12: true };
     el.textContent = f === "full"
-      ? d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      ? d.toLocaleString("en-US", { month: "short", day: "numeric", ...T })
       : f === "time"
-        ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        : d.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+        ? d.toLocaleTimeString("en-US", T)
+        : d.toLocaleString("en-US", { weekday: "short", ...T }).replace(",", "");
   });
   document.querySelectorAll("[data-date]").forEach(el => {
     if (!el.dataset.date) return;
     const d = new Date(el.dataset.date + "T12:00:00");
-    if (!isNaN(d)) el.textContent = d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+    if (!isNaN(d)) el.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   });
 
   /* ---- light / dark ---- */
@@ -213,7 +214,7 @@
   })();
 
   /* ---- short search placeholder on phones ---- */
-  (function () { const q = $("q"); if (q && window.innerWidth < 720) q.placeholder = "Search"; })();
+  (function () { const q = $("q"); if (q && window.innerWidth < 720) q.placeholder = window.innerWidth < 420 ? "" : "Search"; })();
 
   /* ---- live injury tags: refresh from the latest report (cached 5 minutes on the server) ---- */
   (function () {

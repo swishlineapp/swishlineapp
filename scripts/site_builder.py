@@ -310,6 +310,13 @@ def sec(title, right=""):
 
 
 # --------------------------------------------------------------- components
+def team_label(name):
+    """Full team name; the city part is hidden on phones so only the nickname shows (e.g. 76ers)."""
+    nick = "Trail Blazers" if name.endswith("Trail Blazers") else name.rsplit(" ", 1)[-1]
+    city = name[: len(name) - len(nick)].strip()
+    return (f'<span class="tcity">{E(city)} </span>' if city else "") + E(nick)
+
+
 def est_cell(p):
     if p is None:
         return '<span class="muted">–</span>'
@@ -911,7 +918,7 @@ def teams_page(model):
         for i, (t, st) in enumerate(rows_data, 1):
             gb = ((lead["w"] - st["w"]) + (st["l"] - lead["l"])) / 2 if lead else 0
             rows += f"""<tr onclick="location.href='{t['slug']}/'"><td class="c muted">{i}</td>
-              <td><div class="pcell">{badge(t['abbr'])}<a href="{t['slug']}/">{E(t['name'])}</a></div></td>
+              <td><div class="pcell">{badge(t['abbr'])}<a href="{t['slug']}/">{team_label(t['name'])}</a></div></td>
               <td class="c"><b>{st['w']}</b></td><td class="c">{st['l']}</td><td class="c hs">{('%.3f' % st['pct']).lstrip('0')}</td>
               <td class="c hs">{'–' if gb == 0 else ('%g' % gb)}</td><td class="c hs">{st['l10']}-{st['l10n'] - st['l10']}</td>
               <td class="c">{E(st['streak'])}</td><td class="c hs {'pos' if st['net'] > 0 else 'neg' if st['net'] < 0 else ''}">{'+' if st['net'] > 0 else ''}{st['net']}</td></tr>"""

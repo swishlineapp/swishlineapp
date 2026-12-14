@@ -87,7 +87,7 @@
     const avg = (p, i, n) => { const g = p.log.slice(0, n); return g.length ? (g.reduce((s, r) => s + r[i], 0) / g.length).toFixed(1) : "–"; };
     const when = iso => {
       const d = new Date(iso); if (isNaN(d)) return esc(iso);
-      return d.toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      return d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", hour12: true }).replace(",", "");
     };
 
     /* ---- homepage: Your players ---- */
