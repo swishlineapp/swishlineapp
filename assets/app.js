@@ -1,0 +1,123 @@
+(function () {
+  const root = document.body.dataset.root || "";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---- times in the visitor's own timezone ---- */
+  document.querySelectorAll("time[data-t]").forEach(el => {
+    const d = new Date(el.dataset.t);
+    if (!el.dataset.t || isNaN(d)) return;
+    el.textContent = el.dataset.fmt === "full"
+      ? d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      : d.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  });
+  document.querySelectorAll("[data-date]").forEach(el => {
+    if (!el.dataset.date) return;
+    const d = new Date(el.dataset.date + "T12:00:00");
+    if (!isNaN(d)) el.textContent = d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+  });
+
+  /* ---- search ---- */
+  const q = $("q"), box = $("results");
+  let index = null, sel = -1;
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  async function loadIndex() {
+    if (index) return index;
+    try { index = (await (await fetch(root + "data/players.json")).json()).players || []; }
+    catch { index = []; }
+    return index;
+  }
+  async function search() {
+    const term = norm(q.value.trim());
+    if (term.length < 2) { box.style.display = "none"; return; }
+    const list = (await loadIndex()).filter(p => norm(p.name).includes(term)).slice(0, 8);
+    sel = -1;
+    box.innerHTML = list.length
+      ? list.map(p => `<a href="${root}players/${p.slug}/"><span>${esc(p.name)}</span><span class="muted">${esc(p.team)} · ${p.pts} ppg</span></a>`).join("")
+      : `<a><span class="muted">No player found</span></a>`;
+    box.style.display = "block";
+  }
+  if (q) {
+    q.addEventListener("focus", loadIndex);
+    q.addEventListener("input", search);
+    q.addEventListener("keydown", e => {
+      const items = [...box.querySelectorAll("a[href]")];
+      if (!items.length) return;
+      if (e.key === "ArrowDown") sel = Math.min(sel + 1, items.length - 1);
+      else if (e.key === "ArrowUp") sel = Math.max(sel - 1, 0);
+      else if (e.key === "Enter") { location.href = (items[sel] || items[0]).href; return; }
+      else return;
+      e.preventDefault();
+      items.forEach((a, i) => a.classList.toggle("sel", i === sel));
+    });
+    document.addEventListener("click", e => { if (!e.target.closest(".search")) box.style.display = "none"; });
+  }
+
+  /* ---- trends filter ---- */
+  const tchips = $("tchips");
+  if (tchips) tchips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    tchips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+    document.querySelectorAll("#tbody tr").forEach(tr => {
+      tr.style.display = b.dataset.k === "all" || tr.dataset.m === b.dataset.k ? "" : "none";
+    });
+  });
+
+  /* ---- player page ---- */
+  const pdata = $("pdata");
+  if (!pdata) return;
+  const P = JSON.parse(pdata.textContent);
+  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7 };
+  const MARKETS = { pts: "Points", reb: "Rebounds", ast: "Assists", fg3m: "3-pointers", pra: "Pts+Reb+Ast" };
+  let market = "pts";
+  const vals = m => P.log.map(g => m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
+  const defLine = m => { const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
+  const hits = (v, line, n) => { const s = n ? v.slice(0, n) : v; return [s.filter(x => x > line).length, s.length]; };
+  const cls = ([h, n]) => { const p = n ? 100 * h / n : 0; return p >= 80 ? "hi" : p >= 60 ? "mid" : "lo"; };
+  const pct = ([h, n]) => n ? Math.round(100 * h / n) : 0;
+  const lineEl = $("line");
+
+  function chips() {
+    $("pchips").innerHTML = Object.entries(MARKETS).map(([k, v]) => `<button class="chip ${k === market ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
+  }
+  $("pchips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    market = b.dataset.k; lineEl.value = defLine(market); chips(); render();
+  });
+
+  function matrix() {
+    $("matrix").innerHTML = Object.entries(MARKETS).map(([k, v]) => {
+      const l = defLine(k), x = vals(k);
+      const cells = [5, 10, 20, 0].map(n => { const hn = hits(x, l, n); return `<td><span class="rate ${cls(hn)}">${hn[0]}/${hn[1]}</span></td>`; }).join("");
+      return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono">o${l}</td>${cells}</tr>`;
+    }).join("");
+  }
+  $("matrix").addEventListener("click", e => {
+    const tr = e.target.closest("tr"); if (!tr) return;
+    market = tr.dataset.k; lineEl.value = defLine(market); chips(); render();
+    $("pchips").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  function render() {
+    const line = parseFloat(lineEl.value) || 0, v = vals(market);
+    $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
+      const hn = hits(v, line, n);
+      return `<div class="rc"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
+    }).join("");
+    const games = P.log.slice(0, 20).reverse(), gv = v.slice(0, 20).reverse();
+    const max = Math.max(line * 1.25, ...gv, 1), h = 180 - 38;
+    $("chart").innerHTML = games.map((g, i) => `
+      <div class="col" title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
+        <span class="v">${gv[i]}</span>
+        <div class="b ${gv[i] > line ? "hit" : ""}" style="height:${(gv[i] / max) * h}px"></div>
+        <span class="o">${g[C.home] ? "" : "@"}${esc(g[C.opp])}</span>
+      </div>`).join("") + `<div class="lm" style="bottom:${22 + (line / max) * h}px"><span>${line}</span></div>`;
+    document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
+  }
+  lineEl.addEventListener("input", render);
+  $("minus").onclick = () => { lineEl.value = Math.max(0.5, (parseFloat(lineEl.value) || 0) - 1); render(); };
+  $("plus").onclick = () => { lineEl.value = (parseFloat(lineEl.value) || 0) + 1; render(); };
+
+  lineEl.value = defLine(market);
+  chips(); matrix(); render();
+})();

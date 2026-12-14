@@ -3,18 +3,16 @@
 Swishline data builder.
 
 Fetches this season's NBA box scores from balldontlie (ALL-STAR plan) and
-writes static JSON files that the website reads:
+builds the whole website as static pages:
 
-  data/trends.json    tonight's slate + the most consistent player props
-  data/players.json   index of every player (for the search box)
-  data/p/<id>.json    full season game log for each player
+  index.html, trends/, players/<name>/, games/<matchup>/   (the website)
+  data/players.json, data/trends.json                     (search + raw trends)
 
 Run locally:  BALLDONTLIE_API_KEY=your_key python scripts/build_data.py
 On GitHub it runs automatically (see .github/workflows/update-data.yml).
 """
 import json
 import os
-import shutil
 import sys
 import time
 import urllib.error
@@ -22,6 +20,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_builder import slugify, write_site  # noqa: E402
 
 try:
     from zoneinfo import ZoneInfo
@@ -32,7 +33,6 @@ except Exception:  # pragma: no cover
 API = "https://api.balldontlie.io/v1"
 PAUSE = 1.1            # ALL-STAR allows 60 requests/minute
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data"
 
 # Stat thresholds used for the trends board ("25+ points" etc.)
 MARKETS = {
@@ -162,17 +162,28 @@ def team_id_of(game, side):
 # --------------------------------------------------------------------- build
 def build(rows, teams, slate, slate_date, season, now_utc):
     abbr = {t.get("id"): t.get("abbreviation", "") for t in teams}
-    players, seen = {}, set()
+    names = {t.get("abbreviation", ""): t.get("full_name") or t.get("name") or t.get("abbreviation", "") for t in teams}
+    players, seen, games_seen = {}, set(), {}
 
     for r in rows:
         g = r.get("game") or {}
         p = r.get("player") or {}
         t = r.get("team") or {}
         pid, gid = p.get("id"), g.get("id")
-        if not pid or not gid or (pid, gid) in seen:
+        if not pid or not gid:
             continue
         status = str(g.get("status") or "")
         if status and status.lower() != "final":
+            continue
+        if gid not in games_seen and g.get("home_team_id") and g.get("visitor_team_id"):
+            games_seen[gid] = {
+                "date": str(g.get("date") or "")[:10],
+                "home": abbr.get(g.get("home_team_id"), ""),
+                "away": abbr.get(g.get("visitor_team_id"), ""),
+                "home_pts": num(g.get("home_team_score")),
+                "away_pts": num(g.get("visitor_team_score")),
+            }
+        if (pid, gid) in seen:
             continue
         mins = parse_min(r.get("min"))
         if mins <= 0:
@@ -207,14 +218,44 @@ def build(rows, teams, slate, slate_date, season, now_utc):
         pl["team_id"] = pl["log"][0]["team_id"]
         pl["team"] = abbr.get(pl["team_id"], "")
 
+    # Results and team records
+    results = sorted(games_seen.values(), key=lambda x: x["date"], reverse=True)
+    results = [x for x in results if x["home_pts"] or x["away_pts"]]
+    record = {}
+    for x in results:
+        home_won = x["home_pts"] > x["away_pts"]
+        for team, won in ((x["home"], home_won), (x["away"], not home_won)):
+            w, l = record.get(team, (0, 0))
+            record[team] = (w + 1, l) if won else (w, l + 1)
+
+    def rec(team):
+        return "{}-{}".format(*record[team]) if team in record else ""
+
+    # Unique, readable page links for players
+    links, used = {}, set()
+    for pid, pl in sorted(players.items(), key=lambda kv: -len(kv[1]["log"])):
+        slug = slugify(pl["name"])
+        if slug in used:
+            slug = f"{slug}-{pid}"
+        used.add(slug)
+        links[pid] = slug
+
     # Tonight's slate
-    slate_teams, games_out = {}, []
+    slate_teams, games_out, next_game = {}, [], {}
     for g in slate:
         h, v = team_id_of(g, "home"), team_id_of(g, "visitor")
+        ha, va = abbr.get(h, ""), abbr.get(v, "")
         tip = g.get("datetime") or g.get("status") or ""
-        games_out.append({"home": abbr.get(h, ""), "away": abbr.get(v, ""), "time": tip})
-        slate_teams[h] = {"opp": abbr.get(v, ""), "home": True}
-        slate_teams[v] = {"opp": abbr.get(h, ""), "home": False}
+        slug = f"{slate_date or ''}-{va}-at-{ha}".lower()
+        games_out.append({
+            "slug": slug, "home": ha, "away": va, "home_id": h, "away_id": v,
+            "home_name": names.get(ha, ha), "away_name": names.get(va, va),
+            "home_rec": rec(ha), "away_rec": rec(va), "time": tip, "n_trends": 0,
+        })
+        slate_teams[h] = {"opp": va, "home": True}
+        slate_teams[v] = {"opp": ha, "home": False}
+        next_game[h] = {"slug": slug, "opp": va, "home": True, "time": tip}
+        next_game[v] = {"slug": slug, "opp": ha, "home": False, "time": tip}
 
     # Trends
     def score(c):
@@ -239,79 +280,42 @@ def build(rows, teams, slate, slate_date, season, now_utc):
         for m, cfg in MARKETS.items():
             vals = [stat_value(e, m) for e in log]
             best = None
-            for rank, line in enumerate(cfg["lines"]):
+            for line in cfg["lines"]:
                 h = hit_counts(vals, line)
                 if h["l10"][0] >= TREND_HITS_L10:
-                    best = (rank, line, h)
+                    best = (line, h)
             if not best:
                 continue
-            rank, line, h = best
+            line, h = best
             avg10 = sum(vals[:10]) / len(vals[:10])
             if line < 0.6 * avg10:
                 continue                  # too easy to be interesting
             cands.append({
-                "player_id": pl["id"],
-                "name": pl["name"],
-                "team": pl["team"],
-                "opp": slate_teams[pl["team_id"]]["opp"],
-                "home": slate_teams[pl["team_id"]]["home"],
-                "market": m,
-                "label": cfg["label"],
-                "line": line,
-                "rank": rank,
+                "player_id": pl["id"], "name": pl["name"], "team": pl["team"],
+                "opp": slate_teams[pl["team_id"]]["opp"], "home": slate_teams[pl["team_id"]]["home"],
+                "market": m, "label": cfg["label"], "line": line,
                 "l5": h["l5"], "l10": h["l10"], "l20": h["l20"], "season": h["season"],
-                "avg10": round(sum(vals[:10]) / len(vals[:10]), 1),
-                "streak": streak(vals, line),
+                "avg10": round(avg10, 1), "streak": streak(vals, line),
             })
         cands.sort(key=score, reverse=True)
         trends.extend(cands[:MAX_PER_PLAYER])
     trends.sort(key=score, reverse=True)
     trends = trends[:MAX_TRENDS]
-    for c in trends:
-        c.pop("rank", None)
+    for g in games_out:
+        g["n_trends"] = sum(1 for t in trends if t["team"] in (g["home"], g["away"]))
 
-    updated = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-    trends_doc = {
-        "updated": updated,
+    return {
+        "updated": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "season": season,
         "slate_date": slate_date,
         "games": games_out,
         "trends": trends,
+        "players": players,
+        "links": links,
+        "results": results,
+        "next_game": next_game,
+        "team_names": names,
     }
-
-    def avg(log, key):
-        return round(sum(stat_value(e, key) if key == "pra" else e[key] for e in log) / len(log), 1)
-
-    index, logs = [], {}
-    for pl in sorted(players.values(), key=lambda x: x["name"]):
-        log = pl["log"]
-        index.append({
-            "id": pl["id"], "name": pl["name"], "team": pl["team"], "pos": pl["pos"],
-            "gp": len(log), "min": avg(log, "min"), "pts": avg(log, "pts"),
-            "reb": avg(log, "reb"), "ast": avg(log, "ast"), "fg3m": avg(log, "fg3m"),
-        })
-        logs[pl["id"]] = {
-            "id": pl["id"], "name": pl["name"], "team": pl["team"], "pos": pl["pos"],
-            "updated": updated,
-            "cols": ["date", "opp", "home", "min", "pts", "reb", "ast", "fg3m"],
-            "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"],
-                     e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in log],
-        }
-    index_doc = {"updated": updated, "season": season, "players": index}
-    return trends_doc, index_doc, logs
-
-
-def write_out(trends_doc, index_doc, logs, out_dir=OUT):
-    out_dir.mkdir(parents=True, exist_ok=True)
-    pdir = out_dir / "p"
-    if pdir.exists():
-        shutil.rmtree(pdir)
-    pdir.mkdir()
-    dump = lambda path, obj: path.write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
-    dump(out_dir / "trends.json", trends_doc)
-    dump(out_dir / "players.json", index_doc)
-    for pid, doc in logs.items():
-        dump(pdir / f"{pid}.json", doc)
 
 
 # ---------------------------------------------------------------------- main
@@ -346,9 +350,10 @@ def main():
             break
     print(f"Slate: {slate_date} with {len(slate)} games")
 
-    trends_doc, index_doc, logs = build(rows, teams, slate, slate_date, season, now_utc)
-    write_out(trends_doc, index_doc, logs)
-    print(f"Wrote {len(index_doc['players'])} players and {len(trends_doc['trends'])} trends.")
+    model = build(rows, teams, slate, slate_date, season, now_utc)
+    write_site(model, ROOT)
+    print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
+          f"{len(model['trends'])} trends.")
 
 
 if __name__ == "__main__":
