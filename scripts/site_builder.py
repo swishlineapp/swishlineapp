@@ -84,7 +84,7 @@ def accounts_cfg():
         cfg = json.loads((Path(__file__).parent / "accounts.json").read_text())
     except (OSError, ValueError):
         return {"enabled": False}
-    ok = cfg.get("enabled") and cfg.get("supabase_url") and cfg.get("supabase_anon_key") and cfg.get("controller")
+    ok = cfg.get("enabled") and cfg.get("supabase_url") and cfg.get("supabase_anon_key")
     return cfg if ok else {**cfg, "enabled": False}
 
 
@@ -846,11 +846,11 @@ def account_page(model, cfg):
 def privacy_html(cfg):
     if not cfg.get("enabled"):
         return PRIVACY
-    who = E(cfg["controller"])
+    who = E(cfg.get("controller") or "")
     mail = E(cfg.get("contact") or "swishlineapp@gmail.com")
     extra = f"""
 <h2>Who we are</h2>
-<p>swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR). Contact: <a href="mailto:{mail}">{mail}</a>.</p>
+<p>{f'swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR).' if who else 'swishline is responsible for your account data.'} Contact: <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>Accounts</h2>
 <p>An account is optional. If you create one, we store your email address, the date you joined, your member number, that you confirmed your age and whether you want emails about paid features. If you use Google sign-in, Google shares your name and email with us. We use this only to run your account and, if you opted in, to email you about paid features and your early-member offer.</p>
 <p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>"""
