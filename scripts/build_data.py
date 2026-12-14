@@ -296,6 +296,7 @@ def build(rows, teams, slate, slate_date, season, now_utc):
                 "market": m, "label": cfg["label"], "line": line,
                 "l5": h["l5"], "l10": h["l10"], "l20": h["l20"], "season": h["season"],
                 "avg10": round(avg10, 1), "streak": streak(vals, line),
+                "last10": vals[:10][::-1],      # oldest -> newest, for the form boxes
             })
         cands.sort(key=score, reverse=True)
         trends.extend(cands[:MAX_PER_PLAYER])

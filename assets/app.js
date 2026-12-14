@@ -7,9 +7,12 @@
   document.querySelectorAll("time[data-t]").forEach(el => {
     const d = new Date(el.dataset.t);
     if (!el.dataset.t || isNaN(d)) return;
-    el.textContent = el.dataset.fmt === "full"
+    const f = el.dataset.fmt;
+    el.textContent = f === "full"
       ? d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-      : d.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      : f === "time"
+        ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        : d.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   });
   document.querySelectorAll("[data-date]").forEach(el => {
     if (!el.dataset.date) return;
@@ -51,16 +54,28 @@
       items.forEach((a, i) => a.classList.toggle("sel", i === sel));
     });
     document.addEventListener("click", e => { if (!e.target.closest(".search")) box.style.display = "none"; });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); }
+      if (e.key === "Escape") { box.style.display = "none"; q.blur(); }
+    });
   }
 
   /* ---- trends filter ---- */
   const tchips = $("tchips");
   if (tchips) tchips.addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    tchips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
+    const b = e.target.closest("button"); if (!b) return;
+    tchips.querySelectorAll("button").forEach(c => c.classList.toggle("on", c === b));
     document.querySelectorAll("#tbody tr").forEach(tr => {
       tr.style.display = b.dataset.k === "all" || tr.dataset.m === b.dataset.k ? "" : "none";
     });
+  });
+
+  /* ---- yesterday / tonight tabs ---- */
+  const gtabs = $("gtabs");
+  if (gtabs) gtabs.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    gtabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".glist").forEach(l => l.hidden = l.dataset.t !== b.dataset.t);
   });
 
   /* ---- player page ---- */
@@ -78,10 +93,10 @@
   const lineEl = $("line");
 
   function chips() {
-    $("pchips").innerHTML = Object.entries(MARKETS).map(([k, v]) => `<button class="chip ${k === market ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
+    $("pchips").innerHTML = Object.entries(MARKETS).map(([k, v]) => `<button class="${k === market ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
   }
   $("pchips").addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
+    const b = e.target.closest("button"); if (!b) return;
     market = b.dataset.k; lineEl.value = defLine(market); chips(); render();
   });
 
@@ -105,7 +120,7 @@
       return `<div class="rc"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
     }).join("");
     const games = P.log.slice(0, 20).reverse(), gv = v.slice(0, 20).reverse();
-    const max = Math.max(line * 1.25, ...gv, 1), h = 180 - 38;
+    const max = Math.max(line * 1.25, ...gv, 1), h = 190 - 40;
     $("chart").innerHTML = games.map((g, i) => `
       <div class="col" title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
