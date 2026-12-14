@@ -45,6 +45,7 @@
   const msg2 = $("acc-msg2");
   async function showMember(user) {
     $("acc-out").hidden = true; $("acc-in").hidden = false;
+    const hb = $("acct"); if (hb) { hb.textContent = "Account"; hb.classList.add("in"); }
     $("acc-title").textContent = "You're in.";
     $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if Swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
