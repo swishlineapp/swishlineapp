@@ -328,16 +328,16 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
             f'<button data-k="{k}">{v}</button>' for k, v in MARKETS.items()) + "</div>"
     body = "".join(f"""
       <tr data-m="{t['market']}" onclick="location.href='{root}players/{links[t['player_id']]}/'">
-        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a> <span class="injslot" data-pid="{t['player_id']}">{inj_pill(t.get('inj'))}</span><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
-        <td><b class="mark">{mark_text(t)}</b></td>
+        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a> <span class="injslot" data-pid="{t['player_id']}">{inj_pill(t.get('inj'))}</span><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small><b class="mark mob">{mark_text(t)}</b></div></div></td>
+        <td class="hm"><b class="mark">{mark_text(t)}</b></td>
         <td class="hs">{boxes(t.get('last10', []), t['line'], t['market'] in YESNO)}</td>
         <td class="c">{rate(t['l10'])}</td>
         <td class="c hs">{rate(t['season'])}</td>
-        <td class="c">{streak(t['streak'])}</td>
+        <td class="c hm">{streak(t['streak'])}</td>
         <td class="c">{est_cell(t.get('est'))}</td>
       </tr>""" for t in rows)
     return f"""{chips}<div class="box flush tw"><table class="tbl">
-      <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c">Streak</th><th class="c" title="swishline estimate: chance he reaches this mark tonight">Est.</th></tr></thead>
+      <thead><tr><th>Player</th><th class="hm">Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c hm">Streak</th><th class="c" title="swishline estimate: chance he reaches this mark tonight">Est.</th></tr></thead>
       <tbody class="ttb">{body}</tbody></table></div>"""
 
 

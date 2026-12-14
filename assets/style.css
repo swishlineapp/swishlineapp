@@ -540,3 +540,20 @@ a.myp-nx:hover{color:var(--violet-ink)}
 .est-n.hi,.estp.hi{color:var(--good)} .est-n.mid,.estp.mid{color:var(--mid)} .est-n.lo{color:var(--ink)} .estp.lo{color:var(--muted)}
 .estp{font-weight:800;font-size:14px}
 @media (max-width:560px){.est{flex-wrap:wrap;gap:10px}.est a{width:100%}}
+
+/* ---------- narrow phones: player card and trend tables ---------- */
+.pinfo{min-width:0}
+.pinfo h1{overflow-wrap:anywhere}
+.next{flex-wrap:wrap}
+.tbl .mark.mob{display:none}
+@media (max-width:560px){
+  .tbl .hm{display:none}
+  .tbl .mark.mob{display:block;margin-top:3px;font-size:12.5px}
+  .tbl .pcell a{white-space:normal}
+}
+@media (max-width:480px){
+  .phead{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
+  .phead .av-xl{width:64px;height:64px;font-size:26px}
+  .pinfo h1{font-size:28px}
+  .next{white-space:normal}
+}
