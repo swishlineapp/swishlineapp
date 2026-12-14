@@ -43,7 +43,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.02em;display:flex;align-items
 /* ---------- masthead ---------- */
 .mast{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
 .mast-in{display:flex;align-items:center;gap:26px;height:66px}
-.logo{display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:9px}
+.mk{height:34px;width:auto;display:block}
+.mk-d{display:none}
+[data-theme="dark"] .mast .mk-l{display:none}
+[data-theme="dark"] .mast .mk-d{display:block}
 .nav{display:flex;gap:4px}
 .nav a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted)}
 .nav a:hover{color:var(--ink);background:var(--soft)}
@@ -267,3 +271,5 @@ section{margin-top:40px}
 .bio dt{color:var(--muted);font-weight:600;font-size:12.5px}
 .bio dd{font-weight:700}
 .next{white-space:nowrap}
+
+@media (max-width:560px){.mk{height:28px}}

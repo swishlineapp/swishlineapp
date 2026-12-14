@@ -34,7 +34,14 @@ def mark_text(t):
     return E(t["label"]) if t["market"] in YESNO else f"{t['line']}+ {E(t['label'])}"
 E = html.escape
 
-LOGO = '<span class="word"><span class="sw">swish</span><span class="ln">line</span></span>'
+WORD = '<span class="word"><span class="sw">swish</span><span class="ln">line</span></span>'
+
+
+def logo(root, footer=False):
+    if footer:   # footer is always dark: bright violet mark
+        return f'<img class="mk" src="{root}assets/brand/swishline-mark-web-dark.png" alt="" width="34" height="34">{WORD}'
+    return (f'<img class="mk mk-l" src="{root}assets/brand/swishline-mark-web.png" alt="" width="34" height="34">'
+            f'<img class="mk mk-d" src="{root}assets/brand/swishline-mark-web-dark.png" alt="" width="34" height="34">{WORD}')
 
 
 # ------------------------------------------------------------------ helpers
@@ -172,11 +179,22 @@ def page(title, body, description, model, depth=0, active=""):
 <link rel="preload" href="{root}assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
+<link rel="icon" href="{root}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{root}assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{root}assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="{root}assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#6D3BFF">
+<meta property="og:site_name" content="Swishline">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(description)}">
+<meta property="og:image" content="https://swishline.app/assets/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@swishlineapp">
 </head>
 <body data-root="{root}">
 <header class="mast">
   <div class="wrap mast-in">
-    <a class="logo" href="{root}" aria-label="Swishline home">{LOGO}</a>
+    <a class="logo" href="{root}" aria-label="Swishline home">{logo(root)}</a>
     <nav class="nav">{nav}</nav>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -195,7 +213,7 @@ def page(title, body, description, model, depth=0, active=""):
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="logo" href="{root}">{LOGO}</a>
+    <a class="logo" href="{root}" aria-label="Swishline home">{logo(root, True)}</a>
     <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">18+</span></p>
     <div class="foot-links">
       <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
