@@ -246,7 +246,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <meta property="og:site_name" content="Swishline">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
-<meta property="og:image" content="https://swishline.app/assets/brand/og-image.png">
+<meta property="og:image" content="https://www.swishline.app/assets/brand/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@swishlineapp">
 </head>
@@ -884,7 +884,7 @@ def write_site(model, root: Path):
     w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", PRIVACY))
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
-    base = "https://swishline.app/"
+    base = "https://www.swishline.app/"
     urls = ["", "games/", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
