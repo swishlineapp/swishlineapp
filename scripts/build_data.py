@@ -217,6 +217,65 @@ def _birthdates_by_name(wanted_names, have):
     return out
 
 
+def _wiki_get(url, params):
+    req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers={
+        "User-Agent": "SwishlineBot/1.0 (https://swishline.app; swishlineapp@gmail.com)"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.load(resp)
+
+
+def _birthdates_via_wikipedia(wanted_names, have):
+    """Third pass: Wikipedia article title -> its Wikidata item -> birth date (P569),
+    only for basketball players (P106 = Q3665646). Skips disambiguation pages."""
+    missing = sorted({n for n in wanted_names if n and name_key(n) not in have})
+    out = {}
+    for i in range(0, len(missing), 50):
+        chunk = missing[i:i + 50]
+        try:
+            q = _wiki_get("https://en.wikipedia.org/w/api.php", {
+                "action": "query", "titles": "|".join(chunk), "prop": "pageprops",
+                "ppprop": "wikibase_item|disambiguation", "redirects": 1, "format": "json"})["query"]
+        except Exception as e:
+            print(f"  Wikipedia lookup failed ({e})")
+            continue
+        # map the title Wikipedia ended up on back to the name we asked for
+        back = {n: n for n in chunk}
+        for step in q.get("normalized", []) + q.get("redirects", []):
+            for n, cur in list(back.items()):
+                if cur == step["from"]:
+                    back[n] = step["to"]
+        item_for = {}
+        for page in q.get("pages", {}).values():
+            props = page.get("pageprops", {})
+            if "disambiguation" in props or "wikibase_item" not in props:
+                continue
+            for n, title in back.items():
+                if title == page.get("title"):
+                    item_for[n] = props["wikibase_item"]
+        if not item_for:
+            continue
+        try:
+            ents = _wiki_get("https://www.wikidata.org/w/api.php", {
+                "action": "wbgetentities", "ids": "|".join(sorted(set(item_for.values()))),
+                "props": "claims", "format": "json"})["entities"]
+        except Exception as e:
+            print(f"  Wikidata entity lookup failed ({e})")
+            continue
+        for n, qid in item_for.items():
+            claims = ents.get(qid, {}).get("claims", {})
+            jobs = {c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") for c in claims.get("P106", [])}
+            if "Q3665646" not in jobs:
+                continue
+            for c in claims.get("P569", []):
+                t = c["mainsnak"].get("datavalue", {}).get("value", {}).get("time", "")
+                if len(t) >= 11 and c["mainsnak"]["datavalue"]["value"].get("precision", 0) >= 11:
+                    out[name_key(n)] = t[1:11]
+                    break
+        time.sleep(1)
+    print(f"Birth dates via Wikipedia: {len(out)} of {len(missing)} still missing")
+    return out
+
+
 def fetch_birthdates(cache_path, wanted_names=()):
     """Birth dates of NBA players from Wikidata (CC0). Falls back to the saved copy."""
     cached = {}
@@ -248,6 +307,7 @@ def fetch_birthdates(cache_path, wanted_names=()):
         full = [d for d in dobs if not d.endswith("-01-01")] or dobs
         dates[key] = max(set(full), key=full.count)
     dates.update(_birthdates_by_name(wanted_names, set(dates)))
+    dates.update(_birthdates_via_wikipedia(wanted_names, set(dates)))
     if len(dates) < 200:   # suspiciously small answer: keep the saved copy
         print(f"  Wikidata returned only {len(dates)} names; using saved copy")
         return cached or dates
