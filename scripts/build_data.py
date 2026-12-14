@@ -181,7 +181,43 @@ def name_key(name):
     return " ".join(w for w in n.split() if w not in ("jr", "sr", "ii", "iii", "iv"))
 
 
-def fetch_birthdates(cache_path):
+def _birthdates_by_name(wanted_names, have):
+    """Second pass: look up players still missing by their exact name (label or alias),
+    limited to people whose occupation is basketball player. Skips names shared by two people."""
+    missing = sorted({n for n in wanted_names if n and name_key(n) not in have})
+    out = {}
+    for i in range(0, len(missing), 150):
+        chunk = missing[i:i + 150]
+        values = " ".join('"' + n.replace('\\', '').replace('"', '') + '"@en' for n in chunk)
+        q = ("SELECT ?p ?name ?dob WHERE { VALUES ?name { " + values + " } "
+             "?p rdfs:label|skos:altLabel ?name ; wdt:P106 wd:Q3665646 ; wdt:P569 ?dob . "
+             "FILTER(YEAR(?dob) >= 1975) }")
+        req = urllib.request.Request(
+            "https://query.wikidata.org/sparql",
+            data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
+            headers={"Accept": "application/sparql-results+json",
+                     "Content-Type": "application/x-www-form-urlencoded",
+                     "User-Agent": "SwishlineBot/1.0 (https://swishline.app; swishlineapp@gmail.com)"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                rows = json.load(resp)["results"]["bindings"]
+        except Exception as e:
+            print(f"  Wikidata name lookup failed ({e})")
+            continue
+        found = {}
+        for r in rows:
+            found.setdefault(name_key(r["name"]["value"]), {}).setdefault(r["p"]["value"], []).append(r["dob"]["value"][:10])
+        for key, items in found.items():
+            if len(items) == 1:
+                dobs = next(iter(items.values()))
+                full = [d for d in dobs if not d.endswith("-01-01")] or dobs
+                out[key] = max(set(full), key=full.count)
+        time.sleep(1)
+    print(f"Birth dates found by name: {len(out)} of {len(missing)} missing")
+    return out
+
+
+def fetch_birthdates(cache_path, wanted_names=()):
     """Birth dates of NBA players from Wikidata (CC0). Falls back to the saved copy."""
     cached = {}
     if cache_path.exists():
@@ -203,11 +239,6 @@ def fetch_birthdates(cache_path):
     for r in rows:
         key, dob = name_key(r["name"]["value"]), r["dob"]["value"][:10]
         found.setdefault(key, {}).setdefault(r["p"]["value"], []).append(dob)
-    try:  # temporary diagnostics
-        dbg = {k: v for k, v in found.items() if any(x in k for x in ("curry", "brunson", "towns", "gilgeous", "tatum"))}
-        (cache_path.parent / "_wikidata_debug.json").write_text(json.dumps({"rows": len(rows), "names": dbg}, indent=1))
-    except Exception:
-        pass
     dates = {}
     for key, items in found.items():
         if len(items) != 1:
@@ -216,6 +247,7 @@ def fetch_birthdates(cache_path):
         # one person, several entries: prefer a full date over a year-only "-01-01" value
         full = [d for d in dobs if not d.endswith("-01-01")] or dobs
         dates[key] = max(set(full), key=full.count)
+    dates.update(_birthdates_by_name(wanted_names, set(dates)))
     if len(dates) < 200:   # suspiciously small answer: keep the saved copy
         print(f"  Wikidata returned only {len(dates)} names; using saved copy")
         return cached or dates
@@ -452,7 +484,8 @@ def main():
             break
     print(f"Slate: {slate_date} with {len(slate)} games")
 
-    birthdates = fetch_birthdates(ROOT / "data" / "birthdates.json")
+    wanted = {f"{(r.get('player') or {}).get('first_name', '')} {(r.get('player') or {}).get('last_name', '')}".strip() for r in rows}
+    birthdates = fetch_birthdates(ROOT / "data" / "birthdates.json", wanted)
     model = build(rows, teams, slate, slate_date, season, now_utc, bios, birthdates)
     write_site(model, ROOT)
     print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
