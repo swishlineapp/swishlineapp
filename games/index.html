@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA games, scores &amp; box scores · Swishline</title>
+<meta name="description" content="Every NBA game this season with final scores and full box scores.">
+<script>try{var t=localStorage.getItem("sl-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#6D3BFF">
+<meta property="og:site_name" content="Swishline">
+<meta property="og:title" content="NBA games, scores &amp; box scores · Swishline">
+<meta property="og:description" content="Every NBA game this season with final scores and full box scores.">
+<meta property="og:image" content="https://swishline.app/assets/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@swishlineapp">
+</head>
+<body data-root="../">
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="logo" href="../" aria-label="Swishline home"><span class="word"><span class="sw">swish</span><span class="ln">line</span></span></a>
+    <nav class="nav"><a href="../" class="">Tonight</a><a href="../games/" class="on">Games</a><a href="../trends/" class="">Trends</a><a href="../teams/" class="">Teams</a></nav>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search players" autocomplete="off">
+      <div class="results" id="results"></div>
+    </div>
+    <button class="theme" id="theme" aria-label="Switch light or dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span><a class="tk" href="../games/2026-12-14-tor-at-cha/">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#CE1141">TOR</span><em>10-14</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#1D1160">CHA</span><em>6-17</em></span></a><a class="tk" href="../games/2026-12-14-bkn-at-det/">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#2b2b2b">BKN</span><em>8-16</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#C8102E">DET</span><em>15-9</em></span></a><a class="tk" href="../games/2026-12-14-phi-at-orl/">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#C8102E">PHI</span><em>18-8</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#0077C0">ORL</span><em>12-11</em></span></a><a class="tk" href="../games/2026-12-14-was-at-bos/">
+        <span class="tk-t"><time data-t="2026-12-15T00:30:00.000Z" data-fmt="time">2026-12-15T00:30:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#002B5C">WAS</span><em>9-16</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#007A33">BOS</span><em>18-8</em></span></a><a class="tk" href="../games/2026-12-14-mia-at-chi/">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#000000">MIA</span><em>16-8</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#CE1141">CHI</span><em>10-14</em></span></a><a class="tk" href="../games/2026-12-14-mil-at-dal/">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#00471B">MIL</span><em>5-21</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#00538C">DAL</span><em>13-10</em></span></a><a class="tk" href="../games/2026-12-14-gsw-at-mem/">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#1D428A">GSW</span><em>14-10</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#5D76A9">MEM</span><em>17-9</em></span></a><a class="tk" href="../games/2026-12-14-nyk-at-hou/">
+        <span class="tk-t"><time data-t="2026-12-15T01:30:00.000Z" data-fmt="time">2026-12-15T01:30:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#F58426">NYK</span><em>13-12</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#CE1141">HOU</span><em>19-6</em></span></a><a class="tk" href="../games/2026-12-14-atl-at-phx/">
+        <span class="tk-t"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#E03A3E">ATL</span><em>15-9</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#1D1160">PHX</span><em>10-14</em></span></a><a class="tk" href="../games/2026-12-14-min-at-uta/">
+        <span class="tk-t"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#0C2340">MIN</span><em>19-7</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#5B2B82">UTA</span><em>7-19</em></span></a><a class="tk" href="../games/2026-12-14-nop-at-lal/">
+        <span class="tk-t"><time data-t="2026-12-15T03:00:00.000Z" data-fmt="time">2026-12-15T03:00:00.000Z</time></span>
+        <span class="tk-r"><span class="tb " style="--tc:#0C2340">NOP</span><em>8-18</em></span>
+        <span class="tk-r"><span class="tb " style="--tc:#552583">LAL</span><em>18-6</em></span></a><span class="tk-sep">Last night</span><a class="tk done" href="../games/2026-12-13-bos-at-bkn/"><span class="tk-t">Final</span>
+          <span class="tk-r w"><span class="tb " style="--tc:#007A33">BOS</span><b>115</b></span>
+          <span class="tk-r "><span class="tb " style="--tc:#2b2b2b">BKN</span><b>105</b></span></a><a class="tk done" href="../games/2026-12-13-tor-at-okc/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#CE1141">TOR</span><b>110</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#007AC1">OKC</span><b>116</b></span></a><a class="tk done" href="../games/2026-12-13-det-at-ind/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#C8102E">DET</span><b>108</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#002D62">IND</span><b>122</b></span></a><a class="tk done" href="../games/2026-12-13-hou-at-chi/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#CE1141">HOU</span><b>107</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#000000">CHI</span><b>115</b></span></a><a class="tk done" href="../games/2026-12-13-lac-at-sas/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#C8102E">LAC</span><b>106</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#6b7378">SAS</span><b>111</b></span></a><a class="tk done" href="../games/2026-12-13-nop-at-sac/"><span class="tk-t">Final</span>
+          <span class="tk-r w"><span class="tb " style="--tc:#0C2340">NOP</span><b>122</b></span>
+          <span class="tk-r "><span class="tb " style="--tc:#5A2D81">SAC</span><b>110</b></span></a></div></div></div>
+<main class="wrap">
+
+<section class="pagehead"><div class="eyebrow">2026-27 season</div><h1>Games</h1>
+<p class="muted">Every game this season. Click a game for its box score, or tonight's for the preview.</p></section>
+<div class="gtools">
+  <label class="gsel"><span>Team</span><select id="gteam"><option value="">All teams</option><option value="ATL">Atlanta Hawks</option><option value="BOS">Boston Celtics</option><option value="BKN">Brooklyn Nets</option><option value="CHA">Charlotte Hornets</option><option value="CHI">Chicago Bulls</option><option value="CLE">Cleveland Cavaliers</option><option value="DAL">Dallas Mavericks</option><option value="DEN">Denver Nuggets</option><option value="DET">Detroit Pistons</option><option value="GSW">Golden State Warriors</option><option value="HOU">Houston Rockets</option><option value="IND">Indiana Pacers</option><option value="LAC">LA Clippers</option><option value="LAL">Los Angeles Lakers</option><option value="MEM">Memphis Grizzlies</option><option value="MIA">Miami Heat</option><option value="MIL">Milwaukee Bucks</option><option value="MIN">Minnesota Timberwolves</option><option value="NOP">New Orleans Pelicans</option><option value="NYK">New York Knicks</option><option value="OKC">Oklahoma City Thunder</option><option value="ORL">Orlando Magic</option><option value="PHI">Philadelphia 76ers</option><option value="PHX">Phoenix Suns</option><option value="POR">Portland Trail Blazers</option><option value="SAC">Sacramento Kings</option><option value="SAS">San Antonio Spurs</option><option value="TOR">Toronto Raptors</option><option value="UTA">Utah Jazz</option><option value="WAS">Washington Wizards</option></select></label>
+  <label class="gsel"><span>Jump to</span><select id="gday"><option value="">Pick a date</option><option value="d2026-12-13">Sunday 13 December</option><option value="d2026-12-12">Saturday 12 December</option><option value="d2026-12-11">Friday 11 December</option><option value="d2026-12-10">Thursday 10 December</option><option value="d2026-12-08">Tuesday 8 December</option><option value="d2026-12-07">Monday 7 December</option><option value="d2026-12-06">Sunday 6 December</option><option value="d2026-12-05">Saturday 5 December</option><option value="d2026-12-04">Friday 4 December</option><option value="d2026-12-03">Thursday 3 December</option><option value="d2026-12-02">Wednesday 2 December</option><option value="d2026-12-01">Tuesday 1 December</option><option value="d2026-11-30">Monday 30 November</option><option value="d2026-11-29">Sunday 29 November</option><option value="d2026-11-28">Saturday 28 November</option><option value="d2026-11-27">Friday 27 November</option><option value="d2026-11-25">Wednesday 25 November</option><option value="d2026-11-24">Tuesday 24 November</option><option value="d2026-11-23">Monday 23 November</option><option value="d2026-11-22">Sunday 22 November</option><option value="d2026-11-21">Saturday 21 November</option><option value="d2026-11-20">Friday 20 November</option><option value="d2026-11-19">Thursday 19 November</option><option value="d2026-11-18">Wednesday 18 November</option><option value="d2026-11-17">Tuesday 17 November</option><option value="d2026-11-16">Monday 16 November</option><option value="d2026-11-15">Sunday 15 November</option><option value="d2026-11-14">Saturday 14 November</option><option value="d2026-11-13">Friday 13 November</option><option value="d2026-11-12">Thursday 12 November</option><option value="d2026-11-11">Wednesday 11 November</option><option value="d2026-11-10">Tuesday 10 November</option><option value="d2026-11-09">Monday 9 November</option><option value="d2026-11-08">Sunday 8 November</option><option value="d2026-11-07">Saturday 7 November</option><option value="d2026-11-06">Friday 6 November</option><option value="d2026-11-05">Thursday 5 November</option><option value="d2026-11-04">Wednesday 4 November</option><option value="d2026-11-02">Monday 2 November</option><option value="d2026-11-01">Sunday 1 November</option><option value="d2026-10-31">Saturday 31 October</option><option value="d2026-10-30">Friday 30 October</option><option value="d2026-10-29">Thursday 29 October</option><option value="d2026-10-28">Wednesday 28 October</option><option value="d2026-10-27">Tuesday 27 October</option><option value="d2026-10-26">Monday 26 October</option><option value="d2026-10-25">Sunday 25 October</option><option value="d2026-10-24">Saturday 24 October</option><option value="d2026-10-23">Friday 23 October</option><option value="d2026-10-22">Thursday 22 October</option><option value="d2026-10-21">Wednesday 21 October</option><option value="d2026-10-20">Tuesday 20 October</option></select></label>
+</div>
+<section class="gday" id="tonight"><div class="sec-h"><h2>Tonight · Monday 14 December</h2></div><div class="ggrid"><a class="gcard" href="2026-12-14-tor-at-cha/" data-teams="TOR CHA">
+          <span class="gtop"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>10-14</b></span>
+          <span class="grow "><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>6-17</b></span></a><a class="gcard" href="2026-12-14-bkn-at-det/" data-teams="BKN DET">
+          <span class="gtop"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>8-16</b></span>
+          <span class="grow "><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>15-9</b></span></a><a class="gcard" href="2026-12-14-phi-at-orl/" data-teams="PHI ORL">
+          <span class="gtop"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#C8102E">PHI</span><span class="gn">76ers</span><b>18-8</b></span>
+          <span class="grow "><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>12-11</b></span></a><a class="gcard" href="2026-12-14-was-at-bos/" data-teams="WAS BOS">
+          <span class="gtop"><time data-t="2026-12-15T00:30:00.000Z" data-fmt="time">2026-12-15T00:30:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>9-16</b></span>
+          <span class="grow "><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>18-8</b></span></a><a class="gcard" href="2026-12-14-mia-at-chi/" data-teams="MIA CHI">
+          <span class="gtop"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#000000">MIA</span><span class="gn">Heat</span><b>16-8</b></span>
+          <span class="grow "><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>10-14</b></span></a><a class="gcard" href="2026-12-14-mil-at-dal/" data-teams="MIL DAL">
+          <span class="gtop"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>5-21</b></span>
+          <span class="grow "><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>13-10</b></span></a><a class="gcard" href="2026-12-14-gsw-at-mem/" data-teams="GSW MEM">
+          <span class="gtop"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>14-10</b></span>
+          <span class="grow "><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>17-9</b></span></a><a class="gcard" href="2026-12-14-nyk-at-hou/" data-teams="NYK HOU">
+          <span class="gtop"><time data-t="2026-12-15T01:30:00.000Z" data-fmt="time">2026-12-15T01:30:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>13-12</b></span>
+          <span class="grow "><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>19-6</b></span></a><a class="gcard" href="2026-12-14-atl-at-phx/" data-teams="ATL PHX">
+          <span class="gtop"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>15-9</b></span>
+          <span class="grow "><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>10-14</b></span></a><a class="gcard" href="2026-12-14-min-at-uta/" data-teams="MIN UTA">
+          <span class="gtop"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>19-7</b></span>
+          <span class="grow "><span class="tb " style="--tc:#5B2B82">UTA</span><span class="gn">Jazz</span><b>7-19</b></span></a><a class="gcard" href="2026-12-14-nop-at-lal/" data-teams="NOP LAL">
+          <span class="gtop"><time data-t="2026-12-15T03:00:00.000Z" data-fmt="time">2026-12-15T03:00:00.000Z</time></span>
+          <span class="grow "><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>8-18</b></span>
+          <span class="grow "><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>18-6</b></span></a></div></section>
+<section class="gday" id="d2026-12-13"><div class="sec-h"><h2>Sunday 13 December</h2><span class="muted small">6 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-13-bos-at-bkn/" data-teams="BOS BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>105</b></span></a><a class="gcard" href="2026-12-13-tor-at-okc/" data-teams="TOR OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>116</b></span></a><a class="gcard" href="2026-12-13-det-at-ind/" data-teams="DET IND">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>108</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>122</b></span></a><a class="gcard" href="2026-12-13-hou-at-chi/" data-teams="HOU CHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>107</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">CHI</span><span class="gn">Bulls</span><b>115</b></span></a><a class="gcard" href="2026-12-13-lac-at-sas/" data-teams="LAC SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>106</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>111</b></span></a><a class="gcard" href="2026-12-13-nop-at-sac/" data-teams="NOP SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>122</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>110</b></span></a></div></section><section class="gday" id="d2026-12-12"><div class="sec-h"><h2>Saturday 12 December</h2><span class="muted small">8 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-12-mil-at-mem/" data-teams="MIL MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>136</b></span></a><a class="gcard" href="2026-12-12-cha-at-was/" data-teams="CHA WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>96</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>90</b></span></a><a class="gcard" href="2026-12-12-orl-at-phi/" data-teams="ORL PHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">PHI</span><span class="gn">76ers</span><b>100</b></span></a><a class="gcard" href="2026-12-12-gsw-at-cle/" data-teams="GSW CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>106</b></span></a><a class="gcard" href="2026-12-12-nyk-at-mia/" data-teams="NYK MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>104</b></span></a><a class="gcard" href="2026-12-12-min-at-phx/" data-teams="MIN PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>131</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>119</b></span></a><a class="gcard" href="2026-12-12-den-at-uta/" data-teams="DEN UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#8B2131">DEN</span><span class="gn">Nuggets</span><b>137</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>123</b></span></a><a class="gcard" href="2026-12-12-atl-at-por/" data-teams="ATL POR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#000000">POR</span><span class="gn">Trail Blazers</span><b>114</b></span></a></div></section><section class="gday" id="d2026-12-11"><div class="sec-h"><h2>Friday 11 December</h2><span class="muted small">1 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-11-sas-at-bos/" data-teams="SAS BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>84</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>94</b></span></a></div></section><section class="gday" id="d2026-12-10"><div class="sec-h"><h2>Thursday 10 December</h2><span class="muted small">13 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-10-nyk-at-cha/" data-teams="NYK CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>103</b></span></a><a class="gcard" href="2026-12-10-det-at-phi/" data-teams="DET PHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>110</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>93</b></span></a><a class="gcard" href="2026-12-10-ind-at-was/" data-teams="IND WAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>106</b></span></a><a class="gcard" href="2026-12-10-chi-at-orl/" data-teams="CHI ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>106</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>101</b></span></a><a class="gcard" href="2026-12-10-nop-at-bkn/" data-teams="NOP BKN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>116</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>121</b></span></a><a class="gcard" href="2026-12-10-cle-at-mia/" data-teams="CLE MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#041E42">CLE</span><span class="gn">Cavaliers</span><b>89</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>139</b></span></a><a class="gcard" href="2026-12-10-por-at-dal/" data-teams="POR DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>95</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>129</b></span></a><a class="gcard" href="2026-12-10-tor-at-mil/" data-teams="TOR MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>130</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>119</b></span></a><a class="gcard" href="2026-12-10-okc-at-phx/" data-teams="OKC PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>104</b></span></a><a class="gcard" href="2026-12-10-min-at-sac/" data-teams="MIN SAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>106</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>109</b></span></a><a class="gcard" href="2026-12-10-den-at-gsw/" data-teams="DEN GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>142</b></span></a><a class="gcard" href="2026-12-10-uta-at-lal/" data-teams="UTA LAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>119</b></span></a><a class="gcard" href="2026-12-10-hou-at-lac/" data-teams="HOU LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">HOU</span><span class="gn">Rockets</span><b>127</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>113</b></span></a></div></section><section class="gday" id="d2026-12-08"><div class="sec-h"><h2>Tuesday 8 December</h2><span class="muted small">2 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-08-bos-at-atl/" data-teams="BOS ATL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>97</b></span></a><a class="gcard" href="2026-12-08-sas-at-mem/" data-teams="SAS MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">SAS</span><span class="gn">Spurs</span><b>109</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>91</b></span></a></div></section><section class="gday" id="d2026-12-07"><div class="sec-h"><h2>Monday 7 December</h2><span class="muted small">4 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-07-mia-at-ind/" data-teams="MIA IND">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>138</b></span></a><a class="gcard" href="2026-12-07-cha-at-tor/" data-teams="CHA TOR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>117</b></span></a><a class="gcard" href="2026-12-07-bkn-at-chi/" data-teams="BKN CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>91</b></span></a><a class="gcard" href="2026-12-07-gsw-at-nop/" data-teams="GSW NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>119</b></span></a></div></section><section class="gday" id="d2026-12-06"><div class="sec-h"><h2>Sunday 6 December</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-06-phx-at-hou/" data-teams="PHX HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>121</b></span></a><a class="gcard" href="2026-12-06-mil-at-uta/" data-teams="MIL UTA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>109</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>136</b></span></a><a class="gcard" href="2026-12-06-orl-at-cle/" data-teams="ORL CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>105</b></span></a><a class="gcard" href="2026-12-06-was-at-nyk/" data-teams="WAS NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>112</b></span></a><a class="gcard" href="2026-12-06-lal-at-okc/" data-teams="LAL OKC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>113</b></span></a><a class="gcard" href="2026-12-06-lac-at-min/" data-teams="LAC MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>105</b></span></a><a class="gcard" href="2026-12-06-sac-at-den/" data-teams="SAC DEN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>102</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>115</b></span></a></div></section><section class="gday" id="d2026-12-05"><div class="sec-h"><h2>Saturday 5 December</h2><span class="muted small">2 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-05-bos-at-det/" data-teams="BOS DET">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>103</b></span></a><a class="gcard" href="2026-12-05-mem-at-por/" data-teams="MEM POR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>102</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>88</b></span></a></div></section><section class="gday" id="d2026-12-04"><div class="sec-h"><h2>Friday 4 December</h2><span class="muted small">2 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-04-phi-at-atl/" data-teams="PHI ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>107</b></span></a><a class="gcard" href="2026-12-04-sas-at-dal/" data-teams="SAS DAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>129</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>122</b></span></a></div></section><section class="gday" id="d2026-12-03"><div class="sec-h"><h2>Thursday 3 December</h2><span class="muted small">3 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-03-was-at-mia/" data-teams="WAS MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>121</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>125</b></span></a><a class="gcard" href="2026-12-03-cle-at-chi/" data-teams="CLE CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>104</b></span></a><a class="gcard" href="2026-12-03-uta-at-por/" data-teams="UTA POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>109</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>118</b></span></a></div></section><section class="gday" id="d2026-12-02"><div class="sec-h"><h2>Wednesday 2 December</h2><span class="muted small">11 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-02-den-at-phi/" data-teams="DEN PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>119</b></span></a><a class="gcard" href="2026-12-02-mem-at-det/" data-teams="MEM DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>89</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>97</b></span></a><a class="gcard" href="2026-12-02-cha-at-bos/" data-teams="CHA BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>105</b></span></a><a class="gcard" href="2026-12-02-orl-at-dal/" data-teams="ORL DAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">ORL</span><span class="gn">Magic</span><b>104</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>96</b></span></a><a class="gcard" href="2026-12-02-ind-at-atl/" data-teams="IND ATL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>127</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>119</b></span></a><a class="gcard" href="2026-12-02-bkn-at-okc/" data-teams="BKN OKC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>119</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>111</b></span></a><a class="gcard" href="2026-12-02-nyk-at-mil/" data-teams="NYK MIL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>114</b></span></a><a class="gcard" href="2026-12-02-lal-at-nop/" data-teams="LAL NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>129</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>123</b></span></a><a class="gcard" href="2026-12-02-tor-at-sas/" data-teams="TOR SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>109</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>120</b></span></a><a class="gcard" href="2026-12-02-sac-at-phx/" data-teams="SAC PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>101</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>116</b></span></a><a class="gcard" href="2026-12-02-min-at-lac/" data-teams="MIN LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>122</b></span></a></div></section><section class="gday" id="d2026-12-01"><div class="sec-h"><h2>Tuesday 1 December</h2><span class="muted small">8 games</span></div><div class="ggrid"><a class="gcard" href="2026-12-01-mem-at-phi/" data-teams="MEM PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>103</b></span></a><a class="gcard" href="2026-12-01-ind-at-cle/" data-teams="IND CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>107</b></span></a><a class="gcard" href="2026-12-01-atl-at-mia/" data-teams="ATL MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>105</b></span></a><a class="gcard" href="2026-12-01-nyk-at-chi/" data-teams="NYK CHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>123</b></span></a><a class="gcard" href="2026-12-01-tor-at-hou/" data-teams="TOR HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>114</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">HOU</span><span class="gn">Rockets</span><b>119</b></span></a><a class="gcard" href="2026-12-01-lac-at-phx/" data-teams="LAC PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>104</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>94</b></span></a><a class="gcard" href="2026-12-01-uta-at-gsw/" data-teams="UTA GSW">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6F00">GSW</span><span class="gn">Warriors</span><b>110</b></span></a><a class="gcard" href="2026-12-01-min-at-por/" data-teams="MIN POR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>104</b></span></a></div></section><section class="gday" id="d2026-11-30"><div class="sec-h"><h2>Monday 30 November</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-30-was-at-cha/" data-teams="WAS CHA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>115</b></span></a><a class="gcard" href="2026-11-30-den-at-det/" data-teams="DEN DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>112</b></span></a><a class="gcard" href="2026-11-30-lal-at-hou/" data-teams="LAL HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>110</b></span></a><a class="gcard" href="2026-11-30-okc-at-bkn/" data-teams="OKC BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>109</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>101</b></span></a><a class="gcard" href="2026-11-30-sas-at-mil/" data-teams="SAS MIL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>125</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>132</b></span></a><a class="gcard" href="2026-11-30-bos-at-dal/" data-teams="BOS DAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>125</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>101</b></span></a><a class="gcard" href="2026-11-30-nop-at-sac/" data-teams="NOP SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>105</b></span></a></div></section><section class="gday" id="d2026-11-29"><div class="sec-h"><h2>Sunday 29 November</h2><span class="muted small">10 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-29-mia-at-cle/" data-teams="MIA CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#041E42">CLE</span><span class="gn">Cavaliers</span><b>119</b></span></a><a class="gcard" href="2026-11-29-bos-at-sas/" data-teams="BOS SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>126</b></span></a><a class="gcard" href="2026-11-29-lal-at-mem/" data-teams="LAL MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>103</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>95</b></span></a><a class="gcard" href="2026-11-29-phx-at-uta/" data-teams="PHX UTA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>112</b></span></a><a class="gcard" href="2026-11-29-orl-at-det/" data-teams="ORL DET">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>108</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>101</b></span></a><a class="gcard" href="2026-11-29-den-at-tor/" data-teams="DEN TOR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>118</b></span></a><a class="gcard" href="2026-11-29-nop-at-por/" data-teams="NOP POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>109</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>112</b></span></a><a class="gcard" href="2026-11-29-atl-at-nyk/" data-teams="ATL NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>108</b></span></a><a class="gcard" href="2026-11-29-lac-at-gsw/" data-teams="LAC GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>105</b></span></a><a class="gcard" href="2026-11-29-min-at-sac/" data-teams="MIN SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>98</b></span></a></div></section><section class="gday" id="d2026-11-28"><div class="sec-h"><h2>Saturday 28 November</h2><span class="muted small">5 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-28-orl-at-was/" data-teams="ORL WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>91</b></span></a><a class="gcard" href="2026-11-28-bkn-at-cha/" data-teams="BKN CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>116</b></span></a><a class="gcard" href="2026-11-28-ind-at-chi/" data-teams="IND CHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>107</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>108</b></span></a><a class="gcard" href="2026-11-28-okc-at-mil/" data-teams="OKC MIL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>119</b></span></a><a class="gcard" href="2026-11-28-phi-at-hou/" data-teams="PHI HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>93</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>131</b></span></a></div></section><section class="gday" id="d2026-11-27"><div class="sec-h"><h2>Friday 27 November</h2><span class="muted small">11 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-27-mia-at-nyk/" data-teams="MIA NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>108</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>105</b></span></a><a class="gcard" href="2026-11-27-phi-at-ind/" data-teams="PHI IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>87</b></span></a><a class="gcard" href="2026-11-27-mil-at-det/" data-teams="MIL DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>113</b></span></a><a class="gcard" href="2026-11-27-bkn-at-tor/" data-teams="BKN TOR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>124</b></span></a><a class="gcard" href="2026-11-27-atl-at-bos/" data-teams="ATL BOS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>87</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>86</b></span></a><a class="gcard" href="2026-11-27-mem-at-min/" data-teams="MEM MIN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>109</b></span></a><a class="gcard" href="2026-11-27-dal-at-phx/" data-teams="DAL PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>109</b></span></a><a class="gcard" href="2026-11-27-nop-at-lac/" data-teams="NOP LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>105</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>104</b></span></a><a class="gcard" href="2026-11-27-den-at-uta/" data-teams="DEN UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#8B2131">DEN</span><span class="gn">Nuggets</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>107</b></span></a><a class="gcard" href="2026-11-27-gsw-at-por/" data-teams="GSW POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>116</b></span></a><a class="gcard" href="2026-11-27-lal-at-sas/" data-teams="LAL SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>99</b></span></a></div></section><section class="gday" id="d2026-11-25"><div class="sec-h"><h2>Wednesday 25 November</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-25-mia-at-phi/" data-teams="MIA PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>111</b></span></a><a class="gcard" href="2026-11-25-chi-at-cha/" data-teams="CHI CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>107</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>105</b></span></a><a class="gcard" href="2026-11-25-cle-at-nyk/" data-teams="CLE NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>102</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>121</b></span></a><a class="gcard" href="2026-11-25-min-at-okc/" data-teams="MIN OKC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>106</b></span></a><a class="gcard" href="2026-11-25-lac-at-mem/" data-teams="LAC MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>115</b></span></a><a class="gcard" href="2026-11-25-bkn-at-mil/" data-teams="BKN MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>104</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>97</b></span></a><a class="gcard" href="2026-11-25-phx-at-hou/" data-teams="PHX HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>116</b></span></a><a class="gcard" href="2026-11-25-sac-at-gsw/" data-teams="SAC GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">GSW</span><span class="gn">Warriors</span><b>129</b></span></a><a class="gcard" href="2026-11-25-sas-at-por/" data-teams="SAS POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>116</b></span></a></div></section><section class="gday" id="d2026-11-24"><div class="sec-h"><h2>Tuesday 24 November</h2><span class="muted small">3 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-24-det-at-orl/" data-teams="DET ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>104</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>86</b></span></a><a class="gcard" href="2026-11-24-bos-at-was/" data-teams="BOS WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>131</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>116</b></span></a><a class="gcard" href="2026-11-24-dal-at-den/" data-teams="DAL DEN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>101</b></span></a></div></section><section class="gday" id="d2026-11-23"><div class="sec-h"><h2>Monday 23 November</h2><span class="muted small">10 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-23-mem-at-cha/" data-teams="MEM CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>111</b></span></a><a class="gcard" href="2026-11-23-por-at-phi/" data-teams="POR PHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>111</b></span></a><a class="gcard" href="2026-11-23-okc-at-ind/" data-teams="OKC IND">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>120</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>125</b></span></a><a class="gcard" href="2026-11-23-bkn-at-min/" data-teams="BKN MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>116</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>142</b></span></a><a class="gcard" href="2026-11-23-mil-at-tor/" data-teams="MIL TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>111</b></span></a><a class="gcard" href="2026-11-23-cle-at-chi/" data-teams="CLE CHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>108</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>122</b></span></a><a class="gcard" href="2026-11-23-phx-at-nop/" data-teams="PHX NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>119</b></span></a><a class="gcard" href="2026-11-23-lac-at-hou/" data-teams="LAC HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">HOU</span><span class="gn">Rockets</span><b>116</b></span></a><a class="gcard" href="2026-11-23-uta-at-lal/" data-teams="UTA LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>109</b></span></a><a class="gcard" href="2026-11-23-sas-at-sac/" data-teams="SAS SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>107</b></span></a></div></section><section class="gday" id="d2026-11-22"><div class="sec-h"><h2>Sunday 22 November</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-22-det-at-atl/" data-teams="DET ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D42BA">DET</span><span class="gn">Pistons</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>107</b></span></a><a class="gcard" href="2026-11-22-okc-at-mia/" data-teams="OKC MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>113</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>123</b></span></a><a class="gcard" href="2026-11-22-den-at-chi/" data-teams="DEN CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>151</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>145</b></span></a><a class="gcard" href="2026-11-22-dal-at-uta/" data-teams="DAL UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5b6770">DAL</span><span class="gn">Mavericks</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>114</b></span></a><a class="gcard" href="2026-11-22-orl-at-was/" data-teams="ORL WAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>116</b></span></a><a class="gcard" href="2026-11-22-ind-at-nyk/" data-teams="IND NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>106</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>113</b></span></a><a class="gcard" href="2026-11-22-bos-at-gsw/" data-teams="BOS GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>87</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>88</b></span></a></div></section><section class="gday" id="d2026-11-21"><div class="sec-h"><h2>Saturday 21 November</h2><span class="muted small">6 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-21-mil-at-phi/" data-teams="MIL PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>129</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>132</b></span></a><a class="gcard" href="2026-11-21-por-at-nyk/" data-teams="POR NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>97</b></span></a><a class="gcard" href="2026-11-21-mem-at-min/" data-teams="MEM MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>95</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>104</b></span></a><a class="gcard" href="2026-11-21-nop-at-sas/" data-teams="NOP SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>91</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>114</b></span></a><a class="gcard" href="2026-11-21-lac-at-dal/" data-teams="LAC DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>110</b></span></a><a class="gcard" href="2026-11-21-bos-at-sac/" data-teams="BOS SAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>97</b></span></a></div></section><section class="gday" id="d2026-11-20"><div class="sec-h"><h2>Friday 20 November</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-20-cha-at-atl/" data-teams="CHA ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>111</b></span></a><a class="gcard" href="2026-11-20-orl-at-bkn/" data-teams="ORL BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>111</b></span></a><a class="gcard" href="2026-11-20-ind-at-cle/" data-teams="IND CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>119</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>128</b></span></a><a class="gcard" href="2026-11-20-tor-at-det/" data-teams="TOR DET">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>105</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D42BA">DET</span><span class="gn">Pistons</span><b>102</b></span></a><a class="gcard" href="2026-11-20-nop-at-okc/" data-teams="NOP OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>120</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>126</b></span></a><a class="gcard" href="2026-11-20-was-at-chi/" data-teams="WAS CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>98</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>94</b></span></a><a class="gcard" href="2026-11-20-phx-at-uta/" data-teams="PHX UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>101</b></span></a><a class="gcard" href="2026-11-20-sac-at-lal/" data-teams="SAC LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>106</b></span></a><a class="gcard" href="2026-11-20-hou-at-den/" data-teams="HOU DEN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>124</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>133</b></span></a></div></section><section class="gday" id="d2026-11-19"><div class="sec-h"><h2>Thursday 19 November</h2><span class="muted small">4 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-19-lac-at-sas/" data-teams="LAC SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>112</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>124</b></span></a><a class="gcard" href="2026-11-19-nyk-at-min/" data-teams="NYK MIN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>102</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>99</b></span></a><a class="gcard" href="2026-11-19-por-at-mil/" data-teams="POR MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>114</b></span></a><a class="gcard" href="2026-11-19-gsw-at-mem/" data-teams="GSW MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>126</b></span></a></div></section><section class="gday" id="d2026-11-18"><div class="sec-h"><h2>Wednesday 18 November</h2><span class="muted small">12 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-18-mem-at-cle/" data-teams="MEM CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>121</b></span></a><a class="gcard" href="2026-11-18-hou-at-ind/" data-teams="HOU IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>119</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>104</b></span></a><a class="gcard" href="2026-11-18-phi-at-orl/" data-teams="PHI ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">PHI</span><span class="gn">76ers</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>116</b></span></a><a class="gcard" href="2026-11-18-mil-at-mia/" data-teams="MIL MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>130</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>137</b></span></a><a class="gcard" href="2026-11-18-chi-at-bkn/" data-teams="CHI BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>137</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>107</b></span></a><a class="gcard" href="2026-11-18-was-at-tor/" data-teams="WAS TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>103</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>99</b></span></a><a class="gcard" href="2026-11-18-atl-at-okc/" data-teams="ATL OKC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>112</b></span></a><a class="gcard" href="2026-11-18-gsw-at-dal/" data-teams="GSW DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6F00">GSW</span><span class="gn">Warriors</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>116</b></span></a><a class="gcard" href="2026-11-18-det-at-nop/" data-teams="DET NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>122</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>109</b></span></a><a class="gcard" href="2026-11-18-bos-at-den/" data-teams="BOS DEN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>101</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>105</b></span></a><a class="gcard" href="2026-11-18-phx-at-sac/" data-teams="PHX SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>107</b></span></a><a class="gcard" href="2026-11-18-uta-at-lal/" data-teams="UTA LAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>109</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>97</b></span></a></div></section><section class="gday" id="d2026-11-17"><div class="sec-h"><h2>Tuesday 17 November</h2><span class="muted small">5 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-17-nyk-at-tor/" data-teams="NYK TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>102</b></span></a><a class="gcard" href="2026-11-17-por-at-min/" data-teams="POR MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>106</b></span></a><a class="gcard" href="2026-11-17-det-at-sas/" data-teams="DET SAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>105</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>93</b></span></a><a class="gcard" href="2026-11-17-uta-at-lac/" data-teams="UTA LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>107</b></span></a><a class="gcard" href="2026-11-17-cha-at-lal/" data-teams="CHA LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>114</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>118</b></span></a></div></section><section class="gday" id="d2026-11-16"><div class="sec-h"><h2>Monday 16 November</h2><span class="muted small">8 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-16-orl-at-bos/" data-teams="ORL BOS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>105</b></span></a><a class="gcard" href="2026-11-16-mem-at-was/" data-teams="MEM WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>136</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>120</b></span></a><a class="gcard" href="2026-11-16-chi-at-cle/" data-teams="CHI CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>115</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>126</b></span></a><a class="gcard" href="2026-11-16-phi-at-bkn/" data-teams="PHI BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>135</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>123</b></span></a><a class="gcard" href="2026-11-16-hou-at-mia/" data-teams="HOU MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">MIA</span><span class="gn">Heat</span><b>128</b></span></a><a class="gcard" href="2026-11-16-gsw-at-nop/" data-teams="GSW NOP">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>115</b></span></a><a class="gcard" href="2026-11-16-por-at-min/" data-teams="POR MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>106</b></span></a><a class="gcard" href="2026-11-16-phx-at-den/" data-teams="PHX DEN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>105</b></span></a></div></section><section class="gday" id="d2026-11-15"><div class="sec-h"><h2>Sunday 15 November</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-15-ind-at-phi/" data-teams="IND PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>124</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>131</b></span></a><a class="gcard" href="2026-11-15-lal-at-phx/" data-teams="LAL PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>131</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>123</b></span></a><a class="gcard" href="2026-11-15-cha-at-lac/" data-teams="CHA LAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>113</b></span></a><a class="gcard" href="2026-11-15-sas-at-uta/" data-teams="SAS UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>110</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>102</b></span></a><a class="gcard" href="2026-11-15-dal-at-bos/" data-teams="DAL BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>131</b></span></a><a class="gcard" href="2026-11-15-nyk-at-tor/" data-teams="NYK TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>112</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>108</b></span></a><a class="gcard" href="2026-11-15-hou-at-was/" data-teams="HOU WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>147</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>119</b></span></a><a class="gcard" href="2026-11-15-atl-at-mil/" data-teams="ATL MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>106</b></span></a><a class="gcard" href="2026-11-15-okc-at-sac/" data-teams="OKC SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>125</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>103</b></span></a></div></section><section class="gday" id="d2026-11-14"><div class="sec-h"><h2>Saturday 14 November</h2><span class="muted small">5 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-14-den-at-nop/" data-teams="DEN NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>108</b></span></a><a class="gcard" href="2026-11-14-dal-at-cle/" data-teams="DAL CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>127</b></span></a><a class="gcard" href="2026-11-14-bkn-at-mem/" data-teams="BKN MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>129</b></span></a><a class="gcard" href="2026-11-14-chi-at-min/" data-teams="CHI MIN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>106</b></span></a><a class="gcard" href="2026-11-14-det-at-mia/" data-teams="DET MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D42BA">DET</span><span class="gn">Pistons</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>137</b></span></a></div></section><section class="gday" id="d2026-11-13"><div class="sec-h"><h2>Friday 13 November</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-13-mil-at-orl/" data-teams="MIL ORL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>107</b></span></a><a class="gcard" href="2026-11-13-nyk-at-ind/" data-teams="NYK IND">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>106</b></span></a><a class="gcard" href="2026-11-13-atl-at-chi/" data-teams="ATL CHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">CHI</span><span class="gn">Bulls</span><b>125</b></span></a><a class="gcard" href="2026-11-13-mem-at-nop/" data-teams="MEM NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>142</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>111</b></span></a><a class="gcard" href="2026-11-13-cle-at-mia/" data-teams="CLE MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#041E42">CLE</span><span class="gn">Cavaliers</span><b>121</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>133</b></span></a><a class="gcard" href="2026-11-13-uta-at-hou/" data-teams="UTA HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>118</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>125</b></span></a><a class="gcard" href="2026-11-13-gsw-at-sas/" data-teams="GSW SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>85</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>123</b></span></a><a class="gcard" href="2026-11-13-por-at-sac/" data-teams="POR SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>107</b></span></a><a class="gcard" href="2026-11-13-okc-at-lac/" data-teams="OKC LAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>112</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>113</b></span></a></div></section><section class="gday" id="d2026-11-12"><div class="sec-h"><h2>Thursday 12 November</h2><span class="muted small">4 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-12-tor-at-phi/" data-teams="TOR PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>112</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>123</b></span></a><a class="gcard" href="2026-11-12-det-at-was/" data-teams="DET WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>144</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>140</b></span></a><a class="gcard" href="2026-11-12-dal-at-min/" data-teams="DAL MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>133</b></span></a><a class="gcard" href="2026-11-12-cha-at-phx/" data-teams="CHA PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>101</b></span></a></div></section><section class="gday" id="d2026-11-11"><div class="sec-h"><h2>Wednesday 11 November</h2><span class="muted small">10 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-11-was-at-ind/" data-teams="WAS IND">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>101</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>114</b></span></a><a class="gcard" href="2026-11-11-bos-at-tor/" data-teams="BOS TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>98</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>93</b></span></a><a class="gcard" href="2026-11-11-cle-at-nyk/" data-teams="CLE NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>107</b></span></a><a class="gcard" href="2026-11-11-bkn-at-nop/" data-teams="BKN NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>145</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>111</b></span></a><a class="gcard" href="2026-11-11-lal-at-mil/" data-teams="LAL MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>112</b></span></a><a class="gcard" href="2026-11-11-sas-at-chi/" data-teams="SAS CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>119</b></span></a><a class="gcard" href="2026-11-11-den-at-mem/" data-teams="DEN MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>118</b></span></a><a class="gcard" href="2026-11-11-orl-at-uta/" data-teams="ORL UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>108</b></span></a><a class="gcard" href="2026-11-11-gsw-at-hou/" data-teams="GSW HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>108</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>115</b></span></a><a class="gcard" href="2026-11-11-okc-at-por/" data-teams="OKC POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>108</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>118</b></span></a></div></section><section class="gday" id="d2026-11-10"><div class="sec-h"><h2>Tuesday 10 November</h2><span class="muted small">6 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-10-mil-at-nyk/" data-teams="MIL NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>85</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>117</b></span></a><a class="gcard" href="2026-11-10-bos-at-phi/" data-teams="BOS PHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>101</b></span></a><a class="gcard" href="2026-11-10-lac-at-phx/" data-teams="LAC PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>133</b></span></a><a class="gcard" href="2026-11-10-mia-at-uta/" data-teams="MIA UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>109</b></span></a><a class="gcard" href="2026-11-10-orl-at-sac/" data-teams="ORL SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>107</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>100</b></span></a><a class="gcard" href="2026-11-10-okc-at-por/" data-teams="OKC POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>123</b></span></a></div></section><section class="gday" id="d2026-11-09"><div class="sec-h"><h2>Monday 9 November</h2><span class="muted small">8 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-09-cle-at-cha/" data-teams="CLE CHA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>112</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>124</b></span></a><a class="gcard" href="2026-11-09-lal-at-atl/" data-teams="LAL ATL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>114</b></span></a><a class="gcard" href="2026-11-09-was-at-det/" data-teams="WAS DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>122</b></span></a><a class="gcard" href="2026-11-09-mem-at-tor/" data-teams="MEM TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>102</b></span></a><a class="gcard" href="2026-11-09-ind-at-dal/" data-teams="IND DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6A00">IND</span><span class="gn">Pacers</span><b>122</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>125</b></span></a><a class="gcard" href="2026-11-09-den-at-hou/" data-teams="DEN HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>110</b></span></a><a class="gcard" href="2026-11-09-sas-at-phx/" data-teams="SAS PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>122</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>96</b></span></a><a class="gcard" href="2026-11-09-nop-at-gsw/" data-teams="NOP GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>87</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>138</b></span></a></div></section><section class="gday" id="d2026-11-08"><div class="sec-h"><h2>Sunday 8 November</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-08-phi-at-chi/" data-teams="PHI CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>127</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>121</b></span></a><a class="gcard" href="2026-11-08-lal-at-det/" data-teams="LAL DET">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>116</b></span></a><a class="gcard" href="2026-11-08-uta-at-min/" data-teams="UTA MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5B2B82">UTA</span><span class="gn">Jazz</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>115</b></span></a><a class="gcard" href="2026-11-08-bkn-at-dal/" data-teams="BKN DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>93</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>130</b></span></a><a class="gcard" href="2026-11-08-bos-at-mil/" data-teams="BOS MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#7A6340">MIL</span><span class="gn">Bucks</span><b>97</b></span></a><a class="gcard" href="2026-11-08-mia-at-sac/" data-teams="MIA SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>108</b></span></a><a class="gcard" href="2026-11-08-nop-at-lac/" data-teams="NOP LAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>123</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>139</b></span></a></div></section><section class="gday" id="d2026-11-07"><div class="sec-h"><h2>Saturday 7 November</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-07-den-at-ind/" data-teams="DEN IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6A00">IND</span><span class="gn">Pacers</span><b>102</b></span></a><a class="gcard" href="2026-11-07-bkn-at-atl/" data-teams="BKN ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>121</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>124</b></span></a><a class="gcard" href="2026-11-07-was-at-okc/" data-teams="WAS OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>75</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>114</b></span></a><a class="gcard" href="2026-11-07-nyk-at-cle/" data-teams="NYK CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>109</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>97</b></span></a><a class="gcard" href="2026-11-07-orl-at-gsw/" data-teams="ORL GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>119</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>126</b></span></a><a class="gcard" href="2026-11-07-hou-at-phx/" data-teams="HOU PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>102</b></span></a><a class="gcard" href="2026-11-07-sas-at-por/" data-teams="SAS POR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>125</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>103</b></span></a></div></section><section class="gday" id="d2026-11-06"><div class="sec-h"><h2>Friday 6 November</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-06-was-at-atl/" data-teams="WAS ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>132</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>139</b></span></a><a class="gcard" href="2026-11-06-bos-at-cha/" data-teams="BOS CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>119</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>80</b></span></a><a class="gcard" href="2026-11-06-phi-at-cle/" data-teams="PHI CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>95</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>119</b></span></a><a class="gcard" href="2026-11-06-min-at-nop/" data-teams="MIN NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>109</b></span></a><a class="gcard" href="2026-11-06-okc-at-mem/" data-teams="OKC MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>97</b></span></a><a class="gcard" href="2026-11-06-uta-at-dal/" data-teams="UTA DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5b6770">DAL</span><span class="gn">Mavericks</span><b>112</b></span></a><a class="gcard" href="2026-11-06-tor-at-mil/" data-teams="TOR MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>107</b></span></a><a class="gcard" href="2026-11-06-por-at-lal/" data-teams="POR LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>118</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>124</b></span></a><a class="gcard" href="2026-11-06-sas-at-sac/" data-teams="SAS SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>109</b></span></a></div></section><section class="gday" id="d2026-11-05"><div class="sec-h"><h2>Thursday 5 November</h2><span class="muted small">2 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-05-orl-at-phx/" data-teams="ORL PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>117</b></span></a><a class="gcard" href="2026-11-05-mia-at-gsw/" data-teams="MIA GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>120</b></span></a></div></section><section class="gday" id="d2026-11-04"><div class="sec-h"><h2>Wednesday 4 November</h2><span class="muted small">14 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-04-atl-at-was/" data-teams="ATL WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>120</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>105</b></span></a><a class="gcard" href="2026-11-04-phi-at-det/" data-teams="PHI DET">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>112</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>106</b></span></a><a class="gcard" href="2026-11-04-mil-at-bos/" data-teams="MIL BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#7A6340">MIL</span><span class="gn">Bucks</span><b>102</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>109</b></span></a><a class="gcard" href="2026-11-04-cha-at-bkn/" data-teams="CHA BKN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>104</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>114</b></span></a><a class="gcard" href="2026-11-04-chi-at-nyk/" data-teams="CHI NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>135</b></span></a><a class="gcard" href="2026-11-04-uta-at-nop/" data-teams="UTA NOP">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>113</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>120</b></span></a><a class="gcard" href="2026-11-04-ind-at-mem/" data-teams="IND MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>107</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>103</b></span></a><a class="gcard" href="2026-11-04-cle-at-okc/" data-teams="CLE OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>116</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>124</b></span></a><a class="gcard" href="2026-11-04-min-at-hou/" data-teams="MIN HOU">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>107</b></span></a><a class="gcard" href="2026-11-04-por-at-phx/" data-teams="POR PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>119</b></span></a><a class="gcard" href="2026-11-04-tor-at-den/" data-teams="TOR DEN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>109</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>128</b></span></a><a class="gcard" href="2026-11-04-dal-at-sas/" data-teams="DAL SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>112</b></span></a><a class="gcard" href="2026-11-04-lal-at-sac/" data-teams="LAL SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>103</b></span></a><a class="gcard" href="2026-11-04-mia-at-lac/" data-teams="MIA LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">MIA</span><span class="gn">Heat</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>116</b></span></a></div></section><section class="gday" id="d2026-11-02"><div class="sec-h"><h2>Monday 2 November</h2><span class="muted small">15 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-02-okc-at-cle/" data-teams="OKC CLE">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>112</b></span></a><a class="gcard" href="2026-11-02-chi-at-phi/" data-teams="CHI PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>107</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>126</b></span></a><a class="gcard" href="2026-11-02-atl-at-ind/" data-teams="ATL IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>108</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>104</b></span></a><a class="gcard" href="2026-11-02-was-at-orl/" data-teams="WAS ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>103</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>94</b></span></a><a class="gcard" href="2026-11-02-det-at-cha/" data-teams="DET CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>91</b></span></a><a class="gcard" href="2026-11-02-bkn-at-nyk/" data-teams="BKN NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>90</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>103</b></span></a><a class="gcard" href="2026-11-02-sac-at-dal/" data-teams="SAC DAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>100</b></span></a><a class="gcard" href="2026-11-02-mil-at-min/" data-teams="MIL MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>100</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#236192">MIN</span><span class="gn">Timberwolves</span><b>112</b></span></a><a class="gcard" href="2026-11-02-nop-at-mem/" data-teams="NOP MEM">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>135</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>134</b></span></a><a class="gcard" href="2026-11-02-uta-at-sas/" data-teams="UTA SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>119</b></span></a><a class="gcard" href="2026-11-02-bos-at-hou/" data-teams="BOS HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>93</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>109</b></span></a><a class="gcard" href="2026-11-02-por-at-den/" data-teams="POR DEN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>118</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>110</b></span></a><a class="gcard" href="2026-11-02-mia-at-lal/" data-teams="MIA LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>138</b></span></a><a class="gcard" href="2026-11-02-tor-at-lac/" data-teams="TOR LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">TOR</span><span class="gn">Raptors</span><b>125</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>118</b></span></a><a class="gcard" href="2026-11-02-phx-at-gsw/" data-teams="PHX GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>113</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>116</b></span></a></div></section><section class="gday" id="d2026-11-01"><div class="sec-h"><h2>Sunday 1 November</h2><span class="muted small">4 games</span></div><div class="ggrid"><a class="gcard" href="2026-11-01-bos-at-orl/" data-teams="BOS ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>108</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>97</b></span></a><a class="gcard" href="2026-11-01-bkn-at-ind/" data-teams="BKN IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>98</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>90</b></span></a><a class="gcard" href="2026-11-01-lac-at-gsw/" data-teams="LAC GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>112</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>124</b></span></a><a class="gcard" href="2026-11-01-tor-at-lal/" data-teams="TOR LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>125</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>131</b></span></a></div></section><section class="gday" id="d2026-10-31"><div class="sec-h"><h2>Saturday 31 October</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-31-por-at-uta/" data-teams="POR UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>112</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>90</b></span></a><a class="gcard" href="2026-10-31-phi-at-cha/" data-teams="PHI CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>109</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>104</b></span></a><a class="gcard" href="2026-10-31-atl-at-nop/" data-teams="ATL NOP">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>121</b></span></a><a class="gcard" href="2026-10-31-cle-at-mil/" data-teams="CLE MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>136</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>111</b></span></a><a class="gcard" href="2026-10-31-sac-at-mem/" data-teams="SAC MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>136</b></span></a><a class="gcard" href="2026-10-31-min-at-sas/" data-teams="MIN SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>121</b></span></a><a class="gcard" href="2026-10-31-okc-at-hou/" data-teams="OKC HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>98</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>119</b></span></a></div></section><section class="gday" id="d2026-10-30"><div class="sec-h"><h2>Friday 30 October</h2><span class="muted small">10 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-30-cha-at-was/" data-teams="CHA WAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>79</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>95</b></span></a><a class="gcard" href="2026-10-30-det-at-bkn/" data-teams="DET BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>110</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>94</b></span></a><a class="gcard" href="2026-10-30-chi-at-bos/" data-teams="CHI BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>125</b></span></a><a class="gcard" href="2026-10-30-orl-at-tor/" data-teams="ORL TOR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>114</b></span></a><a class="gcard" href="2026-10-30-nyk-at-phi/" data-teams="NYK PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>93</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>98</b></span></a><a class="gcard" href="2026-10-30-lac-at-min/" data-teams="LAC MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>101</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>127</b></span></a><a class="gcard" href="2026-10-30-hou-at-dal/" data-teams="HOU DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>116</b></span></a><a class="gcard" href="2026-10-30-ind-at-mia/" data-teams="IND MIA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>125</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>145</b></span></a><a class="gcard" href="2026-10-30-den-at-phx/" data-teams="DEN PHX">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>127</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#D55A1E">PHX</span><span class="gn">Suns</span><b>120</b></span></a><a class="gcard" href="2026-10-30-lal-at-gsw/" data-teams="LAL GSW">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>95</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>112</b></span></a></div></section><section class="gday" id="d2026-10-29"><div class="sec-h"><h2>Thursday 29 October</h2><span class="muted small">3 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-29-sac-at-nop/" data-teams="SAC NOP">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>120</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>132</b></span></a><a class="gcard" href="2026-10-29-cle-at-atl/" data-teams="CLE ATL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>114</b></span></a><a class="gcard" href="2026-10-29-mem-at-por/" data-teams="MEM POR">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>103</b></span></a></div></section><section class="gday" id="d2026-10-28"><div class="sec-h"><h2>Wednesday 28 October</h2><span class="muted small">12 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-28-mia-at-atl/" data-teams="MIA ATL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>129</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>117</b></span></a><a class="gcard" href="2026-10-28-cha-at-det/" data-teams="CHA DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>89</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>97</b></span></a><a class="gcard" href="2026-10-28-was-at-cle/" data-teams="WAS CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>111</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>121</b></span></a><a class="gcard" href="2026-10-28-phi-at-ind/" data-teams="PHI IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>109</b></span></a><a class="gcard" href="2026-10-28-orl-at-tor/" data-teams="ORL TOR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>129</b></span></a><a class="gcard" href="2026-10-28-nyk-at-chi/" data-teams="NYK CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>133</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>127</b></span></a><a class="gcard" href="2026-10-28-den-at-nop/" data-teams="DEN NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>104</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>91</b></span></a><a class="gcard" href="2026-10-28-gsw-at-min/" data-teams="GSW MIN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>119</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>114</b></span></a><a class="gcard" href="2026-10-28-hou-at-mil/" data-teams="HOU MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>100</b></span></a><a class="gcard" href="2026-10-28-sas-at-uta/" data-teams="SAS UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>117</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>111</b></span></a><a class="gcard" href="2026-10-28-okc-at-dal/" data-teams="OKC DAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>120</b></span></a><a class="gcard" href="2026-10-28-lal-at-lac/" data-teams="LAL LAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>103</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>87</b></span></a></div></section><section class="gday" id="d2026-10-27"><div class="sec-h"><h2>Tuesday 27 October</h2><span class="muted small">4 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-27-bkn-at-bos/" data-teams="BKN BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>124</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>125</b></span></a><a class="gcard" href="2026-10-27-sac-at-sas/" data-teams="SAC SAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>130</b></span></a><a class="gcard" href="2026-10-27-det-at-nyk/" data-teams="DET NYK">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>97</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>111</b></span></a><a class="gcard" href="2026-10-27-por-at-lal/" data-teams="POR LAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>136</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>129</b></span></a></div></section><section class="gday" id="d2026-10-26"><div class="sec-h"><h2>Monday 26 October</h2><span class="muted small">9 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-26-was-at-cha/" data-teams="WAS CHA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">WAS</span><span class="gn">Wizards</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>110</b></span></a><a class="gcard" href="2026-10-26-min-at-cle/" data-teams="MIN CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>125</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>127</b></span></a><a class="gcard" href="2026-10-26-chi-at-bos/" data-teams="CHI BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>99</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>134</b></span></a><a class="gcard" href="2026-10-26-dal-at-mia/" data-teams="DAL MIA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>113</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>109</b></span></a><a class="gcard" href="2026-10-26-phx-at-okc/" data-teams="PHX OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>114</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>125</b></span></a><a class="gcard" href="2026-10-26-ind-at-mil/" data-teams="IND MIL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>102</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>110</b></span></a><a class="gcard" href="2026-10-26-atl-at-hou/" data-teams="ATL HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">HOU</span><span class="gn">Rockets</span><b>120</b></span></a><a class="gcard" href="2026-10-26-mem-at-uta/" data-teams="MEM UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>110</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>105</b></span></a><a class="gcard" href="2026-10-26-gsw-at-den/" data-teams="GSW DEN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>134</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>114</b></span></a></div></section><section class="gday" id="d2026-10-25"><div class="sec-h"><h2>Sunday 25 October</h2><span class="muted small">7 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-25-lal-at-uta/" data-teams="LAL UTA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>123</b></span></a><a class="gcard" href="2026-10-25-ind-at-bkn/" data-teams="IND BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002D62">IND</span><span class="gn">Pacers</span><b>136</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>109</b></span></a><a class="gcard" href="2026-10-25-orl-at-nyk/" data-teams="ORL NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>102</b></span></a><a class="gcard" href="2026-10-25-lac-at-okc/" data-teams="LAC OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>101</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>108</b></span></a><a class="gcard" href="2026-10-25-tor-at-min/" data-teams="TOR MIN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>94</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>117</b></span></a><a class="gcard" href="2026-10-25-det-at-phi/" data-teams="DET PHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>106</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>93</b></span></a><a class="gcard" href="2026-10-25-mem-at-sac/" data-teams="MEM SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>112</b></span></a></div></section><section class="gday" id="d2026-10-24"><div class="sec-h"><h2>Saturday 24 October</h2><span class="muted small">8 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-24-mia-at-cha/" data-teams="MIA CHA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>115</b></span></a><a class="gcard" href="2026-10-24-mil-at-phi/" data-teams="MIL PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>116</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>127</b></span></a><a class="gcard" href="2026-10-24-bkn-at-cle/" data-teams="BKN CLE">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#2b2b2b">BKN</span><span class="gn">Nets</span><b>121</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>125</b></span></a><a class="gcard" href="2026-10-24-sas-at-dal/" data-teams="SAS DAL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>122</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>106</b></span></a><a class="gcard" href="2026-10-24-was-at-chi/" data-teams="WAS CHI">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>124</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>120</b></span></a><a class="gcard" href="2026-10-24-hou-at-atl/" data-teams="HOU ATL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">HOU</span><span class="gn">Rockets</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>114</b></span></a><a class="gcard" href="2026-10-24-nop-at-den/" data-teams="NOP DEN">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>135</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>141</b></span></a><a class="gcard" href="2026-10-24-gsw-at-phx/" data-teams="GSW PHX">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>122</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>131</b></span></a></div></section><section class="gday" id="d2026-10-23"><div class="sec-h"><h2>Friday 23 October</h2><span class="muted small">12 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-23-chi-at-mil/" data-teams="CHI MIL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>125</b></span></a><a class="gcard" href="2026-10-23-min-at-orl/" data-teams="MIN ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>115</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>93</b></span></a><a class="gcard" href="2026-10-23-tor-at-was/" data-teams="TOR WAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">TOR</span><span class="gn">Raptors</span><b>112</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>102</b></span></a><a class="gcard" href="2026-10-23-nyk-at-bos/" data-teams="NYK BOS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>107</b></span></a><a class="gcard" href="2026-10-23-atl-at-cha/" data-teams="ATL CHA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>81</b></span></a><a class="gcard" href="2026-10-23-dal-at-ind/" data-teams="DAL IND">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>121</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#9A6A00">IND</span><span class="gn">Pacers</span><b>105</b></span></a><a class="gcard" href="2026-10-23-det-at-mia/" data-teams="DET MIA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D42BA">DET</span><span class="gn">Pistons</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>111</b></span></a><a class="gcard" href="2026-10-23-nop-at-uta/" data-teams="NOP UTA">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#85714D">NOP</span><span class="gn">Pelicans</span><b>119</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>120</b></span></a><a class="gcard" href="2026-10-23-hou-at-sas/" data-teams="HOU SAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>114</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>110</b></span></a><a class="gcard" href="2026-10-23-por-at-sac/" data-teams="POR SAC">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>128</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>120</b></span></a><a class="gcard" href="2026-10-23-lac-at-lal/" data-teams="LAC LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>117</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#552583">LAL</span><span class="gn">Lakers</span><b>125</b></span></a><a class="gcard" href="2026-10-23-mem-at-gsw/" data-teams="MEM GSW">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>111</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>108</b></span></a></div></section><section class="gday" id="d2026-10-22"><div class="sec-h"><h2>Thursday 22 October</h2><span class="muted small">2 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-22-cle-at-phi/" data-teams="CLE PHI">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#860038">CLE</span><span class="gn">Cavaliers</span><b>106</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>114</b></span></a><a class="gcard" href="2026-10-22-den-at-okc/" data-teams="DEN OKC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#0E2240">DEN</span><span class="gn">Nuggets</span><b>84</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>96</b></span></a></div></section><section class="gday" id="d2026-10-21"><div class="sec-h"><h2>Wednesday 21 October</h2><span class="muted small">11 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-21-atl-at-orl/" data-teams="ATL ORL">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">ATL</span><span class="gn">Hawks</span><b>132</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0077C0">ORL</span><span class="gn">Magic</span><b>125</b></span></a><a class="gcard" href="2026-10-21-mil-at-was/" data-teams="MIL WAS">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00471B">MIL</span><span class="gn">Bucks</span><b>116</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#002B5C">WAS</span><span class="gn">Wizards</span><b>128</b></span></a><a class="gcard" href="2026-10-21-min-at-mia/" data-teams="MIN MIA">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#0C2340">MIN</span><span class="gn">Timberwolves</span><b>131</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#98002E">MIA</span><span class="gn">Heat</span><b>106</b></span></a><a class="gcard" href="2026-10-21-cha-at-bkn/" data-teams="CHA BKN">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#1D1160">CHA</span><span class="gn">Hornets</span><b>110</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#707780">BKN</span><span class="gn">Nets</span><b>103</b></span></a><a class="gcard" href="2026-10-21-chi-at-tor/" data-teams="CHI TOR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#CE1141">CHI</span><span class="gn">Bulls</span><b>92</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#000000">TOR</span><span class="gn">Raptors</span><b>135</b></span></a><a class="gcard" href="2026-10-21-ind-at-nop/" data-teams="IND NOP">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6A00">IND</span><span class="gn">Pacers</span><b>123</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#0C2340">NOP</span><span class="gn">Pelicans</span><b>120</b></span></a><a class="gcard" href="2026-10-21-uta-at-mem/" data-teams="UTA MEM">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#002B5C">UTA</span><span class="gn">Jazz</span><b>103</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#5D76A9">MEM</span><span class="gn">Grizzlies</span><b>123</b></span></a><a class="gcard" href="2026-10-21-dal-at-hou/" data-teams="DAL HOU">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#00538C">DAL</span><span class="gn">Mavericks</span><b>110</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#CE1141">HOU</span><span class="gn">Rockets</span><b>128</b></span></a><a class="gcard" href="2026-10-21-phx-at-por/" data-teams="PHX POR">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D1160">PHX</span><span class="gn">Suns</span><b>83</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#E03A3E">POR</span><span class="gn">Trail Blazers</span><b>124</b></span></a><a class="gcard" href="2026-10-21-gsw-at-lal/" data-teams="GSW LAL">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#1D428A">GSW</span><span class="gn">Warriors</span><b>105</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#9A6F00">LAL</span><span class="gn">Lakers</span><b>127</b></span></a><a class="gcard" href="2026-10-21-sac-at-lac/" data-teams="SAC LAC">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#5A2D81">SAC</span><span class="gn">Kings</span><b>96</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">LAC</span><span class="gn">Clippers</span><b>121</b></span></a></div></section><section class="gday" id="d2026-10-20"><div class="sec-h"><h2>Tuesday 20 October</h2><span class="muted small">3 games</span></div><div class="ggrid"><a class="gcard" href="2026-10-20-bos-at-det/" data-teams="BOS DET">
+          <span class="gtop">Final</span>
+          <span class="grow l"><span class="tb " style="--tc:#007A33">BOS</span><span class="gn">Celtics</span><b>113</b></span>
+          <span class="grow w"><span class="tb " style="--tc:#C8102E">DET</span><span class="gn">Pistons</span><b>121</b></span></a><a class="gcard" href="2026-10-20-phi-at-nyk/" data-teams="PHI NYK">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#006BB6">PHI</span><span class="gn">76ers</span><b>106</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#F58426">NYK</span><span class="gn">Knicks</span><b>100</b></span></a><a class="gcard" href="2026-10-20-okc-at-sas/" data-teams="OKC SAS">
+          <span class="gtop">Final</span>
+          <span class="grow w"><span class="tb " style="--tc:#007AC1">OKC</span><span class="gn">Thunder</span><b>116</b></span>
+          <span class="grow l"><span class="tb " style="--tc:#6b7378">SAS</span><span class="gn">Spurs</span><b>104</b></span></a></div></section>
+<p class="empty" id="gnone" hidden>No games for this team.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../" aria-label="Swishline home"><span class="word"><span class="sw">swish</span><span class="ln">line</span></span></a>
+    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
+    <div class="foot-links">
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../responsible-gambling/">Play responsibly</a>
+      <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
+      <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
