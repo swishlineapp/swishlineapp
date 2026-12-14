@@ -171,9 +171,9 @@ def ticker(model, depth):
     finals = ""
     for x in [x for x in model["results"] if x["date"] == prev]:
         aw = x["away_pts"] > x["home_pts"]
-        finals += f"""<div class="tk done"><span class="tk-t">Final</span>
+        finals += f"""<a class="tk done" href="{root}games/{x['slug']}/"><span class="tk-t">Final</span>
           <span class="tk-r {'w' if aw else ''}">{badge(x['away'])}<b>{x['away_pts']}</b></span>
-          <span class="tk-r {'' if aw else 'w'}">{badge(x['home'])}<b>{x['home_pts']}</b></span></div>"""
+          <span class="tk-r {'' if aw else 'w'}">{badge(x['home'])}<b>{x['home_pts']}</b></span></a>"""
     if finals:
         finals = '<span class="tk-sep">Last night</span>' + finals
     return f"""<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span>{chips or '<span class="muted small tk-none">No games tonight</span>'}{finals}</div></div></div>"""
@@ -475,7 +475,7 @@ def game_page(g, model):
 
     h2h = [x for x in model["results"] if {x["home"], x["away"]} == {g["home"], g["away"]}]
     h2h_html = "".join(
-        f'<div class="h2h"><span class="muted">{E(x["date"][5:].replace("-", "/"))}</span><span>{badge(x["away"])} <b>{x["away_pts"]}</b> – <b>{x["home_pts"]}</b> {badge(x["home"])}</span></div>'
+        f'<a class="h2h" href="../{x["slug"]}/"><span class="muted">{E(x["date"][5:].replace("-", "/"))}</span><span>{badge(x["away"])} <b>{x["away_pts"]}</b> – <b>{x["home_pts"]}</b> {badge(x["home"])}</span></a>'
         for x in h2h) or '<div class="empty">First meeting this season.</div>'
 
     body = f"""
@@ -492,6 +492,43 @@ def game_page(g, model):
 """
     return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · Swishline", body,
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
+
+
+# --------------------------------------------------------------- final games
+def final_page(x, model):
+    links = model["links"]
+    aw = x["away_pts"] > x["home_pts"]
+
+    def box(team):
+        rows = []
+        for p in model["players"].values():
+            for e in p["log"]:
+                if e["gid"] == x["gid"] and (e.get("home") == (team == x["home"])) and e["opp"] == (x["away"] if team == x["home"] else x["home"]):
+                    rows.append((p, e))
+        rows.sort(key=lambda pe: -pe[1]["min"])
+        body = "".join(f"""<tr onclick="location.href='../../players/{links[p['id']]}/'">
+            <td><div class="pcell">{avatar(p['name'], team, 'sm', p.get('num'))}<a href="../../players/{links[p['id']]}/">{E(p['name'])}</a></div></td>
+            <td class="c">{e['min']}</td><td class="c"><b>{e['pts']}</b></td><td class="c">{e['reb']}</td><td class="c">{e['ast']}</td>
+            <td class="c hs">{e['fg3m']}</td><td class="c hs">{e.get('stl', 0)}</td><td class="c hs">{e.get('blk', 0)}</td>
+            <td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for p, e in rows)
+        top = max(rows, key=lambda pe: pe[1]["pts"], default=None)
+        return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), (f'<span class="muted small">Top scorer: {E(top[0]["name"])}, {top[1]["pts"]}</span>' if top else ''))}
+          <div class="box flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th>
+          <th class="c hs">3PM</th><th class="c hs">STL</th><th class="c hs">BLK</th><th class="c">PRA</th></tr></thead>
+          <tbody>{body or '<tr><td colspan="9" class="muted">No box score available.</td></tr>'}</tbody></table></div></div>"""
+
+    nice = E(nice_date(x["date"]))
+    body = f"""
+<div class="crumbs"><a href="../../">Tonight</a> / {E(x['away'])} @ {E(x['home'])}, {nice}</div>
+<section class="mhead final">
+  <div class="mteam" style="--tc:{color(x['away'])}">{badge(x['away'], 'xl')}<b>{team_a(model, x['away'], '../../')}</b><span class="score {'win' if aw else ''}">{x['away_pts']}</span></div>
+  <div class="mmid"><span class="at">Final</span><span>{nice}</span></div>
+  <div class="mteam" style="--tc:{color(x['home'])}">{badge(x['home'], 'xl')}<b>{team_a(model, x['home'], '../../')}</b><span class="score {'' if aw else 'win'}">{x['home_pts']}</span></div>
+</section>
+<section class="stack">{box(x['away'])}{box(x['home'])}</section>
+"""
+    title = f"{model['team_names'].get(x['away'], x['away'])} {x['away_pts']}, {model['team_names'].get(x['home'], x['home'])} {x['home_pts']}"
+    return page(f"{title}: box score · Swishline", body, f"Final score and full player box score: {title} ({x['date']}).", model, 2)
 
 
 # --------------------------------------------------------------------- teams
@@ -592,7 +629,7 @@ def team_page(t, model):
         ot = model.get("team_info", {}).get(opp)
         opp_html = f'<a href="../{ot["slug"]}/">{badge(opp)}</a>' if ot else badge(opp)
         res += f"""<div class="res"><span class="muted">{E(x['date'][5:].replace('-', '/'))}</span>
-          <span class="ro">{'vs' if home else '@'} {opp_html}</span><span class="wl {'w' if won else 'l'}">{'W' if won else 'L'}</span><b>{mine}–{theirs}</b></div>"""
+          <span class="ro">{'vs' if home else '@'} {opp_html}</span><span class="wl {'w' if won else 'l'}">{'W' if won else 'L'}</span><b><a class="tlink" href="../../games/{x['slug']}/">{mine}–{theirs}</a></b></div>"""
     res = res or '<div class="empty">No games yet.</div>'
 
     trends = [x for x in model["trends"] if x["team"] == team]
@@ -722,7 +759,7 @@ def write_site(model, root: Path):
     w(root / "404.html", not_found_page(model))
     base = "https://swishline.app/"
     urls = ["", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
-           [f"players/{model['links'][pid]}/" for pid in model["players"]] + [f"games/{g['slug']}/" for g in model["games"]]
+           [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     w(root / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
@@ -730,6 +767,8 @@ def write_site(model, root: Path):
         w(root / "players" / model["links"][pid] / "index.html", player_page(pl, model))
     for g in model["games"]:
         w(root / "games" / g["slug"] / "index.html", game_page(g, model))
+    for x in model["results"]:
+        w(root / "games" / x["slug"] / "index.html", final_page(x, model))
 
     index = [{"name": p["name"], "team": p["team"], "slug": model["links"][pid],
               "min": round(sum(e["min"] for e in p["log"][:10]) / len(p["log"][:10]), 1),

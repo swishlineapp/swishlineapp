@@ -13,6 +13,7 @@ On GitHub it runs automatically (see .github/workflows/update-data.yml).
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -353,6 +354,7 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
                 "away": abbr.get(g.get("visitor_team_id"), ""),
                 "home_pts": num(g.get("home_team_score")),
                 "away_pts": num(g.get("visitor_team_score")),
+                "gid": gid,
             }
         if (pid, gid) in seen:
             continue
@@ -418,6 +420,8 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
     # Results and team records
     results = sorted(games_seen.values(), key=lambda x: x["date"], reverse=True)
     results = [x for x in results if x["home_pts"] or x["away_pts"]]
+    for x in results:
+        x["slug"] = f"{x['date']}-{x['away']}-at-{x['home']}".lower()
     record = {}
     for x in results:
         home_won = x["home_pts"] > x["away_pts"]
@@ -442,7 +446,7 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
     for g in slate:
         h, v = team_id_of(g, "home"), team_id_of(g, "visitor")
         ha, va = abbr.get(h, ""), abbr.get(v, "")
-        tip = g.get("datetime") or g.get("status") or ""
+        tip = tip_iso(g, slate_date)
         slug = f"{slate_date or ''}-{va}-at-{ha}".lower()
         games_out.append({
             "slug": slug, "home": ha, "away": va, "home_id": h, "away_id": v,
@@ -581,6 +585,26 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
         "team_names": names,
         "team_info": {ab: ti for ab, ti in team_info.items() if ab in record or any(p["team"] == ab for p in players.values())},
     }
+
+
+def tip_iso(g, fallback_day=""):
+    """Tip-off as a full UTC timestamp, so every visitor's browser can show it in their own timezone.
+    Falls back to turning a US Eastern time like '7:30 pm ET' into one, using the game date."""
+    dt = (g.get("datetime") or "").strip()
+    if dt:
+        return dt
+    status = str(g.get("status") or "").strip()
+    m = re.match(r"^(\d{1,2}):(\d{2})\s*([ap])\.?m\.?\s*(ET|EST|EDT)?$", status, re.I)
+    day = str(g.get("date") or fallback_day or "")[:10]
+    if m and day:
+        from zoneinfo import ZoneInfo
+        h, mi = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "p" else 0), int(m.group(2))
+        try:
+            local = datetime.fromisoformat(day).replace(hour=h, minute=mi, tzinfo=ZoneInfo("America/New_York"))
+            return local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            pass
+    return status
 
 
 # ---------------------------------------------------------------------- main

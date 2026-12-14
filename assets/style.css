@@ -342,3 +342,8 @@ body > main{flex:1 0 auto;width:100%}
 /* dark mode: footer stands apart from the page */
 [data-theme="dark"] .foot{background:#17171f;border-top:1px solid var(--line)}
 [data-theme="dark"] .tb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.mhead.final .score{font-size:40px;font-weight:800;color:var(--muted);line-height:1.1}
+.mhead.final .score.win{color:var(--ink)}
+a.h2h:hover b{color:var(--violet-ink)}
+a.tk.done:hover{background:var(--soft)}
+.mhead.final .at{font-family:"DM Sans",system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.01em}
