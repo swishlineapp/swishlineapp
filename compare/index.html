@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare NBA players · swishline</title>
+<meta name="description" content="Compare two NBA players: averages, form and hit rates side by side.">
+<script>try{var t=localStorage.getItem("sl-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#6D3BFF">
+<meta property="og:site_name" content="swishline">
+<meta property="og:title" content="Compare NBA players · swishline">
+<meta property="og:description" content="Compare two NBA players: averages, form and hit rates side by side.">
+<meta property="og:image" content="https://www.swishline.app/assets/brand/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@swishlineapp">
+</head>
+<body data-root="../">
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="logo" href="../" aria-label="swishline home"><span class="word"><span class="sw">swish</span><span class="ln">line</span></span></a>
+    <nav class="nav"><a href="../" class="">Tonight</a><a href="../games/" class="">Games</a><a href="../trends/" class="">Trends</a><a href="../teams/" class="">Teams</a><a href="../compare/" class="on">Compare</a></nav>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search players" autocomplete="off">
+      <div class="results" id="results"></div>
+    </div>
+    <a class="acct" id="acct" href="../account/" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="currentColor"/></svg><span>Sign in</span></a>
+    <button class="theme" id="theme" aria-label="Switch light or dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mnav wrap"><a href="../" class="">Tonight</a><a href="../games/" class="">Games</a><a href="../trends/" class="">Trends</a><a href="../teams/" class="">Teams</a><a href="../compare/" class="on">Compare</a></nav>
+</header>
+<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span><a class="tk" href="../games/2026-12-14-tor-at-cha/" data-live="TOR-CHA" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#CE1141">TOR</span><em>10-14</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#1D1160">CHA</span><em>6-17</em></span></a><a class="tk" href="../games/2026-12-14-bkn-at-det/" data-live="BKN-DET" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#2b2b2b">BKN</span><em>8-16</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#C8102E">DET</span><em>15-9</em></span></a><a class="tk" href="../games/2026-12-14-phi-at-orl/" data-live="PHI-ORL" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T00:00:00.000Z" data-fmt="time">2026-12-15T00:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#C8102E">PHI</span><em>18-8</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#0077C0">ORL</span><em>12-11</em></span></a><a class="tk" href="../games/2026-12-14-was-at-bos/" data-live="WAS-BOS" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T00:30:00.000Z" data-fmt="time">2026-12-15T00:30:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#002B5C">WAS</span><em>9-16</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#007A33">BOS</span><em>18-8</em></span></a><a class="tk" href="../games/2026-12-14-mia-at-chi/" data-live="MIA-CHI" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#000000">MIA</span><em>16-8</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#CE1141">CHI</span><em>10-14</em></span></a><a class="tk" href="../games/2026-12-14-mil-at-dal/" data-live="MIL-DAL" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#00471B">MIL</span><em>5-21</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#00538C">DAL</span><em>13-10</em></span></a><a class="tk" href="../games/2026-12-14-gsw-at-mem/" data-live="GSW-MEM" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T01:00:00.000Z" data-fmt="time">2026-12-15T01:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#1D428A">GSW</span><em>14-10</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#5D76A9">MEM</span><em>17-9</em></span></a><a class="tk" href="../games/2026-12-14-nyk-at-hou/" data-live="NYK-HOU" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T01:30:00.000Z" data-fmt="time">2026-12-15T01:30:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#F58426">NYK</span><em>13-12</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#CE1141">HOU</span><em>19-6</em></span></a><a class="tk" href="../games/2026-12-14-atl-at-phx/" data-live="ATL-PHX" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#E03A3E">ATL</span><em>15-9</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#1D1160">PHX</span><em>10-14</em></span></a><a class="tk" href="../games/2026-12-14-min-at-uta/" data-live="MIN-UTA" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T02:00:00.000Z" data-fmt="time">2026-12-15T02:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#0C2340">MIN</span><em>19-7</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#5B2B82">UTA</span><em>7-19</em></span></a><a class="tk" href="../games/2026-12-14-nop-at-lal/" data-live="NOP-LAL" data-day="2026-12-14">
+        <span class="tk-t"><time data-t="2026-12-15T03:00:00.000Z" data-fmt="time">2026-12-15T03:00:00.000Z</time></span>
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#0C2340">NOP</span><em>8-18</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#552583">LAL</span><em>18-6</em></span></a><span class="tk-sep">Last night</span><a class="tk done" href="../games/2026-12-13-bos-at-bkn/"><span class="tk-t">Final</span>
+          <span class="tk-r w"><span class="tb " style="--tc:#007A33">BOS</span><b>115</b></span>
+          <span class="tk-r "><span class="tb " style="--tc:#2b2b2b">BKN</span><b>105</b></span></a><a class="tk done" href="../games/2026-12-13-tor-at-okc/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#CE1141">TOR</span><b>110</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#007AC1">OKC</span><b>116</b></span></a><a class="tk done" href="../games/2026-12-13-det-at-ind/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#C8102E">DET</span><b>108</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#002D62">IND</span><b>122</b></span></a><a class="tk done" href="../games/2026-12-13-hou-at-chi/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#CE1141">HOU</span><b>107</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#000000">CHI</span><b>115</b></span></a><a class="tk done" href="../games/2026-12-13-lac-at-sas/"><span class="tk-t">Final</span>
+          <span class="tk-r "><span class="tb " style="--tc:#C8102E">LAC</span><b>106</b></span>
+          <span class="tk-r w"><span class="tb " style="--tc:#6b7378">SAS</span><b>111</b></span></a><a class="tk done" href="../games/2026-12-13-nop-at-sac/"><span class="tk-t">Final</span>
+          <span class="tk-r w"><span class="tb " style="--tc:#0C2340">NOP</span><b>122</b></span>
+          <span class="tk-r "><span class="tb " style="--tc:#5A2D81">SAC</span><b>110</b></span></a></div></div></div>
+<main class="wrap">
+
+<section class="pagehead"><div class="eyebrow">Head to head</div><h1>Compare players</h1>
+<p class="muted">Pick two players to see their averages, form and hit rates side by side.</p></section>
+<div class="cmp-pick">
+  <div class="cpick" data-side="a"><input class="cin" type="search" placeholder="First player" autocomplete="off"><div class="results"></div><div class="ccard"></div></div>
+  <div class="cvs">vs</div>
+  <div class="cpick" data-side="b"><input class="cin" type="search" placeholder="Second player" autocomplete="off"><div class="results"></div><div class="ccard"></div></div>
+</div>
+<div id="cmp-out" hidden>
+  <section><div class="sec-h"><h2>Averages</h2><div class="seg" id="cwin"><button class="on" data-w="0">Season</button><button data-w="10">Last 10</button><button data-w="5">Last 5</button></div></div>
+    <div class="box flush tw"><table class="tbl num ctab"><thead><tr><th class="c ca"></th><th class="c">Stat</th><th class="c cb"></th></tr></thead><tbody id="cavg"></tbody></table></div>
+  </section>
+  <section><div class="sec-h"><h2>Hit rates</h2></div>
+    <div class="seg" id="cmk"><button data-k="pts" class=on>POINTS</button><button data-k="reb">REBOUNDS</button><button data-k="ast">ASSISTS</button><button data-k="fg3m">3-POINTERS</button><button data-k="pra">PTS+REB+AST</button></div>
+    <div class="linebox">Line <button type="button" id="cminus">−</button><input id="cline" type="number" step="1" inputmode="decimal"><button type="button" id="cplus">+</button><span class="muted small">or more in a game</span></div>
+    <div class="box flush tw"><table class="tbl num ctab"><thead><tr><th class="c ca"></th><th class="c">Games</th><th class="c cb"></th></tr></thead><tbody id="crate"></tbody></table></div>
+    <div class="two cform"><div><div class="muted small" id="cfa"></div><div class="boxes" id="cba"></div></div><div><div class="muted small" id="cfb"></div><div class="boxes" id="cbb"></div></div></div>
+  </section>
+</div>
+<p class="note">Regular season and NBA Cup games. Updated <time data-t="2026-12-14T19:30:43Z" data-fmt="full">2026-12-14T19:30:43Z</time>.</p>
+<script src="../assets/compare.js" defer></script>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="../" aria-label="swishline home"><span class="word"><span class="sw">swish</span><span class="ln">line</span></span></a>
+    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
+    <div class="foot-links">
+      <a href="../about/">About</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../responsible-gambling/">Play responsibly</a>
+      <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
+      <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
