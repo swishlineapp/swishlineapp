@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Clowney stats, hit rates &amp; game log · Swishline</title>
+<meta name="description" content="Noah Clowney (BKN) hit rates for points, rebounds, assists and threes, plus full game log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../../">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="#ff6b1a" stroke-width="2.6"/><path d="M2.5 16h27M16 2.5v27M7 9c4 3 4 11 0 14M25 9c-4 3-4 11 0 14" stroke="#ff6b1a" stroke-width="2" opacity=".55"/></svg>
+      <span>SWISHLINE</span>
+    </a>
+    <nav class="nav"><a href="../../" class="">Tonight</a><a href="../../trends/" class="">Trends</a></nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search players…" autocomplete="off">
+      <div class="results" id="results"></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="crumbs"><a href="../../">Tonight</a> / Players / Noah Clowney</div>
+<section class="phead">
+  <span class="av av-lg" style="--tc:#2b2b2b">NC</span>
+  <div class="pinfo">
+    <h1>Noah Clowney</h1>
+    <div class="muted"><span class="tb" style="--tc:#2b2b2b">BKN</span> F · 24 games this season</div>
+    <a class="next" href="../../games/2026-12-14-bkn-at-det/">Next: @ <span class="tb" style="--tc:#C8102E">DET</span> <time data-t="2026-12-15T00:00:00.000Z">2026-12-15T00:00:00.000Z</time> →</a>
+  </div>
+</section>
+<div class="tiles"><div class="tile"><span>GP</span><b>24</b></div><div class="tile"><span>MIN</span><b>22.9</b></div><div class="tile"><span>PTS</span><b>8.1</b></div><div class="tile"><span>REB</span><b>4.0</b></div><div class="tile"><span>AST</span><b>1.3</b></div><div class="tile"><span>3PM</span><b>1.3</b></div><div class="tile"><span>PRA</span><b>13.4</b></div></div>
+
+<section>
+  <div class="sec-h"><h2>Hit rates</h2></div>
+  <div class="panel">
+    <div class="controls">
+      <div class="chips" id="pchips"></div>
+      <div class="linebox"><span>Over</span><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+    </div>
+    <div class="rates" id="rates"></div>
+    <div class="chart" id="chart"></div>
+    <p class="note">Last 20 games, oldest on the left. Green = cleared the line.</p>
+  </div>
+  <div class="panel tw" style="margin-top:14px"><table class="tbl compact">
+    <thead><tr><th>Market</th><th>Line</th><th>L5</th><th>L10</th><th>L20</th><th>Season</th></tr></thead>
+    <tbody id="matrix"></tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>Game log</h2></div>
+  <div class="panel tw"><table class="tbl compact">
+    <thead><tr><th>Date</th><th>Opp</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>PRA</th></tr></thead>
+    <tbody><tr><td>12/13</td><td>vs BOS</td>
+        <td class="mono">28</td><td class="mono">9</td><td class="mono">3</td>
+        <td class="mono">2</td><td class="mono">2</td><td class="mono">14</td></tr><tr><td>12/10</td><td>vs NOP</td>
+        <td class="mono">31</td><td class="mono">9</td><td class="mono">3</td>
+        <td class="mono">1</td><td class="mono">2</td><td class="mono">13</td></tr><tr><td>12/07</td><td>@ CHI</td>
+        <td class="mono">27</td><td class="mono">9</td><td class="mono">4</td>
+        <td class="mono">1</td><td class="mono">0</td><td class="mono">14</td></tr><tr><td>12/02</td><td>@ OKC</td>
+        <td class="mono">27</td><td class="mono">12</td><td class="mono">6</td>
+        <td class="mono">2</td><td class="mono">2</td><td class="mono">20</td></tr><tr><td>11/30</td><td>vs OKC</td>
+        <td class="mono">21</td><td class="mono">15</td><td class="mono">2</td>
+        <td class="mono">2</td><td class="mono">4</td><td class="mono">19</td></tr><tr><td>11/28</td><td>@ CHA</td>
+        <td class="mono">24</td><td class="mono">8</td><td class="mono">4</td>
+        <td class="mono">2</td><td class="mono">2</td><td class="mono">14</td></tr><tr><td>11/27</td><td>@ TOR</td>
+        <td class="mono">21</td><td class="mono">6</td><td class="mono">3</td>
+        <td class="mono">3</td><td class="mono">1</td><td class="mono">12</td></tr><tr><td>11/25</td><td>@ MIL</td>
+        <td class="mono">27</td><td class="mono">17</td><td class="mono">5</td>
+        <td class="mono">1</td><td class="mono">3</td><td class="mono">23</td></tr><tr><td>11/23</td><td>@ MIN</td>
+        <td class="mono">26</td><td class="mono">13</td><td class="mono">2</td>
+        <td class="mono">1</td><td class="mono">3</td><td class="mono">16</td></tr><tr><td>11/20</td><td>vs ORL</td>
+        <td class="mono">22</td><td class="mono">0</td><td class="mono">2</td>
+        <td class="mono">2</td><td class="mono">0</td><td class="mono">4</td></tr><tr><td>11/18</td><td>vs CHI</td>
+        <td class="mono">19</td><td class="mono">7</td><td class="mono">3</td>
+        <td class="mono">1</td><td class="mono">1</td><td class="mono">11</td></tr><tr><td>11/16</td><td>vs PHI</td>
+        <td class="mono">24</td><td class="mono">9</td><td class="mono">3</td>
+        <td class="mono">3</td><td class="mono">1</td><td class="mono">15</td></tr><tr><td>11/14</td><td>@ MEM</td>
+        <td class="mono">35</td><td class="mono">15</td><td class="mono">7</td>
+        <td class="mono">3</td><td class="mono">3</td><td class="mono">25</td></tr><tr><td>11/11</td><td>@ NOP</td>
+        <td class="mono">19</td><td class="mono">16</td><td class="mono">3</td>
+        <td class="mono">0</td><td class="mono">2</td><td class="mono">19</td></tr><tr><td>11/08</td><td>@ DAL</td>
+        <td class="mono">8</td><td class="mono">2</td><td class="mono">0</td>
+        <td class="mono">0</td><td class="mono">0</td><td class="mono">2</td></tr></tbody></table></div>
+</section>
+<script id="pdata" type="application/json">{"name":"Noah Clowney","log":[["2026-12-13","BOS",1,28,9,3,2,2],["2026-12-10","NOP",1,31,9,3,1,2],["2026-12-07","CHI",0,27,9,4,1,0],["2026-12-02","OKC",0,27,12,6,2,2],["2026-11-30","OKC",1,21,15,2,2,4],["2026-11-28","CHA",0,24,8,4,2,2],["2026-11-27","TOR",0,21,6,3,3,1],["2026-11-25","MIL",0,27,17,5,1,3],["2026-11-23","MIN",0,26,13,2,1,3],["2026-11-20","ORL",1,22,0,2,2,0],["2026-11-18","CHI",1,19,7,3,1,1],["2026-11-16","PHI",1,24,9,3,3,1],["2026-11-14","MEM",0,35,15,7,3,3],["2026-11-11","NOP",0,19,16,3,0,2],["2026-11-08","DAL",0,8,2,0,0,0],["2026-11-07","ATL",0,21,3,10,0,1],["2026-11-04","CHA",1,17,7,1,1,1],["2026-11-02","NYK",0,20,2,6,2,0],["2026-11-01","IND",0,24,8,3,0,0],["2026-10-30","DET",1,22,3,9,1,0],["2026-10-27","BOS",0,24,3,4,1,1],["2026-10-25","IND",1,20,9,5,1,1],["2026-10-24","CLE",0,20,4,4,0,1],["2026-10-21","CHA",1,22,9,3,1,1]]}</script>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <b>SWISHLINE</b> · NBA stats & hit rates<br>
+      <span class="muted">Stats and research only. Not betting advice. Swishline does not take bets. Past results don't predict future ones.</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
+      <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
+      <span class="age">18+</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
