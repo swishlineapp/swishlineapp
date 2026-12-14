@@ -83,7 +83,16 @@
     const box = document.querySelector(".tk-in"), track = box && box.querySelector(".tk-track");
     if (!track) return;
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || track.scrollWidth <= box.clientWidth + 4) { box.classList.add("static"); return; }
+    const fits = () => track.scrollWidth <= box.clientWidth + 4;
+    if (reduce) { box.classList.add("static"); return; }
+    if (fits()) {
+      box.classList.add("static");
+      const wake = () => { if (!fits()) { removeEventListener("resize", wake); box.classList.remove("static"); start(); } };
+      addEventListener("resize", wake);
+      return;
+    }
+    start();
+    function start() {
     const orig = [...track.children];
     orig.forEach(n => {
       const c = n.cloneNode(true);
@@ -124,6 +133,7 @@
     };
     addEventListener("pointerup", end); addEventListener("pointercancel", end);
     box.addEventListener("dragstart", e => e.preventDefault());
+    }
   })();
 
   /* ---- streaks / near-the-line tabs ---- */

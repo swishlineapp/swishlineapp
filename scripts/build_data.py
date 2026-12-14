@@ -629,7 +629,8 @@ def main():
     try:
         for r in fetch_all("player_injuries", {}, key):
             pid = (r.get("player") or {}).get("id")
-            if pid:
+            # "Available" means cleared to play, so it is not an injury
+            if pid and (r.get("status") or "").strip().lower() not in ("", "available", "active"):
                 injuries[pid] = {"status": (r.get("status") or "").strip(), "ret": (r.get("return_date") or "").strip()}
         print(f"Injuries: {len(injuries)}")
     except (RuntimeError, urllib.error.HTTPError) as e:

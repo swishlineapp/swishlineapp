@@ -28,7 +28,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-optical-sizing:auto}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1480px;margin:0 auto;padding:0 28px}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 h1{font-size:clamp(32px,4.2vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
@@ -335,7 +335,9 @@ body{min-height:100vh;display:flex;flex-direction:column}
 body > main{flex:1 0 auto;width:100%}
 .prose{max-width:780px;margin:34px 0 10px}
 .nf{margin:34px auto 10px}
-.ticker .tk-in{max-width:none}
+.ticker .tk-in{max-width:1424px;width:calc(100% - 56px);padding:0;margin:0 auto}
+.ticker .tk-in:not(.static){-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+@media (max-width:700px){.ticker .tk-in{width:100%}}
 
 /* dark mode: footer stands apart from the page */
 [data-theme="dark"] .foot{background:#17171f;border-top:1px solid var(--line)}
