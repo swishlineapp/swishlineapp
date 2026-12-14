@@ -2,6 +2,11 @@
 // Runs on Vercel, so the balldontlie API key stays secret (set BALLDONTLIE_API_KEY in Vercel's settings).
 // Vercel's cache shares one answer with every visitor for 30 seconds, so balldontlie gets about 2 calls a minute.
 module.exports = async (req, res) => {
+  // Only plain GET /api/... requests: extra query strings would skip the shared cache and waste API calls.
+  if (req.method !== "GET" || Object.keys(req.query || {}).length) {
+    res.setHeader("Cache-Control", "public, s-maxage=3600");
+    return res.status(400).json({ error: "bad request" });
+  }
   const key = process.env.BALLDONTLIE_API_KEY;
   if (!key) {
     res.setHeader("Cache-Control", "no-store");

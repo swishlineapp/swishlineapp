@@ -1,6 +1,11 @@
 // Latest NBA injury report for swishline.app, cached for 5 minutes for all visitors.
 // Uses the same BALLDONTLIE_API_KEY as the live scores.
 module.exports = async (req, res) => {
+  // Only plain GET /api/... requests: extra query strings would skip the shared cache and waste API calls.
+  if (req.method !== "GET" || Object.keys(req.query || {}).length) {
+    res.setHeader("Cache-Control", "public, s-maxage=3600");
+    return res.status(400).json({ error: "bad request" });
+  }
   const key = process.env.BALLDONTLIE_API_KEY;
   if (!key) {
     res.setHeader("Cache-Control", "no-store");
