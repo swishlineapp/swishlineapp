@@ -537,7 +537,7 @@ def player_page(pl, model):
 # ------------------------------------------------------- hit-chance estimate
 # Settings chosen and tested by backtest (scripts/backtest: fitted on games before 20 Nov 2026,
 # tested on the 40,792 predictions after it): beats last-10 and season hit rates for every stat.
-EST = {"wm": 0.5, "ko": 80, "kd": 80, "cal_a": 0.86, "cal_b": 0.08,
+EST = {"wm": 0.5, "ko": 80, "kd": 80, "a_min": 1.0, "cal_a": 0.86, "cal_b": -0.04,
        "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4}}
 EST_STATS = ("pts", "reb", "ast", "fg3m", "pra")
 
@@ -574,6 +574,34 @@ def calibrate(p):
     return 1 / (1 + math.exp(-z))
 
 
+def teammates_out(pl, model):
+    """Regular teammates (20+ min, played most games and 3 of the team's last 5) listed as Out tonight.
+    Players already out for a while are left out: their absence is already in the recent minutes."""
+    if "_tdates" not in model:
+        td = {}
+        for q in model["players"].values():
+            for e in q["log"]:
+                if e["min"] > 0 and e.get("team_id", q["team_id"]) == q["team_id"]:
+                    td.setdefault(q["team_id"], {}).setdefault(e["d"], set()).add(q["id"])
+        model["_tdates"] = td
+    games = model["_tdates"].get(pl["team_id"], {})
+    last5 = sorted(games)[-5:]
+    out = []
+    for q in model["players"].values():
+        if q["team_id"] != pl["team_id"] or q["id"] == pl["id"]:
+            continue
+        if not ((q.get("inj") or {}).get("status") or "").lower().startswith("out"):
+            continue
+        played = [e for e in q["log"] if e["min"] > 0 and e.get("team_id", q["team_id"]) == q["team_id"]]
+        if len(played) < 5 or len(played) < 0.6 * len(games):
+            continue
+        am = sum(e["min"] for e in played) / len(played)
+        if am < 20 or sum(1 for d in last5 if q["id"] in games[d]) < 3:
+            continue
+        out.append((q["name"], am))
+    return out
+
+
 def est_inputs(pl, model):
     """Mean and variance of each stat for the player's next game, or None if there's no game or too few games."""
     nxt = model["next_game"].get(pl["team_id"])
@@ -587,6 +615,8 @@ def est_inputs(pl, model):
     smin = sum(e["min"] for e in log) / len(log)
     rmin = sum(e["min"] for e in log[:5]) / 5
     pmin = EST["wm"] * rmin + (1 - EST["wm"]) * smin
+    gone = teammates_out(pl, model)
+    pmin = min(42.0, pmin * (1 + EST["a_min"] * sum(m for _, m in gone) / 240))
     tot_min = sum(e["min"] for e in log) or 1
     dfn = team_defence(model)
     opp = dfn.get(nxt["opp"], {})
@@ -608,6 +638,8 @@ def est_inputs(pl, model):
         disp = pv / max(mean, 0.1)
         disp = (len(vals) * disp + EST["kd"] * EST["disp"][k]) / (len(vals) + EST["kd"])
         out[k] = [round(mu, 3), round(max(mu * 1.0001, disp * mu), 3)]
+    if gone:
+        out["out"] = [n for n, _ in gone]
     model["_est"][pl["id"]] = out
     return out
 
@@ -1107,7 +1139,7 @@ ABOUT = """
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
 <h2>How the estimate works</h2>
-<p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
+<p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season, plus extra minutes when a regular teammate is listed as out), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
 <p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>

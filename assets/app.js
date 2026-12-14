@@ -349,7 +349,7 @@
       estEl.hidden = !est;
       if (est) {
         const c = est.pct >= 70 ? "hi" : est.pct >= 55 ? "mid" : "lo";
-        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.t}+ ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span></div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
+        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.t}+ ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span>${P.est.out ? `<span class="est-out">Includes more minutes with ${P.est.out.map(esc).join(", ")} out</span>` : ""}</div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
       }
     }
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
