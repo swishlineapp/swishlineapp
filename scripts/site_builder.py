@@ -78,6 +78,16 @@ TEAM_ALT = {
 _COLOR_OVERRIDE = {}
 
 
+def accounts_cfg():
+    """Accounts are built but only switched on when scripts/accounts.json says so (and Supabase is set up)."""
+    try:
+        cfg = json.loads((Path(__file__).parent / "accounts.json").read_text())
+    except (OSError, ValueError):
+        return {"enabled": False}
+    ok = cfg.get("enabled") and cfg.get("supabase_url") and cfg.get("supabase_anon_key") and cfg.get("controller")
+    return cfg if ok else {**cfg, "enabled": False}
+
+
 def color(team):
     return _COLOR_OVERRIDE.get(team) or TEAM_COLORS.get(team, "#3a4352")
 
@@ -260,6 +270,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
       <input id="q" type="search" placeholder="Search players" autocomplete="off">
       <div class="results" id="results"></div>
     </div>
+    {f'<a class="acct" id="acct" href="{root}account/">Sign in</a>' if accounts_cfg().get("enabled") else ''}
     <button class="theme" id="theme" aria-label="Switch light or dark mode">
       <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -786,7 +797,72 @@ def team_page(t, model):
                 f"{t['name']} record, form, roster averages, injury report and recent results.", model, 2, "teams")
 
 
+# ------------------------------------------------------------------ account
+def account_page(model, cfg):
+    conf = json.dumps({"url": cfg["supabase_url"], "key": cfg["supabase_anon_key"]})
+    body = f"""<article class="tpage acc">
+  <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join Swishline</h1>
+  <p id="acc-intro">Free, no password. Early members get a special offer if Swishline ever launches paid features.</p></header>
+  <div class="acc-box" id="acc-out" hidden>
+    <form id="acc-form" novalidate>
+      <label class="acc-lbl" for="acc-email">Email</label>
+      <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
+      <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when Swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
+      <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
+      <div class="acc-or"><span>or</span></div>
+      <button class="acc-btn ghost" type="button" id="acc-google">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6H1.4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>
+        Continue with Google</button>
+      <p class="acc-msg" id="acc-msg" role="status"></p>
+      <p class="acc-fine">By joining you agree to how we handle your data in our <a href="../privacy/">privacy policy</a>.</p>
+    </form>
+  </div>
+  <div class="acc-box" id="acc-in" hidden>
+    <div class="acc-card">
+      <div class="acc-no">Member <b id="acc-no">#…</b></div>
+      <div class="acc-row"><span>Email</span><b id="acc-mail"></b></div>
+      <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
+    </div>
+    <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when Swishline launches paid features, with my early-member offer.</span></label>
+    <div class="acc-age-ask" id="acc-age-ask" hidden>
+      <label class="acc-chk"><input type="checkbox" id="acc-age2"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
+    </div>
+    <p class="acc-msg" id="acc-msg2" role="status"></p>
+    <div class="acc-actions">
+      <button class="acc-btn ghost" type="button" id="acc-out-btn">Sign out</button>
+      <button class="acc-btn danger" type="button" id="acc-del">Delete my account</button>
+    </div>
+  </div>
+  <noscript><p class="muted">Accounts need JavaScript turned on.</p></noscript>
+</article>
+<script id="sbcfg" type="application/json">{conf}</script>
+<script src="../assets/vendor/supabase.js" defer></script>
+<script src="../assets/account.js" defer></script>"""
+    return page("Your account · Swishline", body, "Join Swishline for free.", model, 1, "account")
+
+
 # -------------------------------------------------------------- static pages
+def privacy_html(cfg):
+    if not cfg.get("enabled"):
+        return PRIVACY
+    who = E(cfg["controller"])
+    mail = E(cfg.get("contact") or "swishlineapp@gmail.com")
+    extra = f"""
+<h2>Who we are</h2>
+<p>Swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR). Contact: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>Accounts</h2>
+<p>An account is optional. If you create one, we store your email address, the date you joined, your member number, that you confirmed your age and whether you want emails about paid features. If you use Google sign-in, Google shares your name and email with us. We use this only to run your account and, if you opted in, to email you about paid features and your early-member offer.</p>
+<p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>"""
+    out = PRIVACY.replace("You can use it without an account, and we don't ask for your name, email address or any other personal details.",
+                          "You can use it without an account. Accounts are optional and only store what's listed below.")
+    out = out.replace("<h2>What we don't do</h2>\n<p>No accounts, no advertising trackers, no selling or sharing of personal data.</p>",
+                      "<h2>What we don't do</h2>\n<p>No advertising trackers, no selling or sharing of personal data, and no emails you didn't ask for.</p>")
+    out = out.replace("Because we don't collect personal data, there is usually nothing to retrieve, but you can always contact us at",
+                      "You can delete your account yourself on your account page, or contact us at")
+    return out.replace("<h2>Changes</h2>", extra.strip() + "\n<h2>Changes</h2>")
+
+
 def text_page(model, slug, title, description, inner):
     """Same layout for every text page: a centred heading and intro, then one card per section."""
     head, *parts = re.split(r"\s*<h2>", inner.strip())
@@ -796,7 +872,7 @@ def text_page(model, slug, title, description, inner):
         cards += f'<section class="tcard"><h2>{h}</h2>{rest.strip()}</section>'
     body = f"""<article class="tpage">
   <header class="thead">{head.strip()}</header>
-  <div class="tgrid" style="--cols:{2 if len(parts) in (2, 4) else 3}">{cards}</div>
+  <div class="tgrid" style="--cols:{2 if len(parts) % 2 == 0 and len(parts) % 3 else 3}">{cards}</div>
 </article>"""
     return page(f"{title} · Swishline", body, description, model, 1)
 
@@ -864,7 +940,7 @@ def not_found_page(model):
 
 # --------------------------------------------------------------------- write
 def write_site(model, root: Path):
-    for folder in ("players", "games", "trends", "teams", "data/p", "about", "privacy", "responsible-gambling"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "about", "privacy", "responsible-gambling", "account"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -881,7 +957,10 @@ def write_site(model, root: Path):
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What Swishline is and where its data comes from.", ABOUT))
-    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", PRIVACY))
+    acfg = accounts_cfg()
+    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", privacy_html(acfg)))
+    if acfg.get("enabled"):
+        w(root / "account" / "index.html", account_page(model, acfg))
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"

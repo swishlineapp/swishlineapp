@@ -608,6 +608,21 @@ def tip_iso(g, fallback_day=""):
 
 
 # ---------------------------------------------------------------------- main
+def ping_accounts():
+    """Keeps the free Supabase project awake (it pauses after a quiet week) and logs the member count."""
+    try:
+        cfg = json.loads((Path(__file__).parent / "accounts.json").read_text())
+        url, key = cfg.get("supabase_url"), cfg.get("supabase_anon_key")
+        if not (url and key):
+            return
+        req = urllib.request.Request(url.rstrip("/") + "/rest/v1/rpc/member_count", data=b"{}", method="POST",
+                                     headers={"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            print("Swishline members:", r.read().decode()[:40])
+    except Exception as e:  # never break the data update over this
+        print("Accounts ping skipped:", e)
+
+
 def main():
     key = os.environ.get("BALLDONTLIE_API_KEY", "").strip()
     if not key:
@@ -661,6 +676,7 @@ def main():
         print(f"  skipped injuries: {e}")
     model = build(rows, teams, slate, slate_date, season, now_utc, bios, birthdates, injuries)
     write_site(model, ROOT)
+    ping_accounts()
     print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
           f"{len(model['trends'])} trends.")
 

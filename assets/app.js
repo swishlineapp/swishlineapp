@@ -201,6 +201,17 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
   })();
 
+  /* ---- header: "Account" instead of "Sign in" once someone is signed in ---- */
+  (function () {
+    const a = $("acct"); if (!a) return;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) { a.textContent = "Account"; a.classList.add("in"); break; }
+      }
+    } catch (e) {}
+  })();
+
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
   const showPane = t => {
