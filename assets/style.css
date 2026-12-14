@@ -97,8 +97,8 @@ section{margin-top:40px}
 .pagehead h1{margin:8px 0 10px}
 
 /* ---------- badges & avatars ---------- */
-.tb{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:22px;padding:0 7px;border-radius:6px;background:var(--tc);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;flex:none}
-.tb.xl{height:46px;min-width:84px;font-size:22px;border-radius:12px}
+.tb{display:inline-flex;align-items:center;justify-content:center;width:46px;height:22px;padding:0;box-sizing:border-box;border-radius:6px;background:var(--tc);color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;flex:none}
+.tb.xl{height:46px;width:92px;font-size:22px;border-radius:12px}
 .av{display:inline-grid;place-items:center;border-radius:50%;background:var(--tc);color:#fff;font-weight:800;flex:none;letter-spacing:-.02em}
 .av-sm{width:34px;height:34px;font-size:13px}
 .av-md{width:44px;height:44px;font-size:16px}
@@ -249,7 +249,7 @@ section{margin-top:40px}
   .av-xl{width:76px;height:76px;font-size:28px}
   .mteam{padding:18px 8px}
   .mteam b{font-size:16px}
-  .tb.xl{height:36px;min-width:62px;font-size:17px}
+  .tb.xl{height:36px;width:66px;font-size:17px}
   .mmid{padding:0 8px}
   .tbl td,.tbl th{padding:10px}
   .word{font-size:22px}
