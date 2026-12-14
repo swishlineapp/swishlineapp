@@ -31,6 +31,7 @@
       <input id="q" type="search" placeholder="Search players" autocomplete="off">
       <div class="results" id="results"></div>
     </div>
+    
     <button class="theme" id="theme" aria-label="Switch light or dark mode">
       <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -96,17 +97,7 @@
   </div>
 </section>
 <div class="tiles"><div class="tile"><span>RECORD</span><b>15-9</b></div><div class="tile"><span>HOME</span><b>6-5</b></div><div class="tile"><span>AWAY</span><b>9-4</b></div><div class="tile"><span>LAST 10</span><b>5-5</b></div><div class="tile"><span>PTS</span><b>110.9</b></div><div class="tile"><span>OPP PTS</span><b>106.2</b></div><div class="tile"><span>NET</span><b>+4.7</b></div></div>
-<section><div class="sec-h"><h2>Trends tonight</h2></div><div class="box flush tw"><table class="tbl">
-      <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c">Streak</th></tr></thead>
-      <tbody class="ttb">
-      <tr data-m="pra" onclick="location.href='../../players/paul-reed/'">
-        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#7">7</span><div><a href="../../players/paul-reed/">Paul Reed</a> <span class="inj q" title="Injury report: Day-To-Day">DAY-TO-DAY</span><small>DET vs BKN</small></div></div></td>
-        <td><b class="mark">15+ PTS+REB+AST</b></td>
-        <td class="hs"><span class="boxes"><i class="y">19</i><i class="y">21</i><i class="y">25</i><i class="y">18</i><i class="y">23</i><i class="y">16</i><i class="y">22</i><i class="y">23</i><i class="y">17</i><i class="n">5</i></span></td>
-        <td class="c"><span class="rate hi">9/10</span></td>
-        <td class="c hs"><span class="rate hi">19/21</span></td>
-        <td class="c"><span class="muted">–</span></td>
-      </tr></tbody></table></div></section>
+
 <section>
   <div class="sec-h"><h2>Roster</h2><span class="muted small">Season averages</span></div>
   <div class="box flush tw"><table class="tbl num">
@@ -133,10 +124,10 @@
         <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#20">20</span><div><a href="../../players/john-collins/">John Collins</a> <small>F-C</small></div></div></td>
         <td class="c">24</td><td class="c">26.0</td><td class="c"><b>12.4</b></td>
         <td class="c">5.4</td><td class="c">0.8</td><td class="c hs">1.7</td><td class="c hs">18.6</td></tr><tr onclick="location.href='../../players/paul-reed/'">
-        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#7">7</span><div><a href="../../players/paul-reed/">Paul Reed</a> <span class="inj q" title="Injury report: Day-To-Day">DAY-TO-DAY</span><small>F</small></div></div></td>
+        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#7">7</span><div><a href="../../players/paul-reed/">Paul Reed</a> <span class="inj out" title="Injury report: Out">OUT</span><small>F</small></div></div></td>
         <td class="c">21</td><td class="c">25.2</td><td class="c"><b>11.3</b></td>
         <td class="c">6.9</td><td class="c">2.1</td><td class="c hs">0.4</td><td class="c hs">20.2</td></tr><tr onclick="location.href='../../players/javonte-green/'">
-        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#31">31</span><div><a href="../../players/javonte-green/">Javonte Green</a> <span class="inj q" title="Injury report: Day-To-Day">DAY-TO-DAY</span><small>G-F</small></div></div></td>
+        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#31">31</span><div><a href="../../players/javonte-green/">Javonte Green</a> <span class="inj out" title="Injury report: Out">OUT</span><small>G-F</small></div></div></td>
         <td class="c">22</td><td class="c">18.5</td><td class="c"><b>7.0</b></td>
         <td class="c">2.9</td><td class="c">0.4</td><td class="c hs">1.2</td><td class="c hs">10.3</td></tr><tr onclick="location.href='../../players/ronald-holland-ii/'">
         <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#5">5</span><div><a href="../../players/ronald-holland-ii/">Ronald Holland II</a> <small>F</small></div></div></td>
@@ -160,17 +151,17 @@
         <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#3">3</span><div><a href="../../players/isaac-jones/">Isaac Jones</a> <small>F</small></div></div></td>
         <td class="c">7</td><td class="c">2.3</td><td class="c"><b>0.3</b></td>
         <td class="c">0.9</td><td class="c">0.1</td><td class="c hs">0.0</td><td class="c hs">1.3</td></tr><tr onclick="location.href='../../players/jalen-duren/'">
-        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#0">0</span><div><a href="../../players/jalen-duren/">Jalen Duren</a> <span class="inj out" title="Injury report: Out">OUT</span><small>C</small></div></div></td>
+        <td><div class="pcell"><span class="av av-sm jn" style="--tc:#C8102E" title="#0">0</span><div><a href="../../players/jalen-duren/">Jalen Duren</a> <span class="inj q" title="Injury report: Doubtful">DOUBTFUL</span><small>C</small></div></div></td>
         <td class="c">2</td><td class="c">19.0</td><td class="c"><b>13.0</b></td>
         <td class="c">7.5</td><td class="c">2.0</td><td class="c hs">0.0</td><td class="c hs">22.5</td></tr></tbody></table></div>
 </section>
 <section class="two">
   <div><div class="sec-h"><h2>Injury report</h2></div><div class="box ibox"><a class="irow" href="../../players/cade-cunningham/"><span class="av av-sm jn" style="--tc:#C8102E" title="#2">2</span>
         <b>Cade Cunningham</b><span class="inj out" title="Injury report: Out">OUT · back 2026-12-27</span></a><a class="irow" href="../../players/paul-reed/"><span class="av av-sm jn" style="--tc:#C8102E" title="#7">7</span>
-        <b>Paul Reed</b><span class="inj q" title="Injury report: Day-To-Day">DAY-TO-DAY</span></a><a class="irow" href="../../players/javonte-green/"><span class="av av-sm jn" style="--tc:#C8102E" title="#31">31</span>
-        <b>Javonte Green</b><span class="inj q" title="Injury report: Day-To-Day">DAY-TO-DAY</span></a><a class="irow" href="../../players/taurean-prince/"><span class="av av-sm jn" style="--tc:#C8102E" title="#12">12</span>
+        <b>Paul Reed</b><span class="inj out" title="Injury report: Out">OUT · back 2026-12-14</span></a><a class="irow" href="../../players/javonte-green/"><span class="av av-sm jn" style="--tc:#C8102E" title="#31">31</span>
+        <b>Javonte Green</b><span class="inj out" title="Injury report: Out">OUT · back 2026-12-14</span></a><a class="irow" href="../../players/taurean-prince/"><span class="av av-sm jn" style="--tc:#C8102E" title="#12">12</span>
         <b>Taurean Prince</b><span class="inj out" title="Injury report: Out">OUT · back 2026-12-27</span></a><a class="irow" href="../../players/jalen-duren/"><span class="av av-sm jn" style="--tc:#C8102E" title="#0">0</span>
-        <b>Jalen Duren</b><span class="inj out" title="Injury report: Out">OUT · back 2026-12-14</span></a></div></div>
+        <b>Jalen Duren</b><span class="inj q" title="Injury report: Doubtful">DOUBTFUL</span></a></div></div>
   <div><div class="sec-h"><h2>Recent results</h2></div><div class="box"><div class="res"><span class="muted">12/13</span>
           <span class="ro">@ <a href="../indiana-pacers/"><span class="tb " style="--tc:#002D62">IND</span></a></span><span class="wl l">L</span><b><a class="tlink" href="../../games/2026-12-13-det-at-ind/">108–122</a></b></div><div class="res"><span class="muted">12/10</span>
           <span class="ro">@ <a href="../philadelphia-76ers/"><span class="tb " style="--tc:#006BB6">PHI</span></a></span><span class="wl w">W</span><b><a class="tlink" href="../../games/2026-12-10-det-at-phi/">110–93</a></b></div><div class="res"><span class="muted">12/05</span>
