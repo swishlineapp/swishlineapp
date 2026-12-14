@@ -38,10 +38,8 @@ WORD = '<span class="word"><span class="sw">swish</span><span class="ln">line</s
 
 
 def logo(root, footer=False):
-    if footer:   # footer is always dark: bright violet mark
-        return f'<img class="mk" src="{root}assets/brand/swishline-mark-web-dark.png" alt="" width="34" height="34">{WORD}'
-    return (f'<img class="mk mk-l" src="{root}assets/brand/swishline-mark-web.png" alt="" width="34" height="34">'
-            f'<img class="mk mk-d" src="{root}assets/brand/swishline-mark-web-dark.png" alt="" width="34" height="34">{WORD}')
+    """Text-only wordmark (swish in violet, line in ink / white)."""
+    return WORD
 
 
 # ------------------------------------------------------------------ helpers
