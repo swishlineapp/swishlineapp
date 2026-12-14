@@ -372,9 +372,20 @@ def player_page(pl, model):
     next_html = ""
     if nxt:
         next_html = f'<a class="next" href="../../games/{nxt["slug"]}/">Next: {"vs" if nxt["home"] else "@"} {badge(nxt["opp"])} {tip(nxt["time"])} →</a>'
-    rows = "".join(f"""<tr><td>{E(e['d'][5:].replace('-', '/'))}</td><td>{'vs' if e['home'] else '@'} {badge(e['opp'])}</td>
+    if "_gslug" not in model:
+        model["_gslug"] = {x["gid"]: x["slug"] for x in model["results"] if "gid" in x}
+    gslug = model["_gslug"]
+
+    def grow(e):
+        sl = gslug.get(e["gid"])
+        return f"""<tr class="glink" onclick="location.href='../../games/{sl}/'">""" if sl else "<tr>"
+
+    def gdate(e):
+        sl, d = gslug.get(e["gid"]), E(e['d'][5:].replace('-', '/'))
+        return f'<a href="../../games/{sl}/">{d}</a>' if sl else d
+    rows = "".join(f"""{grow(e)}<td>{gdate(e)}</td><td>{'vs' if e['home'] else '@'} {badge(e['opp'])}</td>
         <td class="c">{e['min']}</td><td class="c"><b>{e['pts']}</b></td><td class="c">{e['reb']}</td>
-        <td class="c">{e['ast']}</td><td class="c">{e['fg3m']}</td><td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for e in log[:15])
+        <td class="c">{e['ast']}</td><td class="c">{e['fg3m']}</td><td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for e in log)
     links = model["links"]
     ww = pl.get("ww") or []
     def diff(a, b):

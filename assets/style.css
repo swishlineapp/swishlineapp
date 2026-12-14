@@ -384,3 +384,6 @@ a.tk.done:hover{background:var(--soft)}
 .tcard ul{padding-left:20px}
 .tcard li{margin-bottom:6px}
 .tcard a,.thead a{color:var(--violet-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.tbl tr.glink{cursor:pointer}
+.tbl tr.glink td:first-child a{font-weight:600}
+.tbl tr.glink:hover td:first-child a{color:var(--violet-ink)}
