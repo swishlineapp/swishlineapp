@@ -616,7 +616,7 @@ def ping_accounts():
         if not (url and key):
             return
         req = urllib.request.Request(url.rstrip("/") + "/rest/v1/rpc/member_count", data=b"{}", method="POST",
-                                     headers={"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"})
+                                     headers={"apikey": key, "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=20) as r:
             print("Swishline members:", r.read().decode()[:40])
     except Exception as e:  # never break the data update over this
