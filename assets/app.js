@@ -168,10 +168,10 @@
       let data;
       try { const r = await fetch(api, { cache: "no-store" }); if (!r.ok) return; data = await r.json(); } catch (e) { return; }
       const byKey = {};
-      (data.games || []).forEach(g => { if (!byKey[g.key] || g.state !== "scheduled") byKey[g.key] = g; });
+      (data.games || []).forEach(g => { byKey[g.key + "|" + g.date] = g; });
       let waiting = false;
       document.querySelectorAll("[data-live]").forEach(el => {
-        const g = byKey[el.dataset.live];
+        const g = byKey[el.dataset.live + "|" + (el.dataset.day || "")];
         if (!g || g.state === "scheduled") { waiting = true; return; }
         const live = g.state !== "final";
         if (live) waiting = true;
