@@ -60,6 +60,10 @@
     }
     store.clear();
     if (!prof) { say(msg2, "Your account is being set up. Refresh in a moment.", true); return; }
+    // Came here from a player's Follow button? Go back there now that they're signed in.
+    let back = null; try { back = localStorage.getItem("sl-after-login"); localStorage.removeItem("sl-after-login"); } catch (e) {}
+    if (back && /^\/[a-z0-9\-\/]*$/.test(back)) { location.replace(back); return; }
+    window.dispatchEvent(new Event("sl-member"));
     $("acc-no").textContent = "#" + prof.member_no;
     $("acc-since").textContent = new Date(prof.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
     $("acc-mkt2").checked = !!prof.marketing_opt_in;
@@ -94,6 +98,7 @@
     if (user) await showMember(user);
     else { $("acc-in").hidden = true; $("acc-out").hidden = false; }
     const q = new URLSearchParams(location.search);
+    if (q.get("follow") && !user) say(msg, "Join free to follow players. It takes 30 seconds.");
     if (q.get("error_description")) say(msg, "Sign-in didn't work: " + q.get("error_description") + ". Please try again.", true);
     if (q.has("code") || q.has("error_description")) history.replaceState(null, "", here);
   }

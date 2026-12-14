@@ -260,7 +260,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@swishlineapp">
 </head>
-<body data-root="{root}">
+<body data-root="{root}"{(' data-sb="' + E(accounts_cfg()["supabase_url"]) + '|' + E(accounts_cfg()["supabase_anon_key"]) + '"') if accounts_cfg().get("enabled") else ''}>
 <header class="mast">
   <div class="wrap mast-in">
     <a class="logo" href="{root}" aria-label="swishline home">{logo(root)}</a>
@@ -297,6 +297,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
   </div>
 </footer>
 <script src="{root}assets/app.js"></script>
+{f'<script src="{root}assets/members.js" defer></script>' if accounts_cfg().get("enabled") else ''}
 <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
@@ -372,6 +373,7 @@ def home_page(model):
         <span class="stk big">{t['streak']}</span></a>""" for t in more) or '<div class="empty">No other long streaks.</div>'
 
     body = f"""
+<section class="myp" id="myp" hidden></section>
 <section class="top-grid">
   {lead_html}
   <aside class="box rail">{sec('More streaks', '<a class="link" href="trends/">All</a>')}{rail}</aside>
@@ -934,6 +936,7 @@ def account_page(model, cfg):
       <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
     </div>
     <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
+    <div class="acc-follows" id="acc-follows" hidden></div>
     <div class="acc-age-ask" id="acc-age-ask" hidden>
       <label class="acc-chk"><input type="checkbox" id="acc-age2"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
     </div>
