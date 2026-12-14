@@ -643,7 +643,7 @@ def text_page(model, slug, title, description, inner):
 ABOUT = """
 <div class="eyebrow">About</div>
 <h1>Clean NBA numbers, no hype.</h1>
-<p>Swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically twice a day and is free to use.</p>
+<p>Swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically four times a day, with the last update shortly before most games tip off, and is free to use.</p>
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
 <h2>What Swishline is not</h2>
