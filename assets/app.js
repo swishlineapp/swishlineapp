@@ -20,6 +20,14 @@
     if (!isNaN(d)) el.textContent = d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
   });
 
+  /* ---- light / dark ---- */
+  const themeBtn = $("theme");
+  if (themeBtn) themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("sl-theme", next); } catch (e) {}
+  });
+
   /* ---- search ---- */
   const q = $("q"), box = $("results");
   let index = null, sel = -1;
@@ -117,16 +125,16 @@
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
       const hn = hits(v, line, n);
-      return `<div class="rc"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
+      return `<div class="rc ${cls(hn)}"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
     }).join("");
     const games = P.log.slice(0, 20).reverse(), gv = v.slice(0, 20).reverse();
-    const max = Math.max(line * 1.25, ...gv, 1), h = 190 - 40;
+    const max = Math.max(line * 1.25, ...gv, 1), h = 200 - 42;
     $("chart").innerHTML = games.map((g, i) => `
       <div class="col" title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
         <div class="b ${gv[i] > line ? "hit" : ""}" style="height:${(gv[i] / max) * h}px"></div>
         <span class="o">${g[C.home] ? "" : "@"}${esc(g[C.opp])}</span>
-      </div>`).join("") + `<div class="lm" style="bottom:${22 + (line / max) * h}px"><span>${line}</span></div>`;
+      </div>`).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
   }
   lineEl.addEventListener("input", render);
