@@ -162,7 +162,10 @@ def team_id_of(game, side):
 # --------------------------------------------------------------------- build
 def build(rows, teams, slate, slate_date, season, now_utc):
     abbr = {t.get("id"): t.get("abbreviation", "") for t in teams}
-    names = {t.get("abbreviation", ""): t.get("full_name") or t.get("name") or t.get("abbreviation", "") for t in teams}
+    # balldontlie also lists historical teams (e.g. the 1940s Washington Capitols) that reuse
+    # an abbreviation. Current franchises have the lowest ids, so let them win.
+    names = {t.get("abbreviation", ""): t.get("full_name") or t.get("abbreviation", "")
+             for t in sorted(teams, key=lambda t: t.get("id") or 0, reverse=True)}
     players, seen, games_seen = {}, set(), {}
 
     for r in rows:
