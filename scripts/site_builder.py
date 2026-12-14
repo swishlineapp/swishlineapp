@@ -673,7 +673,16 @@ def team_page(t, model):
 
 # -------------------------------------------------------------- static pages
 def text_page(model, slug, title, description, inner):
-    body = f'<article class="prose">{inner}</article>'
+    """Same layout for every text page: a centred heading and intro, then one card per section."""
+    head, *parts = re.split(r"\s*<h2>", inner.strip())
+    cards = ""
+    for part in parts:
+        h, rest = part.split("</h2>", 1)
+        cards += f'<section class="tcard"><h2>{h}</h2>{rest.strip()}</section>'
+    body = f"""<article class="tpage">
+  <header class="thead">{head.strip()}</header>
+  <div class="tgrid" style="--cols:{2 if len(parts) in (2, 4) else 3}">{cards}</div>
+</article>"""
     return page(f"{title} · Swishline", body, description, model, 1)
 
 
@@ -705,6 +714,8 @@ PRIVACY = """
 <p>Under the GDPR you can ask what data relates to you, and ask for it to be corrected or deleted. Because we don't collect personal data, there is usually nothing to retrieve, but you can always contact us at <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a>. You can also lodge a complaint with the Belgian Data Protection Authority (<a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener">dataprotectionauthority.be</a>).</p>
 <h2>Changes</h2>
 <p>If we add features that handle personal data, such as accounts, we will update this page first.</p>
+<h2>Contact</h2>
+<p>Questions about privacy or this policy: <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a>.</p>
 """
 
 RESPONSIBLE = """
