@@ -277,6 +277,28 @@
   const cls = ([h, n]) => { const p = n ? 100 * h / n : 0; return p >= 80 ? "hi" : p >= 60 ? "mid" : "lo"; };
   const pct = ([h, n]) => n ? Math.round(100 * h / n) : 0;
   const lineEl = $("line");
+  /* swishline estimate: same maths as the site build (negative binomial + calibration) */
+  function nbTail(mu, v, t) {
+    if (t <= 0) return 1;
+    mu = Math.max(mu, 0.05);
+    let p, cdf = 0;
+    if (v <= mu * 1.0001) {
+      p = Math.exp(-mu);
+      for (let k = 0; k < t; k++) { cdf += p; p *= mu / (k + 1); }
+    } else {
+      const r = mu * mu / (v - mu), q = r / (r + mu);
+      p = Math.exp(r * Math.log(q));
+      for (let k = 0; k < t; k++) { cdf += p; p *= (k + r) / (k + 1) * (1 - q); }
+    }
+    return Math.min(1, Math.max(0, 1 - cdf));
+  }
+  function estimate(m, line) {
+    if (!P.est || !P.est[m]) return null;
+    const t = Math.floor(line) + 1;
+    let p = Math.min(Math.max(nbTail(P.est[m][0], P.est[m][1], t), 0.01), 0.99);
+    const z = P.cal[0] * Math.log(p / (1 - p)) + P.cal[1];
+    return { pct: Math.round(100 / (1 + Math.exp(-z))), t };
+  }
 
   function chips() {
     $("pchips").innerHTML = Object.entries(MARKETS).map(([k, v]) => `<button class="${k === market ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
@@ -305,6 +327,14 @@
       ? "Last 20 games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = " + MARKETS[market].toLowerCase() + "."
       : "Last 20 games, oldest on the left. Green = cleared the line.";
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
+    const est = market in YESNO ? null : estimate(market, line), estEl = $("est");
+    if (estEl) {
+      estEl.hidden = !est;
+      if (est) {
+        const c = est.pct >= 70 ? "hi" : est.pct >= 55 ? "mid" : "lo";
+        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.t}+ ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span></div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
+      }
+    }
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
       const hn = hits(v, line, n);
       return `<div class="rc ${cls(hn)}"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;

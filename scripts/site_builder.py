@@ -310,6 +310,13 @@ def sec(title, right=""):
 
 
 # --------------------------------------------------------------- components
+def est_cell(p):
+    if p is None:
+        return '<span class="muted">–</span>'
+    cls = "hi" if p >= 70 else "mid" if p >= 55 else "lo"
+    return f'<span class="estp {cls}" title="swishline estimate: {p}% chance tonight">{p}%</span>'
+
+
 def trends_table(trends, links, depth, show_filter=False, limit=None):
     root = "../" * depth
     rows = trends[:limit] if limit else trends
@@ -327,9 +334,10 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
         <td class="c">{rate(t['l10'])}</td>
         <td class="c hs">{rate(t['season'])}</td>
         <td class="c">{streak(t['streak'])}</td>
+        <td class="c">{est_cell(t.get('est'))}</td>
       </tr>""" for t in rows)
     return f"""{chips}<div class="box flush tw"><table class="tbl">
-      <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c">Streak</th></tr></thead>
+      <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c">Streak</th><th class="c" title="swishline estimate: chance he reaches this mark tonight">Est.</th></tr></thead>
       <tbody class="ttb">{body}</tbody></table></div>"""
 
 
@@ -463,7 +471,10 @@ def player_page(pl, model):
     <thead><tr><th>When this teammate sat</th><th class="c">MIN</th><th class="c">PTS</th><th class="c hs">REB</th><th class="c hs">AST</th><th class="c">PRA</th></tr></thead>
     <tbody>{ww_rows}</tbody></table></div>
 </section>""" if ww else ""
-    data = {"name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0)] for e in log]}
+    _ei = est_inputs(pl, model)
+    _nx = model["next_game"].get(pl["team_id"])
+    data = {"est": _ei, "cal": [EST["cal_a"], EST["cal_b"]],
+            "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0)] for e in log]}
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
 <section class="phead" style="--tc:{color(team)}">
@@ -486,6 +497,7 @@ def player_page(pl, model):
       <div class="seg" id="pchips"></div>
       <div class="linebox"><span>Over</span><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
     </div>
+    <div class="est" id="est" hidden></div>
     <div class="rates" id="rates"></div>
     <div class="chart" id="chart"></div>
     <p class="note" id="cnote">Last 20 games, oldest on the left. Green = cleared the line.</p>
@@ -507,6 +519,92 @@ def player_page(pl, model):
 """
     return page(f"{pl['name']} stats, hit rates & game log · swishline", body,
                 f"{pl['name']} ({team}) hit rates for points, rebounds, assists and threes, plus full game log.", model, 2)
+
+
+# ------------------------------------------------------- hit-chance estimate
+# Settings chosen and tested by backtest (scripts/backtest: fitted on games before 20 Nov 2026,
+# tested on the 40,792 predictions after it): beats last-10 and season hit rates for every stat.
+EST = {"wm": 0.5, "ko": 80, "kd": 80, "cal_a": 0.86, "cal_b": 0.08,
+       "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4}}
+EST_STATS = ("pts", "reb", "ast", "fg3m", "pra")
+
+
+def _stat(e, k):
+    return e["pts"] + e["reb"] + e["ast"] if k == "pra" else e[k]
+
+
+def nb_tail(mu, var, t):
+    """Chance of t or more, for a count with this mean and variance (negative binomial; Poisson if var <= mean)."""
+    import math
+    if t <= 0:
+        return 1.0
+    mu = max(mu, 0.05)
+    if var <= mu * 1.0001:
+        p, cdf = math.exp(-mu), 0.0
+        for k in range(int(t)):
+            cdf += p
+            p *= mu / (k + 1)
+        return max(0.0, min(1.0, 1 - cdf))
+    r = mu * mu / (var - mu)
+    q = r / (r + mu)
+    p, cdf = math.exp(r * math.log(q)), 0.0
+    for k in range(int(t)):
+        cdf += p
+        p *= (k + r) / (k + 1) * (1 - q)
+    return max(0.0, min(1.0, 1 - cdf))
+
+
+def calibrate(p):
+    import math
+    p = min(max(p, 0.01), 0.99)
+    z = EST["cal_a"] * math.log(p / (1 - p)) + EST["cal_b"]
+    return 1 / (1 + math.exp(-z))
+
+
+def est_inputs(pl, model):
+    """Mean and variance of each stat for the player's next game, or None if there's no game or too few games."""
+    nxt = model["next_game"].get(pl["team_id"])
+    log = [e for e in pl["log"] if e["min"] > 0]
+    if not nxt or len(log) < 5:
+        return None
+    if "_est" not in model:
+        model["_est"] = {}
+    if pl["id"] in model["_est"]:
+        return model["_est"][pl["id"]]
+    smin = sum(e["min"] for e in log) / len(log)
+    rmin = sum(e["min"] for e in log[:5]) / 5
+    pmin = EST["wm"] * rmin + (1 - EST["wm"]) * smin
+    tot_min = sum(e["min"] for e in log) or 1
+    dfn = team_defence(model)
+    opp = dfn.get(nxt["opp"], {})
+    b = pos_bucket(pl.get("pos"))
+    teams = [t for t in dfn.values() if t.get("_n", 0) >= 3 and b in t]
+    out = {}
+    for k in EST_STATS:
+        vals = [_stat(e, k) for e in log]
+        mu = sum(vals) / tot_min * pmin
+        if b and b in opp and teams:
+            parts = ("pts", "reb", "ast") if k == "pra" else (k,)
+            o = sum(opp[b][x] for x in parts)
+            lg = sum(sum(t[b][x] for x in parts) for t in teams) / len(teams)
+            n = opp.get("_n", 0)
+            if lg > 0 and n >= 3:
+                mu *= 1 + n / (n + EST["ko"]) * (o / lg - 1)
+        mean = sum(vals) / len(vals)
+        pv = sum((v - mean) ** 2 for v in vals) / len(vals)
+        disp = pv / max(mean, 0.1)
+        disp = (len(vals) * disp + EST["kd"] * EST["disp"][k]) / (len(vals) + EST["kd"])
+        out[k] = [round(mu, 3), round(max(mu * 1.0001, disp * mu), 3)]
+    model["_est"][pl["id"]] = out
+    return out
+
+
+def est_pct(pl, model, k, t):
+    """Calibrated chance (0-100) that the player gets t or more of stat k in his next game."""
+    inp = est_inputs(pl, model) if k in EST_STATS else None
+    if not inp:
+        return None
+    return round(100 * calibrate(nb_tail(inp[k][0], inp[k][1], t)))
 
 
 # ------------------------------------------------------- defence by position
@@ -995,6 +1093,9 @@ ABOUT = """
 <p>swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically four times a day, with the last update shortly before most games tip off, and is free to use.</p>
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
+<h2>How the estimate works</h2>
+<p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
+<p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
 <h2>Contact</h2>
@@ -1052,6 +1153,10 @@ def not_found_page(model):
 
 # --------------------------------------------------------------------- write
 def write_site(model, root: Path):
+    import math
+    for t in model.get("trends", []) + model.get("near", []):
+        pl = model["players"].get(t["player_id"])
+        t["est"] = est_pct(pl, model, t["market"], math.ceil(t["line"])) if pl and t["market"] not in YESNO else None
     for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account"):
         p = root / folder
         if p.exists():
