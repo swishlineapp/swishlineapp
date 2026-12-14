@@ -66,8 +66,47 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "player"
 
 
+# Second colours, all dark enough for white text. Used when two teams' main colours look alike.
+TEAM_ALT = {
+    "ATL": "#26282A", "BOS": "#000000", "BKN": "#707780", "CHA": "#00788C", "CHI": "#000000",
+    "CLE": "#041E42", "DAL": "#5b6770", "DEN": "#8B2131", "DET": "#1D42BA", "GSW": "#9A6F00",
+    "HOU": "#000000", "IND": "#9A6A00", "LAC": "#1D428A", "LAL": "#9A6F00", "MEM": "#12173F",
+    "MIA": "#000000", "MIL": "#7A6340", "MIN": "#236192", "NOP": "#85714D", "NYK": "#006BB6",
+    "OKC": "#D8401F", "ORL": "#000000", "PHI": "#C8102E", "PHX": "#D55A1E", "POR": "#000000",
+    "SAC": "#63727A", "SAS": "#000000", "TOR": "#000000", "UTA": "#5B2B82", "WAS": "#C8102E",
+}
+_COLOR_OVERRIDE = {}
+
+
 def color(team):
-    return TEAM_COLORS.get(team, "#3a4352")
+    return _COLOR_OVERRIDE.get(team) or TEAM_COLORS.get(team, "#3a4352")
+
+
+def _cdist(a, b):
+    """Perceived distance between two hex colours (the 'redmean' formula)."""
+    r1, g1, b1 = (int(a[i:i + 2], 16) for i in (1, 3, 5))
+    r2, g2, b2 = (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    rm = (r1 + r2) / 2
+    return ((2 + rm / 256) * (r1 - r2) ** 2 + 4 * (g1 - g2) ** 2 + (2 + (255 - rm) / 256) * (b1 - b2) ** 2) ** 0.5
+
+
+def pair_colors(away, home):
+    """Colours for a matchup. If the main colours look alike, the home team (or else the away team)
+    switches to its second colour, whichever pair is easiest to tell apart."""
+    pa, ph = TEAM_COLORS.get(away, "#3a4352"), TEAM_COLORS.get(home, "#3a4352")
+    if _cdist(pa, ph) >= 120:
+        return pa, ph
+    options = [(pa, TEAM_ALT.get(home, ph)), (TEAM_ALT.get(away, pa), ph), (pa, ph)]
+    return max(options, key=lambda o: _cdist(*o) + (1 if o[0] == pa else 0))
+
+
+def use_game_colors(away, home):
+    ca, ch = pair_colors(away, home)
+    _COLOR_OVERRIDE.clear()
+    if ca != TEAM_COLORS.get(away):
+        _COLOR_OVERRIDE[away] = ca
+    if ch != TEAM_COLORS.get(home):
+        _COLOR_OVERRIDE[home] = ch
 
 
 def initials(name):
@@ -83,8 +122,8 @@ def avatar(name, team, size="md", num=""):
     return f'<span class="av av-{size}" style="--tc:{color(team)}">{E(initials(name))}</span>'
 
 
-def badge(team, size=""):
-    return f'<span class="tb {size}" style="--tc:{color(team)}">{E(team)}</span>'
+def badge(team, size="", c=None):
+    return f'<span class="tb {size}" style="--tc:{c or color(team)}">{E(team)}</span>'
 
 
 def rate_cls(h, n):
@@ -159,10 +198,13 @@ def nice_date(iso):
 
 def ticker(model, depth):
     root = "../" * depth
-    chips = "".join(f"""<a class="tk" href="{root}games/{g['slug']}/">
+    chips = ""
+    for g in model["games"]:
+        ca, ch = pair_colors(g["away"], g["home"])
+        chips += f"""<a class="tk" href="{root}games/{g['slug']}/">
         <span class="tk-t">{tip(g['time'], 'time')}</span>
-        <span class="tk-r">{badge(g['away'])}<em>{E(g.get('away_rec', ''))}</em></span>
-        <span class="tk-r">{badge(g['home'])}<em>{E(g.get('home_rec', ''))}</em></span></a>""" for g in model["games"])
+        <span class="tk-r">{badge(g['away'], c=ca)}<em>{E(g.get('away_rec', ''))}</em></span>
+        <span class="tk-r">{badge(g['home'], c=ch)}<em>{E(g.get('home_rec', ''))}</em></span></a>"""
     prev = ""
     try:
         prev = (date.fromisoformat(model["slate_date"]) - timedelta(days=1)).isoformat()
@@ -171,9 +213,10 @@ def ticker(model, depth):
     finals = ""
     for x in [x for x in model["results"] if x["date"] == prev]:
         aw = x["away_pts"] > x["home_pts"]
+        ca, ch = pair_colors(x["away"], x["home"])
         finals += f"""<a class="tk done" href="{root}games/{x['slug']}/"><span class="tk-t">Final</span>
-          <span class="tk-r {'w' if aw else ''}">{badge(x['away'])}<b>{x['away_pts']}</b></span>
-          <span class="tk-r {'' if aw else 'w'}">{badge(x['home'])}<b>{x['home_pts']}</b></span></a>"""
+          <span class="tk-r {'w' if aw else ''}">{badge(x['away'], c=ca)}<b>{x['away_pts']}</b></span>
+          <span class="tk-r {'' if aw else 'w'}">{badge(x['home'], c=ch)}<b>{x['home_pts']}</b></span></a>"""
     if finals:
         finals = '<span class="tk-sep">Last night</span>' + finals
     return f"""<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span>{chips or '<span class="muted small tk-none">No games tonight</span>'}{finals}</div></div></div>"""
@@ -183,7 +226,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
-        for key, href, label in (("today", "", "Tonight"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams")))
+        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams")))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -466,6 +509,14 @@ def injury_report(g, model):
 
 
 def game_page(g, model):
+    use_game_colors(g["away"], g["home"])
+    try:
+        return _game_page(g, model)
+    finally:
+        _COLOR_OVERRIDE.clear()
+
+
+def _game_page(g, model):
     links = model["links"]
     trends = [t for t in model["trends"] if t["team"] in (g["home"], g["away"])]
 
@@ -505,8 +556,60 @@ def game_page(g, model):
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
 
 
+# --------------------------------------------------------------- games index
+def games_index(model):
+    info = model.get("team_info", {})
+
+    def nick(t):
+        ti = info.get(t) or {}
+        name, city = ti.get("name", t), ti.get("city", "")
+        return name[len(city):].strip() if city and name.startswith(city) and name != city else name
+
+    def card(away, home, href, top, a_val, h_val, final, a_win=False):
+        ca, ch = pair_colors(away, home)
+        cls = lambda win: ("w" if win else "l") if final else ""
+        return f"""<a class="gcard" href="{href}" data-teams="{E(away)} {E(home)}">
+          <span class="gtop">{top}</span>
+          <span class="grow {cls(a_win)}">{badge(away, c=ca)}<span class="gn">{E(nick(away))}</span><b>{a_val}</b></span>
+          <span class="grow {cls(not a_win)}">{badge(home, c=ch)}<span class="gn">{E(nick(home))}</span><b>{h_val}</b></span></a>"""
+
+    tonight = "".join(card(g["away"], g["home"], f"{g['slug']}/", tip(g["time"], "time"), E(g.get("away_rec", "")), E(g.get("home_rec", "")), False)
+                      for g in model["games"])
+    by_day = {}
+    for x in model["results"]:
+        by_day.setdefault(x["date"], []).append(x)
+    days = sorted(by_day, reverse=True)
+    blocks = ""
+    for d in days:
+        cards = "".join(card(x["away"], x["home"], f"{x['slug']}/", "Final", x["away_pts"], x["home_pts"], True, x["away_pts"] > x["home_pts"])
+                        for x in by_day[d])
+        blocks += f"""<section class="gday" id="d{d}">{sec(E(nice_date(d)), f'<span class="muted small">{len(by_day[d])} games</span>')}<div class="ggrid">{cards}</div></section>"""
+    opts = "".join(f'<option value="{t}">{E(info[t]["name"])}</option>' for t in sorted(info, key=lambda t: info[t]["name"]))
+    dopts = "".join(f'<option value="d{d}">{E(nice_date(d))}</option>' for d in days)
+    body = f"""
+<section class="pagehead"><div class="eyebrow">{E(str(model['season']))}-{str(model['season'] + 1)[2:]} season</div><h1>Games</h1>
+<p class="muted">Every game this season. Click a game for its box score, or tonight's for the preview.</p></section>
+<div class="gtools">
+  <label class="gsel"><span>Team</span><select id="gteam"><option value="">All teams</option>{opts}</select></label>
+  <label class="gsel"><span>Jump to</span><select id="gday"><option value="">Pick a date</option>{dopts}</select></label>
+</div>
+{f'<section class="gday" id="tonight">{sec("Tonight · " + E(nice_date(model["slate_date"])))}<div class="ggrid">{tonight}</div></section>' if tonight else ''}
+{blocks or '<div class="empty">No games played yet.</div>'}
+<p class="empty" id="gnone" hidden>No games for this team.</p>
+"""
+    return page("NBA games, scores & box scores · Swishline", body, "Every NBA game this season with final scores and full box scores.", model, 1, "games")
+
+
 # --------------------------------------------------------------- final games
 def final_page(x, model):
+    use_game_colors(x["away"], x["home"])
+    try:
+        return _final_page(x, model)
+    finally:
+        _COLOR_OVERRIDE.clear()
+
+
+def _final_page(x, model):
     links = model["links"]
     aw = x["away_pts"] > x["home_pts"]
 
@@ -773,6 +876,7 @@ def write_site(model, root: Path):
     w(root / "index.html", home_page(model))
     w(root / "trends" / "index.html", trends_page(model))
     w(root / "teams" / "index.html", teams_page(model))
+    w(root / "games" / "index.html", games_index(model))
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What Swishline is and where its data comes from.", ABOUT))
@@ -780,7 +884,7 @@ def write_site(model, root: Path):
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://swishline.app/"
-    urls = ["", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
+    urls = ["", "games/", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")

@@ -387,3 +387,20 @@ a.tk.done:hover{background:var(--soft)}
 .tbl tr.glink{cursor:pointer}
 .tbl tr.glink td:first-child a{font-weight:600}
 .tbl tr.glink:hover td:first-child a{color:var(--violet-ink)}
+
+/* ---------- games page ---------- */
+.gtools{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 24px}
+.gsel{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;font-weight:700;color:var(--muted)}
+.gsel select{border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink);padding:4px 6px;cursor:pointer;max-width:220px}
+.gsel select option{color:#0E0E14}
+.gday{scroll-margin-top:20px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.gcard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.gcard:hover{border-color:var(--violet);transform:translateY(-1px)}
+.gcard[hidden],.gday[hidden]{display:none}
+.gtop{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.grow{display:flex;align-items:center;gap:10px}
+.grow .gn{flex:1;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow b{font-size:16px;font-weight:800}
+.grow.l .gn,.grow.l b{color:var(--muted);font-weight:500}
+.grow:not(.w):not(.l) b{font-size:13px;color:var(--muted);font-weight:600}

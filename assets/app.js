@@ -136,6 +136,22 @@
     }
   })();
 
+  /* ---- games page: team filter and date jump ---- */
+  const gteam = $("gteam"), gday = $("gday");
+  if (gteam) gteam.addEventListener("change", () => {
+    const t = gteam.value; let any = false;
+    document.querySelectorAll(".gday").forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll(".gcard").forEach(c => { const on = !t || c.dataset.teams.split(" ").includes(t); c.hidden = !on; if (on) shown++; });
+      sec.hidden = !shown; if (shown) any = true;
+    });
+    $("gnone").hidden = any;
+  });
+  if (gday) gday.addEventListener("change", () => {
+    const el = document.getElementById(gday.value);
+    if (el) { el.hidden = false; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
   const showPane = t => {
