@@ -252,6 +252,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <link rel="icon" type="image/png" sizes="32x32" href="{root}assets/brand/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="{root}assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="{root}assets/brand/site.webmanifest">
 <meta name="theme-color" content="#6D3BFF">
 <meta property="og:site_name" content="swishline">
 <meta property="og:title" content="{E(title)}">
@@ -388,6 +389,11 @@ def home_page(model):
         <span class="stk big">{t['streak']}</span></a>""" for t in more) or '<div class="empty">No other long streaks.</div>'
 
     body = f"""
+<section class="hello" id="hello" hidden>
+  <div class="hello-t"><b>Free NBA prop lookup.</b> Search any player, set a line and see how often he clears it, plus our estimate for his next game.</div>
+  <div class="hello-acts"><button class="pbtn" type="button" id="hello-search">🔍 Search a player</button><a class="pbtn pri" href="account/">Join free</a></div>
+  <button class="hello-x" type="button" id="hello-x" aria-label="Close">×</button>
+</section>
 <section class="myp" id="myp" hidden></section>
 <section class="top-grid">
   {lead_html}
@@ -491,7 +497,7 @@ def player_page(pl, model):
     <h1>{E(pl['name'])}</h1>
     <div class="injline"{'' if pl.get('inj') else ' hidden'}><span class="injslot" data-pid="{pl['id']}" data-long="1">{inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret'))}</span> <span class="muted small">on the latest injury report</span></div>
     {next_html}
-    <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
+    <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn" type="button" id="share">↗ Share</button><button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
   </div>
 </section>
 {bio_html(pl.get('bio'))}

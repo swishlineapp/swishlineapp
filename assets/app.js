@@ -1,6 +1,22 @@
 (function () {
   const root = document.body.dataset.root || "";
   const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const signedIn = () => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) return true; } } catch (e) {} return false; };
+  function flash(msg) {
+    let el = document.getElementById("flash");
+    if (!el) { el = document.createElement("div"); el.id = "flash"; el.className = "flash"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => el.classList.remove("on"), 2200);
+  }
+
+  /* ---- welcome strip for first-time visitors ---- */
+  const hello = $("hello");
+  if (hello && !store.get("sl-hello") && !signedIn()) {
+    hello.hidden = false;
+    $("hello-x").onclick = () => { hello.hidden = true; store.set("sl-hello", "1"); };
+    $("hello-search").onclick = () => { const q = $("q"); if (q) { window.scrollTo({ top: 0, behavior: "smooth" }); q.focus(); } };
+  }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ---- times in the visitor's own timezone ---- */
@@ -354,6 +370,44 @@
   $("minus").onclick = () => { lineEl.value = Math.max(0.5, (parseFloat(lineEl.value) || 0) - 1); render(); };
   $("plus").onclick = () => { lineEl.value = (parseFloat(lineEl.value) || 0) + 1; render(); };
 
-  lineEl.value = defLine(market);
+  /* ---- shareable props: ?m=pts&l=24.5 ---- */
+  const qs = new URLSearchParams(location.search);
+  const okLine = x => Number.isFinite(x) && x > 0 && x < 200;
+  let touched = false;
+  if (qs.get("m") in MARKETS) market = qs.get("m");
+  lineEl.value = okLine(parseFloat(qs.get("l"))) && !(market in YESNO) ? parseFloat(qs.get("l")) : defLine(market);
+  const propUrl = () => {
+    const u = new URL(location.href.split("#")[0]); u.search = "";
+    u.searchParams.set("m", market); if (!(market in YESNO)) u.searchParams.set("l", lineEl.value);
+    return u.toString();
+  };
+  const syncUrl = () => { if (touched) try { history.replaceState(null, "", propUrl()); } catch (e) {} };
+  ["input", "click"].forEach(ev => document.addEventListener(ev, e => {
+    if (e.target.closest && e.target.closest("#pchips, #matrix, .linebox")) { touched = true; setTimeout(syncUrl, 0); }
+  }, true));
+  const shareBtn = $("share");
+  if (shareBtn) shareBtn.onclick = async () => {
+    const line = parseFloat(lineEl.value) || 0, hn = hits(vals(market), market in YESNO ? YESNO[market] : line, 10);
+    const what = market in YESNO ? MARKETS[market].toLowerCase() : `${Math.floor(line) + 1}+ ${MARKETS[market].toLowerCase()}`;
+    const text = `${P.name}, ${what}: ${hn[0]} of his last ${hn[1]} games`;
+    const url = propUrl();
+    if (navigator.share) { try { await navigator.share({ title: "swishline", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(text + " " + url); flash("Link copied"); } catch (e) { prompt("Copy this link:", url); }
+  };
+
+  /* ---- gentle join nudge after a few player pages ---- */
+  if (!signedIn()) {
+    const n = (parseInt(store.get("sl-pv"), 10) || 0) + 1; store.set("sl-pv", String(n));
+    const off = parseInt(store.get("sl-nudge-off"), 10) || 0;
+    if (n >= 3 && Date.now() > off) {
+      const card = document.createElement("aside");
+      card.className = "nudge";
+      card.innerHTML = `<div><b>Enjoying swishline?</b><span>Join free to follow players and see their next game on your homepage.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
+      document.body.appendChild(card);
+      requestAnimationFrame(() => setTimeout(() => card.classList.add("on"), 1200));
+      card.querySelector(".nudge-x").onclick = () => { card.remove(); store.set("sl-nudge-off", String(Date.now() + 7 * 864e5)); };
+    }
+  }
+
   chips(); matrix(); render();
 })();

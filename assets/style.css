@@ -584,3 +584,28 @@ a.myp-nx:hover{color:var(--violet-ink)}
   .search:focus-within{position:absolute;left:12px;right:12px;width:auto;flex:none;padding:0 14px;justify-content:flex-start;z-index:5}
   .search:focus-within input{position:static;opacity:1;cursor:text}
 }
+
+/* ---------- welcome strip, share, join nudge ---------- */
+.hello{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 0;padding:16px 52px 16px 20px;border-radius:18px;background:#6D3BFF;color:#fff}
+.hello[hidden]{display:none}
+.hello-t{flex:1 1 320px;font-size:15.5px;line-height:1.5}
+.hello-t b{font-weight:800}
+.hello-acts{display:flex;gap:8px;flex-wrap:wrap}
+.hello .pbtn{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+.hello .pbtn.pri{background:#fff;color:#4b22d6}
+.hello-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;opacity:.8}
+.hello-x:hover{opacity:1;background:rgba(255,255,255,.15)}
+.pbtn.pri{background:var(--violet);color:#fff;border-color:var(--violet)}
+.flash{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;transition:.2s}
+.flash.on{opacity:1;transform:translate(-50%,0)}
+.nudge{position:fixed;left:50%;bottom:18px;z-index:50;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:14px 48px 14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--violet);box-shadow:0 18px 50px rgba(14,14,20,.28);transform:translate(-50%,140%);transition:transform .35s ease}
+.nudge.on{transform:translate(-50%,0)}
+.nudge > div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--muted)}
+.nudge b{color:var(--ink);font-size:15px}
+.nudge .pbtn{flex:none}
+.nudge-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+@media (max-width:560px){
+  .hello{padding:14px 44px 14px 16px;gap:12px}
+  .hello-t{font-size:14.5px}
+  .nudge{flex-wrap:wrap;gap:10px}
+}
