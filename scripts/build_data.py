@@ -166,7 +166,7 @@ def team_id_of(game, side):
 
 # ------------------------------------------------------- birth dates (Wikidata)
 WIKIDATA_QUERY = """
-SELECT ?name ?dob WHERE {
+SELECT ?p ?name ?dob WHERE {
   { ?p wdt:P3647 ?nba } UNION { ?p wdt:P2685 ?bref }
   ?p wdt:P569 ?dob ; rdfs:label ?name .
   FILTER(LANG(?name) = "en")
@@ -199,12 +199,18 @@ def fetch_birthdates(cache_path):
     except Exception as e:  # network, timeout, bad JSON: keep yesterday's data
         print(f"  Wikidata unavailable ({e}); using {len(cached)} saved birth dates")
         return cached
-    found = {}
+    found = {}   # name -> {wikidata item -> [birth dates]}
     for r in rows:
         key, dob = name_key(r["name"]["value"]), r["dob"]["value"][:10]
-        found.setdefault(key, set()).add(dob)
-    # two different people with the same name -> skip rather than guess
-    dates = {k: sorted(v)[0] for k, v in found.items() if len(v) == 1}
+        found.setdefault(key, {}).setdefault(r["p"]["value"], []).append(dob)
+    dates = {}
+    for key, items in found.items():
+        if len(items) != 1:
+            continue          # two different people share this name -> skip rather than guess
+        dobs = next(iter(items.values()))
+        # one person, several entries: prefer a full date over a year-only "-01-01" value
+        full = [d for d in dobs if not d.endswith("-01-01")] or dobs
+        dates[key] = max(set(full), key=full.count)
     if len(dates) < 200:   # suspiciously small answer: keep the saved copy
         print(f"  Wikidata returned only {len(dates)} names; using saved copy")
         return cached or dates
