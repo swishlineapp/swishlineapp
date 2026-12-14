@@ -90,11 +90,13 @@
   const pdata = $("pdata");
   if (!pdata) return;
   const P = JSON.parse(pdata.textContent);
-  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7 };
-  const MARKETS = { pts: "Points", reb: "Rebounds", ast: "Assists", fg3m: "3-pointers", pra: "Pts+Reb+Ast" };
+  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9 };
+  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE" };
+  const YESNO = { dd: 1.5, td: 2.5 };   // value = stats in double figures; DD = 2+, TD = 3+
   let market = "pts";
-  const vals = m => P.log.map(g => m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
-  const defLine = m => { const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
+  const tens = g => [C.pts, C.reb, C.ast, C.stl, C.blk].filter(i => (g[i] || 0) >= 10).length;
+  const vals = m => P.log.map(g => m in YESNO ? tens(g) : m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
+  const defLine = m => { if (m in YESNO) return YESNO[m]; const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
   const hits = (v, line, n) => { const s = n ? v.slice(0, n) : v; return [s.filter(x => x > line).length, s.length]; };
   const cls = ([h, n]) => { const p = n ? 100 * h / n : 0; return p >= 80 ? "hi" : p >= 60 ? "mid" : "lo"; };
   const pct = ([h, n]) => n ? Math.round(100 * h / n) : 0;
@@ -112,7 +114,7 @@
     $("matrix").innerHTML = Object.entries(MARKETS).map(([k, v]) => {
       const l = defLine(k), x = vals(k);
       const cells = [5, 10, 20, 0].map(n => { const hn = hits(x, l, n); return `<td><span class="rate ${cls(hn)}">${hn[0]}/${hn[1]}</span></td>`; }).join("");
-      return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono">o${l}</td>${cells}</tr>`;
+      return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono">${k in YESNO ? "YES" : "o" + l}</td>${cells}</tr>`;
     }).join("");
   }
   $("matrix").addEventListener("click", e => {
@@ -122,6 +124,10 @@
   });
 
   function render() {
+    document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
+    $("cnote").textContent = market in YESNO
+      ? "Last 20 games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = " + MARKETS[market].toLowerCase() + "."
+      : "Last 20 games, oldest on the left. Green = cleared the line.";
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
       const hn = hits(v, line, n);

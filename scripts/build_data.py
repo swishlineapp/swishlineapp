@@ -36,11 +36,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Stat thresholds used for the trends board ("25+ points" etc.)
 MARKETS = {
-    "pts":  {"label": "Points",      "lines": [10, 15, 20, 25, 30, 35, 40]},
-    "reb":  {"label": "Rebounds",    "lines": [4, 6, 8, 10, 12, 14]},
-    "ast":  {"label": "Assists",     "lines": [3, 5, 7, 9, 11, 13]},
-    "fg3m": {"label": "3-pointers",  "lines": [1, 2, 3, 4, 5, 6]},
-    "pra":  {"label": "Pts+Reb+Ast", "lines": [15, 20, 25, 30, 35, 40, 45, 50]},
+    "pts":  {"label": "POINTS",        "lines": [10, 15, 20, 25, 30, 35, 40]},
+    "reb":  {"label": "REBOUNDS",      "lines": [4, 6, 8, 10, 12, 14]},
+    "ast":  {"label": "ASSISTS",       "lines": [3, 5, 7, 9, 11, 13]},
+    "fg3m": {"label": "3-POINTERS",    "lines": [1, 2, 3, 4, 5, 6]},
+    "pra":  {"label": "PTS+REB+AST",   "lines": [15, 20, 25, 30, 35, 40, 45, 50]},
+    # value = number of categories (PTS, REB, AST, STL, BLK) with 10 or more
+    "dd":   {"label": "DOUBLE-DOUBLE", "lines": [2]},
+    "td":   {"label": "TRIPLE-DOUBLE", "lines": [3]},
 }
 WINDOWS = (5, 10, 20)
 MIN_GAMES = 10          # need at least 10 games played to appear in trends
@@ -131,6 +134,8 @@ def num(value):
 def stat_value(game, market):
     if market == "pra":
         return game["pts"] + game["reb"] + game["ast"]
+    if market in ("dd", "td"):
+        return sum(1 for k in ("pts", "reb", "ast", "stl", "blk") if game.get(k, 0) >= 10)
     return game[market]
 
 
@@ -207,6 +212,8 @@ def build(rows, teams, slate, slate_date, season, now_utc):
             "reb": num(r.get("reb")),
             "ast": num(r.get("ast")),
             "fg3m": num(r.get("fg3m")),
+            "stl": num(r.get("stl")),
+            "blk": num(r.get("blk")),
         }
         pl = players.setdefault(pid, {
             "id": pid,
@@ -294,7 +301,7 @@ def build(rows, teams, slate, slate_date, season, now_utc):
                 continue
             line, h = best
             avg10 = sum(vals[:10]) / len(vals[:10])
-            if line < 0.6 * avg10:
+            if m not in ("dd", "td") and line < 0.6 * avg10:
                 continue                  # too easy to be interesting
             cands.append({
                 "player_id": pl["id"], "name": pl["name"], "team": pl["team"], "num": pl.get("num", ""),

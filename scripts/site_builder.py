@@ -24,7 +24,14 @@ TEAM_COLORS = {
     "OKC": "#007AC1", "ORL": "#0077C0", "PHI": "#006BB6", "PHX": "#1D1160", "POR": "#E03A3E",
     "SAC": "#5A2D81", "SAS": "#6b7378", "TOR": "#CE1141", "UTA": "#002B5C", "WAS": "#002B5C",
 }
-MARKETS = {"pts": "Points", "reb": "Rebounds", "ast": "Assists", "fg3m": "3-pointers", "pra": "Pts+Reb+Ast"}
+MARKETS = {"pts": "POINTS", "reb": "REBOUNDS", "ast": "ASSISTS", "fg3m": "3-POINTERS", "pra": "PTS+REB+AST",
+           "dd": "DOUBLE-DOUBLE", "td": "TRIPLE-DOUBLE"}
+YESNO = ("dd", "td")
+
+
+def mark_text(t):
+    """'25+ POINTS', or just 'DOUBLE-DOUBLE' for yes/no markets."""
+    return E(t["label"]) if t["market"] in YESNO else f"{t['line']}+ {E(t['label'])}"
 E = html.escape
 
 LOGO = '<span class="word"><span class="sw">swish</span><span class="ln">line</span></span>'
@@ -71,9 +78,9 @@ def streak(n):
     return f'<span class="stk">{n}</span>' if n >= 3 else f'<span class="muted">{n or "–"}</span>'
 
 
-def boxes(values, line):
+def boxes(values, line, yesno=False):
     return '<span class="boxes">' + "".join(
-        f'<i class="{"y" if v >= line else "n"}">{v}</i>' for v in values) + "</span>"
+        f'<i class="{"y" if v >= line else "n"}">{("✓" if v >= line else "✗") if yesno else v}</i>' for v in values) + "</span>"
 
 
 def tip(t, fmt="short"):
@@ -186,8 +193,8 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
     body = "".join(f"""
       <tr data-m="{t['market']}" onclick="location.href='{root}players/{links[t['player_id']]}/'">
         <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
-        <td><b class="mark">{t['line']}+</b> <span class="muted">{E(t['label'])}</span></td>
-        <td class="hs">{boxes(t.get('last10', []), t['line'])}</td>
+        <td><b class="mark">{mark_text(t)}</b></td>
+        <td class="hs">{boxes(t.get('last10', []), t['line'], t['market'] in YESNO)}</td>
         <td class="c">{rate(t['l10'])}</td>
         <td class="c hs">{rate(t['season'])}</td>
         <td class="c">{streak(t['streak'])}</td>
@@ -221,9 +228,9 @@ def home_page(model):
     <div class="eyebrow">Longest active streak tonight</div>
     <div class="lead-p">{avatar(lead['name'], lead['team'], 'lg', lead.get('num'))}
       <div><h1><a href="players/{links[lead['player_id']]}/">{E(lead['name'])}</a></h1>
-      <p class="lead-sub">{lead['line']}+ {E(lead['label'].lower())} in every one of his last <b>{lead['streak']}</b> games</p></div>
+      <p class="lead-sub">{mark_text(lead)} in every one of his last <b>{lead['streak']}</b> games</p></div>
     </div>
-    <div class="lead-boxes"><span class="muted small">Last 10 games</span>{boxes(lead.get('last10', []), lead['line'])}</div>
+    <div class="lead-boxes"><span class="muted small">Last 10 games</span>{boxes(lead.get('last10', []), lead['line'], lead['market'] in YESNO)}</div>
     <div class="lead-foot">{game_link}<a class="more" href="players/{links[lead['player_id']]}/">Full profile →</a></div>
   </div>
   <div class="lead-num"><b>{lead['streak']}</b><span>in a row</span></div>
@@ -233,7 +240,7 @@ def home_page(model):
 
     rail = "".join(f"""
       <a class="rrow" href="players/{links[t['player_id']]}/">{avatar(t['name'], t['team'], 'sm', t.get('num'))}
-        <div><b>{E(t['name'])}</b><small>{t['line']}+ {E(t['label'].lower())}</small></div>
+        <div><b>{E(t['name'])}</b><small>{mark_text(t)}</small></div>
         <span class="stk big">{t['streak']}</span></a>""" for t in more) or '<div class="empty">No other long streaks.</div>'
 
     body = f"""
@@ -281,7 +288,7 @@ def player_page(pl, model):
     rows = "".join(f"""<tr><td>{E(e['d'][5:].replace('-', '/'))}</td><td>{'vs' if e['home'] else '@'} {badge(e['opp'])}</td>
         <td class="c">{e['min']}</td><td class="c"><b>{e['pts']}</b></td><td class="c">{e['reb']}</td>
         <td class="c">{e['ast']}</td><td class="c">{e['fg3m']}</td><td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for e in log[:15])
-    data = {"name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in log]}
+    data = {"name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0)] for e in log]}
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
 <section class="phead" style="--tc:{color(team)}">
@@ -303,7 +310,7 @@ def player_page(pl, model):
     </div>
     <div class="rates" id="rates"></div>
     <div class="chart" id="chart"></div>
-    <p class="note">Last 20 games, oldest on the left. Green = cleared the line.</p>
+    <p class="note" id="cnote">Last 20 games, oldest on the left. Green = cleared the line.</p>
   </div>
   <div class="box flush tw" style="margin-top:14px"><table class="tbl">
     <thead><tr><th>Market</th><th>Line</th><th class="c">L5</th><th class="c">L10</th><th class="c">L20</th><th class="c">Season</th></tr></thead>
