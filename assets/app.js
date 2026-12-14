@@ -73,10 +73,21 @@
   if (tchips) tchips.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     tchips.querySelectorAll("button").forEach(c => c.classList.toggle("on", c === b));
-    document.querySelectorAll("#tbody tr").forEach(tr => {
+    document.querySelectorAll("tbody.ttb tr").forEach(tr => {
       tr.style.display = b.dataset.k === "all" || tr.dataset.m === b.dataset.k ? "" : "none";
     });
   });
+
+  /* ---- streaks / near-the-line tabs ---- */
+  const ttabs = $("ttabs");
+  const showPane = t => {
+    ttabs.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.t === t));
+    document.querySelectorAll(".tpane").forEach(p => p.hidden = p.dataset.t !== t);
+  };
+  if (ttabs) {
+    ttabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showPane(b.dataset.t); });
+    if (location.hash === "#near") showPane("near");
+  }
 
   /* ---- yesterday / tonight tabs ---- */
   const gtabs = $("gtabs");

@@ -30,8 +30,26 @@ YESNO = ("dd", "td")
 
 
 def mark_text(t):
-    """'25+ POINTS', or just 'DOUBLE-DOUBLE' for yes/no markets."""
-    return E(t["label"]) if t["market"] in YESNO else f"{t['line']}+ {E(t['label'])}"
+    """'25+ POINTS', 'OVER 24.5 POINTS' (near the line), or 'DOUBLE-DOUBLE'."""
+    if t["market"] in YESNO:
+        return E(t["label"])
+    if t.get("kind") == "near":
+        return f"OVER {t['line']} {E(t['label'])}"
+    return f"{t['line']}+ {E(t['label'])}"
+
+
+INJ_SHORT = {"out": "OUT", "doubtful": "DOUBTFUL", "questionable": "QUESTIONABLE", "probable": "PROBABLE",
+             "day-to-day": "DAY-TO-DAY", "day to day": "DAY-TO-DAY"}
+
+
+def inj_pill(status, ret=""):
+    st = (status or "").strip()
+    if not st:
+        return ""
+    label = INJ_SHORT.get(st.lower(), st.upper())
+    cls = "out" if label == "OUT" else "q"
+    extra = f" · back {E(ret)}" if ret and label == "OUT" else ""
+    return f'<span class="inj {cls}" title="Injury report: {E(st)}">{E(label)}{extra}</span>'
 E = html.escape
 
 WORD = '<span class="word"><span class="sw">swish</span><span class="ln">line</span></span>'
@@ -161,8 +179,8 @@ def ticker(model, depth):
     return f"""<div class="ticker"><div class="wrap tk-in"><span class="tk-sep first">Tonight</span>{chips or '<span class="muted small">No games tonight</span>'}{finals}</div></div>"""
 
 
-def page(title, body, description, model, depth=0, active=""):
-    root = "../" * depth
+def page(title, body, description, model, depth=0, active="", root=None):
+    root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
         for key, href, label in (("today", "", "Tonight"), ("trends", "trends/", "Trends")))
@@ -214,6 +232,9 @@ def page(title, body, description, model, depth=0, active=""):
     <a class="logo" href="{root}" aria-label="Swishline home">{logo(root, True)}</a>
     <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">18+</span></p>
     <div class="foot-links">
+      <a href="{root}about/">About</a>
+      <a href="{root}privacy/">Privacy</a>
+      <a href="{root}responsible-gambling/">Play responsibly</a>
       <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
       <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
@@ -244,7 +265,7 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
             f'<button data-k="{k}">{v}</button>' for k, v in MARKETS.items()) + "</div>"
     body = "".join(f"""
       <tr data-m="{t['market']}" onclick="location.href='{root}players/{links[t['player_id']]}/'">
-        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
+        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a> {inj_pill(t.get('inj'))}<small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
         <td><b class="mark">{mark_text(t)}</b></td>
         <td class="hs">{boxes(t.get('last10', []), t['line'], t['market'] in YESNO)}</td>
         <td class="c">{rate(t['l10'])}</td>
@@ -253,7 +274,7 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
       </tr>""" for t in rows)
     return f"""{chips}<div class="box flush tw"><table class="tbl">
       <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th class="c">L10</th><th class="c hs">Season</th><th class="c">Streak</th></tr></thead>
-      <tbody id="tbody">{body}</tbody></table></div>"""
+      <tbody class="ttb">{body}</tbody></table></div>"""
 
 
 def form_html(model, team):
@@ -304,7 +325,12 @@ def home_page(model):
   {sec('Top trends tonight', '<a class="link" href="trends/">See all trends</a>')}
   <p class="intro muted">Players who cleared the same mark in at least 8 of their last 10 games.</p>
   {trends_table(trends, links, 0, limit=10)}
-  <p class="note">Updated {tip(model['updated'], 'full')}. Marks like "25+" are stat thresholds, not bookmaker lines.</p>
+</section>
+<section>
+  {sec('Near the line', '<a class="link" href="trends/#near">See all</a>')}
+  <p class="intro muted">Realistic lines at each player's typical output (recent median), and who has been clearing them.</p>
+  {trends_table(model.get('near', []), links, 0, limit=5)}
+  <p class="note">Updated {tip(model['updated'], 'full')}. Lines are our estimate of a typical line, not bookmaker prices.</p>
 </section>
 """
     return page("Swishline · NBA player stats, hit rates & streaks tonight", body,
@@ -314,9 +340,18 @@ def home_page(model):
 def trends_page(model):
     body = f"""
 <section class="pagehead"><div class="eyebrow">{E(nice_date(model['slate_date']))}</div><h1>Tonight's trends</h1>
-<p class="muted">Players on tonight's slate who cleared the same mark in at least 8 of their last 10 games.</p></section>
-{trends_table(model['trends'], model['links'], 1, show_filter=True)}
-<p class="note">Updated {tip(model['updated'], 'full')}. Marks like "25+" are stat thresholds, not bookmaker lines.</p>
+<p class="muted">Two ways to look at tonight's slate. Players listed as out on the injury report are left out.</p></section>
+<div class="tabs2" id="ttabs"><button class="on" data-t="streak">Streaks</button><button data-t="near">Near the line</button></div>
+<div class="seg" id="tchips"><button class="on" data-k="all">All</button>{''.join(f'<button data-k="{k}">{v}</button>' for k, v in MARKETS.items())}</div>
+<div class="tpane" data-t="streak">
+  <p class="intro muted">Players who cleared the same mark in at least 8 of their last 10 games.</p>
+  {trends_table(model['trends'], model['links'], 1)}
+</div>
+<div class="tpane" data-t="near" hidden>
+  <p class="intro muted">A realistic line for each player, set at his recent median (last 15 games) rounded to .5 above it, and how often he cleared it.</p>
+  {trends_table(model.get('near', []), model['links'], 1)}
+</div>
+<p class="note">Updated {tip(model['updated'], 'full')}. Marks are stat thresholds and our own line estimates, not bookmaker prices.</p>
 """
     return page("Tonight's NBA trends · Swishline", body,
                 "NBA players on tonight's slate with the most consistent hit rates.", model, 1, "trends")
@@ -340,6 +375,26 @@ def player_page(pl, model):
     rows = "".join(f"""<tr><td>{E(e['d'][5:].replace('-', '/'))}</td><td>{'vs' if e['home'] else '@'} {badge(e['opp'])}</td>
         <td class="c">{e['min']}</td><td class="c"><b>{e['pts']}</b></td><td class="c">{e['reb']}</td>
         <td class="c">{e['ast']}</td><td class="c">{e['fg3m']}</td><td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for e in log[:15])
+    links = model["links"]
+    ww = pl.get("ww") or []
+    def diff(a, b):
+        d = round(a - b, 1)
+        cls = "up" if d >= 1 else "down" if d <= -1 else "flat"
+        return f'<span class="d {cls}">{"+" if d > 0 else ""}{d}</span>'
+    ww_rows = "".join(f"""<tr onclick="location.href='../{links[r['id']]}/'">
+        <td><div class="pcell">{avatar(r['name'], r['team'], 'sm', r.get('num'))}<div><a href="../{links[r['id']]}/">{E(r['name'])}</a><small>{r['n_with']} with · {r['n_without']} without</small></div></div></td>
+        <td class="c">{r['min_w']} → <b>{r['min_wo']}</b></td>
+        <td class="c">{r['pts_w']} → <b>{r['pts_wo']}</b> {diff(r['pts_wo'], r['pts_w'])}</td>
+        <td class="c hs">{r['reb_w']} → <b>{r['reb_wo']}</b> {diff(r['reb_wo'], r['reb_w'])}</td>
+        <td class="c hs">{r['ast_w']} → <b>{r['ast_wo']}</b> {diff(r['ast_wo'], r['ast_w'])}</td>
+        <td class="c">{r['pra_w']} → <b>{r['pra_wo']}</b> {diff(r['pra_wo'], r['pra_w'])}</td></tr>""" for r in ww)
+    ww_html = f"""<section>
+  {sec('With / without')}
+  <p class="intro muted">{E(pl['name'].split(' ')[-1])}'s averages when a key teammate played → when he didn't. Small samples, so treat with care.</p>
+  <div class="box flush tw"><table class="tbl">
+    <thead><tr><th>When this teammate sat</th><th class="c">MIN</th><th class="c">PTS</th><th class="c hs">REB</th><th class="c hs">AST</th><th class="c">PRA</th></tr></thead>
+    <tbody>{ww_rows}</tbody></table></div>
+</section>""" if ww else ""
     data = {"name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0)] for e in log]}
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
@@ -348,6 +403,7 @@ def player_page(pl, model):
   <div class="pinfo">
     <div class="eyebrow">{E(model['team_names'].get(team, team))}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
     <h1>{E(pl['name'])}</h1>
+    {('<div class="injline">' + inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret')) + ' <span class="muted small">on the latest injury report</span></div>') if pl.get('inj') else ''}
     {next_html}
   </div>
 </section>
@@ -370,6 +426,8 @@ def player_page(pl, model):
     <tbody id="matrix"></tbody></table></div>
 </section>
 
+{ww_html}
+
 <section>
   {sec('Game log')}
   <div class="box flush tw"><table class="tbl">
@@ -380,6 +438,20 @@ def player_page(pl, model):
 """
     return page(f"{pl['name']} stats, hit rates & game log · Swishline", body,
                 f"{pl['name']} ({team}) hit rates for points, rebounds, assists and threes, plus full game log.", model, 2)
+
+
+def injury_report(g, model):
+    links = model["links"]
+    cols = []
+    for tid, team in ((g["away_id"], g["away"]), (g["home_id"], g["home"])):
+        hurt = [p for p in model["players"].values() if p["team_id"] == tid and p.get("inj")]
+        hurt.sort(key=lambda p: (0 if (p["inj"].get("status") or "").lower().startswith("out") else 1, -len(p["log"])))
+        items = "".join(f"""<a class="irow" href="../../players/{links[p['id']]}/">{avatar(p['name'], team, 'sm', p.get('num'))}
+            <b>{E(p['name'])}</b>{inj_pill(p['inj'].get('status'), p['inj'].get('ret'))}</a>""" for p in hurt)
+        cols.append(f"""<div class="box ibox"><div class="ihead">{badge(team)} {E(model['team_names'].get(team, team))}</div>
+            {items or '<div class="muted small">No players on the injury report.</div>'}</div>""")
+    return f"""<section>{sec('Injury report')}<div class="two">{''.join(cols)}</div>
+<p class="note">Status from the latest injury report at the time of the update. Check again close to tip-off.</p></section>"""
 
 
 def game_page(g, model):
@@ -414,6 +486,7 @@ def game_page(g, model):
   <div class="mteam" style="--tc:{color(g['home'])}">{badge(g['home'], 'xl')}<b>{E(g['home_name'])}</b><span>{E(g.get('home_rec', ''))}</span>{form_html(model, g['home'])}</div>
 </section>
 <section>{sec('Trends in this game')}{trends_table(trends, links, 2)}</section>
+{injury_report(g, model)}
 <section class="two">{roster(g['away_id'], g['away'])}{roster(g['home_id'], g['home'])}</section>
 <section>{sec('Head to head this season')}<div class="box">{h2h_html}</div></section>
 """
@@ -421,9 +494,74 @@ def game_page(g, model):
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
 
 
+# -------------------------------------------------------------- static pages
+def text_page(model, slug, title, description, inner):
+    body = f'<article class="prose">{inner}</article>'
+    return page(f"{title} · Swishline", body, description, model, 1)
+
+
+ABOUT = """
+<div class="eyebrow">About</div>
+<h1>Clean NBA numbers, no hype.</h1>
+<p>Swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically twice a day and is free to use.</p>
+<h2>Where the data comes from</h2>
+<p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
+<h2>What Swishline is not</h2>
+<p>Swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose. You must be 18 or older.</p>
+<h2>Contact</h2>
+<p>Questions, corrections or ideas: <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a> or <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">@swishlineapp</a> on X.</p>
+"""
+
+PRIVACY = """
+<div class="eyebrow">Privacy</div>
+<h1>Privacy policy</h1>
+<p><em>Last updated: 14 December 2026</em></p>
+<p>Swishline is a free statistics website. You can use it without an account, and we don't ask for your name, email address or any other personal details.</p>
+<h2>What we collect</h2>
+<p>We use Vercel Web Analytics to count visits. It doesn't use cookies and doesn't identify you personally; it records anonymous, aggregated information such as which pages are visited, the referring site, the country and the type of device and browser. We use it only to understand which pages are useful.</p>
+<p>If you switch between light and dark mode, your choice is stored in your own browser (local storage) so the site remembers it. It never leaves your device.</p>
+<h2>What we don't do</h2>
+<p>No accounts, no advertising trackers, no selling or sharing of personal data.</p>
+<h2>Hosting and fonts</h2>
+<p>The site is hosted by Vercel, whose servers process standard technical data (such as your IP address) to deliver pages, as any website host does. Fonts are served from our own site, not from third parties.</p>
+<h2>Your rights</h2>
+<p>Under the GDPR you can ask what data relates to you, and ask for it to be corrected or deleted. Because we don't collect personal data, there is usually nothing to retrieve, but you can always contact us at <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a>. You can also lodge a complaint with the Belgian Data Protection Authority (<a href="https://www.dataprotectionauthority.be" target="_blank" rel="noopener">dataprotectionauthority.be</a>).</p>
+<h2>Changes</h2>
+<p>If we add features that handle personal data, such as accounts, we will update this page first.</p>
+"""
+
+RESPONSIBLE = """
+<div class="eyebrow">Play responsibly</div>
+<h1>Betting should stay fun.</h1>
+<p>Swishline shows statistics. It doesn't take bets and doesn't tell you what to bet. Past hit rates don't guarantee anything about tonight. Betting is only for adults (18+).</p>
+<h2>Keep it under control</h2>
+<ul>
+<li>Set a budget before you start, and never chase losses.</li>
+<li>Only bet money you can afford to lose. Betting is not a way to make money.</li>
+<li>Take breaks, and don't bet when you're stressed, upset or have been drinking.</li>
+<li>If betting stops being fun, stop.</li>
+</ul>
+<h2>Help in Belgium</h2>
+<ul>
+<li><a href="https://www.gokhulp.be" target="_blank" rel="noopener">gokhulp.be</a>: free, anonymous information, self-test and online help (Dutch).</li>
+<li><a href="https://joueurs.aide-en-ligne.be" target="_blank" rel="noopener">joueurs.aide-en-ligne.be</a>: free support and live chat for players (French).</li>
+<li>Tele-Onthaal <a href="tel:106">106</a> (Dutch) and Télé-Accueil <a href="tel:107">107</a> (French): someone to talk to, day and night.</li>
+<li>Self-exclusion: you can ask to be blocked from all legal gambling in Belgium through the Gaming Commission's EPIS register (<a href="https://www.gamingcommission.be/en/protection-of-players/access-ban" target="_blank" rel="noopener">gamingcommission.be</a>).</li>
+</ul>
+<h2>Elsewhere</h2>
+<p>In the UK: <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware</a> and <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener">GAMSTOP</a>. Elsewhere, look for your national gambling helpline.</p>
+"""
+
+
+def not_found_page(model):
+    body = """<article class="prose nf"><div class="eyebrow">404</div><h1>Airball.</h1>
+<p>This page doesn't exist, or a player's page moved. Try the search at the top, or go back to <a href="/">tonight's games</a>.</p></article>"""
+    return page("Page not found · Swishline", body, "Page not found.", model, 0, root="/")
+
+
 # --------------------------------------------------------------------- write
 def write_site(model, root: Path):
-    for folder in ("players", "games", "trends", "data/p"):
+    for folder in ("players", "games", "trends", "data/p", "about", "privacy", "responsible-gambling"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -435,6 +573,16 @@ def write_site(model, root: Path):
 
     w(root / "index.html", home_page(model))
     w(root / "trends" / "index.html", trends_page(model))
+    w(root / "about" / "index.html", text_page(model, "about", "About", "What Swishline is and where its data comes from.", ABOUT))
+    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", PRIVACY))
+    w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
+    w(root / "404.html", not_found_page(model))
+    base = "https://swishline.app/"
+    urls = ["", "trends/", "about/", "privacy/", "responsible-gambling/"] + \
+           [f"players/{model['links'][pid]}/" for pid in model["players"]] + [f"games/{g['slug']}/" for g in model["games"]]
+    w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    w(root / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     for pid, pl in model["players"].items():
         w(root / "players" / model["links"][pid] / "index.html", player_page(pl, model))
     for g in model["games"]:

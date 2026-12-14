@@ -318,8 +318,9 @@ def fetch_birthdates(cache_path, wanted_names=()):
 
 
 # --------------------------------------------------------------------- build
-def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates=None):
+def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates=None, injuries=None):
     bios = bios or {}
+    injuries = injuries or {}
     birthdates = birthdates or {}
     abbr = {t.get("id"): t.get("abbreviation", "") for t in teams}
     # balldontlie also lists historical teams (e.g. the 1940s Washington Capitols) that reuse
@@ -399,6 +400,9 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
         if b.get("jersey_number") not in (None, ""):
             pl["num"] = str(b["jersey_number"]).strip()
 
+    for pid, pl in players.items():
+        pl["inj"] = injuries.get(pid)
+
     for pl in players.values():
         pl["log"].sort(key=lambda e: (e["d"], e["gid"]), reverse=True)
         pl["team_id"] = pl["log"][0]["team_id"]
@@ -452,9 +456,13 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
         closeness = min(c["line"] / max(c["avg10"], 0.1), 1.0)
         return 0.5 * l10 + 0.2 * l20 + 0.3 * closeness
 
+    def is_out(pl):
+        st = ((pl.get("inj") or {}).get("status") or "").lower()
+        return st.startswith("out")
+
     trends = []
     for pl in players.values():
-        if pl["team_id"] not in slate_teams:
+        if pl["team_id"] not in slate_teams or is_out(pl):
             continue
         log = pl["log"]
         if len(log) < MIN_GAMES:
@@ -478,6 +486,7 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
                 continue                  # too easy to be interesting
             cands.append({
                 "player_id": pl["id"], "name": pl["name"], "team": pl["team"], "num": pl.get("num", ""),
+                "inj": (pl.get("inj") or {}).get("status", ""), "kind": "streak",
                 "opp": slate_teams[pl["team_id"]]["opp"], "home": slate_teams[pl["team_id"]]["home"],
                 "market": m, "label": cfg["label"], "line": line,
                 "l5": h["l5"], "l10": h["l10"], "l20": h["l20"], "season": h["season"],
@@ -491,7 +500,68 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
     for g in games_out:
         g["n_trends"] = sum(1 for t in trends if t["team"] in (g["home"], g["away"]))
 
+    # Near the line: a realistic line at each player's recent median, rounded to .5 above it
+    import math, statistics
+    NEAR_L10, NEAR_L20 = 6, 0.55
+    NEAR_MIN = {"pts": 9.5, "reb": 3.5, "ast": 2.5, "fg3m": 1.5, "pra": 14.5}
+    near = []
+    for pl in players.values():
+        if pl["team_id"] not in slate_teams or is_out(pl):
+            continue
+        log = pl["log"]
+        if len(log) < MIN_GAMES or sum(e["min"] for e in log[:10]) / 10 < MIN_MINUTES:
+            continue
+        cands = []
+        for m, low in NEAR_MIN.items():
+            vals = [stat_value(e, m) for e in log]
+            line = math.floor(statistics.median(vals[:15])) + 0.5
+            if line < low:
+                continue
+            h = hit_counts(vals, line)
+            if h["l10"][0] < NEAR_L10 or h["l20"][0] / max(h["l20"][1], 1) < NEAR_L20:
+                continue
+            cands.append({
+                "player_id": pl["id"], "name": pl["name"], "team": pl["team"], "num": pl.get("num", ""),
+                "inj": (pl.get("inj") or {}).get("status", ""), "kind": "near",
+                "opp": slate_teams[pl["team_id"]]["opp"], "home": slate_teams[pl["team_id"]]["home"],
+                "market": m, "label": MARKETS[m]["label"], "line": line,
+                "l5": h["l5"], "l10": h["l10"], "l20": h["l20"], "season": h["season"],
+                "avg10": round(sum(vals[:10]) / 10, 1), "streak": streak(vals, line),
+                "last10": vals[:10][::-1],
+            })
+        cands.sort(key=lambda c: (c["l10"][0], c["l20"][0] / max(c["l20"][1], 1), c["l5"][0]), reverse=True)
+        near.extend(cands[:2])
+    near.sort(key=lambda c: (c["l10"][0], c["l20"][0] / max(c["l20"][1], 1), c["l5"][0], c["avg10"]), reverse=True)
+    near = near[:40]
+
+    # With / without: how each player does when a key teammate did not play
+    by_team = {}
+    for pl in players.values():
+        by_team.setdefault(pl["team_id"], []).append(pl)
+    def avg_min10(q):
+        sub = [e["min"] for e in q["log"][:10]]
+        return sum(sub) / len(sub) if sub else 0
+    for pl in players.values():
+        tid = pl["team_id"]
+        mine = [e for e in pl["log"] if e["team_id"] == tid]
+        mates = sorted((q for q in by_team.get(tid, []) if q is not pl and avg_min10(q) >= 22),
+                       key=avg_min10, reverse=True)[:5]
+        rows_ww = []
+        for q in mates:
+            played = {e["gid"] for e in q["log"] if e["team_id"] == tid}
+            w = [e for e in mine if e["gid"] in played]
+            wo = [e for e in mine if e["gid"] not in played]
+            if len(w) < 2 or len(wo) < 2:
+                continue
+            avg = lambda es, k: round(sum((x["pts"] + x["reb"] + x["ast"]) if k == "pra" else x[k] for x in es) / len(es), 1)
+            rows_ww.append({"id": q["id"], "name": q["name"], "num": q.get("num", ""), "team": q["team"],
+                            "n_with": len(w), "n_without": len(wo),
+                            **{f"{k}_w": avg(w, k) for k in ("min", "pts", "reb", "ast", "pra")},
+                            **{f"{k}_wo": avg(wo, k) for k in ("min", "pts", "reb", "ast", "pra")}})
+        pl["ww"] = rows_ww
+
     return {
+        "near": near,
         "updated": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "season": season,
         "slate_date": slate_date,
@@ -546,7 +616,17 @@ def main():
 
     wanted = {f"{(r.get('player') or {}).get('first_name', '')} {(r.get('player') or {}).get('last_name', '')}".strip() for r in rows}
     birthdates = fetch_birthdates(ROOT / "data" / "birthdates.json", wanted)
-    model = build(rows, teams, slate, slate_date, season, now_utc, bios, birthdates)
+
+    injuries = {}
+    try:
+        for r in fetch_all("player_injuries", {}, key):
+            pid = (r.get("player") or {}).get("id")
+            if pid:
+                injuries[pid] = {"status": (r.get("status") or "").strip(), "ret": (r.get("return_date") or "").strip()}
+        print(f"Injuries: {len(injuries)}")
+    except (RuntimeError, urllib.error.HTTPError) as e:
+        print(f"  skipped injuries: {e}")
+    model = build(rows, teams, slate, slate_date, season, now_utc, bios, birthdates, injuries)
     write_site(model, ROOT)
     print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
           f"{len(model['trends'])} trends.")
