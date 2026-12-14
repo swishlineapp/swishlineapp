@@ -45,7 +45,11 @@ def initials(name):
     return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper() if parts else "?"
 
 
-def avatar(name, team, size="md"):
+def avatar(name, team, size="md", num=""):
+    """Jersey number in team colour; initials only when the number is unknown."""
+    num = str(num or "").strip()
+    if num and len(num) <= 3:
+        return f'<span class="av av-{size} jn" style="--tc:{color(team)}" title="#{E(num)}">{E(num)}</span>'
     return f'<span class="av av-{size}" style="--tc:{color(team)}">{E(initials(name))}</span>'
 
 
@@ -181,7 +185,7 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
             f'<button data-k="{k}">{v}</button>' for k, v in MARKETS.items()) + "</div>"
     body = "".join(f"""
       <tr data-m="{t['market']}" onclick="location.href='{root}players/{links[t['player_id']]}/'">
-        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm')}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
+        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
         <td><b class="mark">{t['line']}+</b> <span class="muted">{E(t['label'])}</span></td>
         <td class="hs">{boxes(t.get('last10', []), t['line'])}</td>
         <td class="c">{rate(t['l10'])}</td>
@@ -215,7 +219,7 @@ def home_page(model):
 <article class="lead">
   <div class="lead-main">
     <div class="eyebrow">Longest active streak tonight</div>
-    <div class="lead-p">{avatar(lead['name'], lead['team'], 'lg')}
+    <div class="lead-p">{avatar(lead['name'], lead['team'], 'lg', lead.get('num'))}
       <div><h1><a href="players/{links[lead['player_id']]}/">{E(lead['name'])}</a></h1>
       <p class="lead-sub">{lead['line']}+ {E(lead['label'].lower())} in every one of his last <b>{lead['streak']}</b> games</p></div>
     </div>
@@ -228,7 +232,7 @@ def home_page(model):
         lead_html = '<article class="lead"><div class="lead-main"><h1>Tonight\'s trends appear after the daily update.</h1></div></article>'
 
     rail = "".join(f"""
-      <a class="rrow" href="players/{links[t['player_id']]}/">{avatar(t['name'], t['team'], 'sm')}
+      <a class="rrow" href="players/{links[t['player_id']]}/">{avatar(t['name'], t['team'], 'sm', t.get('num'))}
         <div><b>{E(t['name'])}</b><small>{t['line']}+ {E(t['label'].lower())}</small></div>
         <span class="stk big">{t['streak']}</span></a>""" for t in more) or '<div class="empty">No other long streaks.</div>'
 
@@ -281,7 +285,7 @@ def player_page(pl, model):
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
 <section class="phead" style="--tc:{color(team)}">
-  {avatar(pl['name'], team, 'xl')}
+  {avatar(pl['name'], team, 'xl', pl.get('num'))}
   <div class="pinfo">
     <div class="eyebrow">{E(model['team_names'].get(team, team))}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
     <h1>{E(pl['name'])}</h1>
@@ -330,7 +334,7 @@ def game_page(g, model):
             return round(sum(e[k] for e in sub) / len(sub), 1)
         pls.sort(key=lambda p: l10(p, "min"), reverse=True)
         rows = "".join(f"""<tr onclick="location.href='../../players/{links[p['id']]}/'">
-            <td><div class="pcell">{avatar(p['name'], team, 'sm')}<a href="../../players/{links[p['id']]}/">{E(p['name'])}</a></div></td>
+            <td><div class="pcell">{avatar(p['name'], team, 'sm', p.get('num'))}<a href="../../players/{links[p['id']]}/">{E(p['name'])}</a></div></td>
             <td class="c">{l10(p, 'min')}</td><td class="c"><b>{l10(p, 'pts')}</b></td><td class="c">{l10(p, 'reb')}</td>
             <td class="c">{l10(p, 'ast')}</td><td class="c hs">{l10(p, 'fg3m')}</td></tr>""" for p in pls[:9])
         return f"""<div>{sec(badge(team) + ' ' + E(model['team_names'].get(team, team)), '<span class="muted small">Last 10 avg</span>')}

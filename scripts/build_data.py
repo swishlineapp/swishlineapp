@@ -212,8 +212,11 @@ def build(rows, teams, slate, slate_date, season, now_utc):
             "id": pid,
             "name": f"{p.get('first_name', '')} {p.get('last_name', '')}".strip(),
             "pos": p.get("position") or "",
+            "num": str(p.get("jersey_number") or "").strip(),
             "log": [],
         })
+        if p.get("jersey_number") not in (None, ""):
+            pl["num"] = str(p["jersey_number"]).strip()   # keep the most recent number
         pl["log"].append(entry)
 
     for pl in players.values():
@@ -294,7 +297,7 @@ def build(rows, teams, slate, slate_date, season, now_utc):
             if line < 0.6 * avg10:
                 continue                  # too easy to be interesting
             cands.append({
-                "player_id": pl["id"], "name": pl["name"], "team": pl["team"],
+                "player_id": pl["id"], "name": pl["name"], "team": pl["team"], "num": pl.get("num", ""),
                 "opp": slate_teams[pl["team_id"]]["opp"], "home": slate_teams[pl["team_id"]]["home"],
                 "market": m, "label": cfg["label"], "line": line,
                 "l5": h["l5"], "l10": h["l10"], "l20": h["l20"], "season": h["season"],

@@ -254,3 +254,9 @@ section{margin-top:40px}
   .tbl td,.tbl th{padding:10px}
   .word{font-size:22px}
 }
+
+/* jersey-number avatars */
+.av.jn{font-weight:800;letter-spacing:-.04em;font-size:115%}
+.av-sm.jn{font-size:14px}
+.av-lg.jn{font-size:36px}
+.av-xl.jn{font-size:50px}
