@@ -7,120 +7,125 @@
 <meta name="description" content="Player hit rates, trends and head-to-head for Brooklyn Nets at Detroit Pistons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body data-root="../../">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="../../">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="#ff6b1a" stroke-width="2.6"/><path d="M2.5 16h27M16 2.5v27M7 9c4 3 4 11 0 14M25 9c-4 3-4 11 0 14" stroke="#ff6b1a" stroke-width="2" opacity=".55"/></svg>
-      <span>SWISHLINE</span>
+      <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12.5" stroke="#fff" stroke-width="2.4"/><path d="M3.5 16h25M16 3.5v25M8 8.5c3.6 3.2 3.6 11.8 0 15M24 8.5c-3.6 3.2-3.6 11.8 0 15" stroke="#fff" stroke-width="1.9" opacity=".7"/></svg></span>
+      <span class="logo-txt">Swishline</span>
     </a>
     <nav class="nav"><a href="../../" class="">Tonight</a><a href="../../trends/" class="">Trends</a></nav>
     <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search players…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
       <div class="results" id="results"></div>
     </div>
+    <a class="btn btn-accent follow-btn" href="https://x.com/swishlineapp" target="_blank" rel="noopener">Follow on X</a>
   </div>
 </header>
 <main class="wrap">
 
-<div class="crumbs"><a href="../../">Tonight</a> / Games / BKN @ DET</div>
-<section class="mhead panel">
-  <div class="mteam"><span class="tb" style="--tc:#2b2b2b">BKN</span><b>Brooklyn Nets</b><span class="muted">8-16</span><div class="form"><span class="wl l">L</span><span class="wl w">W</span><span class="wl w">W</span><span class="wl w">W</span><span class="wl l">L</span></div></div>
-  <div class="mmid"><span class="at">@</span><time data-t="2026-12-15T00:00:00.000Z">2026-12-15T00:00:00.000Z</time></div>
-  <div class="mteam"><span class="tb" style="--tc:#C8102E">DET</span><b>Detroit Pistons</b><span class="muted">15-9</span><div class="form"><span class="wl l">L</span><span class="wl w">W</span><span class="wl l">L</span><span class="wl w">W</span><span class="wl w">W</span></div></div>
+<div class="crumbs"><a href="../../">Tonight</a> › Games › BKN @ DET</div>
+<section class="panel mhead">
+  <div class="mteam"><span class="tb xl" style="--tc:#3a3a3a">BKN</span><b>Brooklyn Nets</b><span class="muted">8-16</span><span class="form"><i class="l">L</i><i class="w">W</i><i class="w">W</i><i class="w">W</i><i class="l">L</i></span></div>
+  <div class="mmid"><span class="at">@</span><time data-t="2026-12-15T00:00:00.000Z" data-fmt="short">2026-12-15T00:00:00.000Z</time></div>
+  <div class="mteam"><span class="tb xl" style="--tc:#C8102E">DET</span><b>Detroit Pistons</b><span class="muted">15-9</span><span class="form"><i class="w">W</i><i class="w">W</i><i class="l">L</i><i class="w">W</i><i class="l">L</i></span></div>
 </section>
 <section>
   <div class="sec-h"><h2>Trends in this game</h2></div>
-  <div class="panel tw"><table class="tbl">
-      <thead><tr><th>Player</th><th>Mark</th><th>L5</th><th>L10</th><th class="hs">L20</th><th class="hs">Season</th><th class="hs">Avg L10</th><th>Streak</th></tr></thead>
+  <div class="panel flush tw"><table class="tbl">
+      <thead><tr><th>Player</th><th>Mark</th><th class="hs">Last 10 games</th><th>L10</th><th class="hs">Season</th><th class="num">Streak</th></tr></thead>
       <tbody id="tbody">
       <tr data-m="ast" onclick="location.href='../../players/julius-randle/'">
-        <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">JR</span><div><a href="../../players/julius-randle/">Julius Randle</a><small>BKN @ DET</small></div></div></td>
-        <td><b>3+</b> assists</td>
-        <td><span class="rate hi">5/5</span></td><td><span class="rate hi">10/10</span></td>
-        <td class="hs"><span class="rate hi">18/20</span></td><td class="hs"><span class="rate hi">22/24</span></td>
-        <td class="hs mono">4.4</td><td class="mono"><span class="fire">🔥11</span></td>
+        <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">JR</span><div><a href="../../players/julius-randle/">Julius Randle</a><small>BKN @ DET</small></div></div></td>
+        <td><span class="mark">3+</span> <span class="muted">assists</span></td>
+        <td class="hs"><span class="boxes"><i class="y">6</i><i class="y">4</i><i class="y">3</i><i class="y">5</i><i class="y">3</i><i class="y">4</i><i class="y">7</i><i class="y">4</i><i class="y">4</i><i class="y">4</i></span></td>
+        <td><span class="rate hi">10/10</span></td>
+        <td class="hs"><span class="rate hi">22/24</span></td>
+        <td class="num"><span class="fire">🔥 11</span></td>
       </tr>
       <tr data-m="pra" onclick="location.href='../../players/paul-reed/'">
         <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">PR</span><div><a href="../../players/paul-reed/">Paul Reed</a><small>DET vs BKN</small></div></div></td>
-        <td><b>15+</b> pts+reb+ast</td>
-        <td><span class="rate hi">4/5</span></td><td><span class="rate hi">9/10</span></td>
-        <td class="hs"><span class="rate hi">19/20</span></td><td class="hs"><span class="rate hi">19/21</span></td>
-        <td class="hs mono">18.9</td><td class="mono">–</td>
+        <td><span class="mark">15+</span> <span class="muted">pts+reb+ast</span></td>
+        <td class="hs"><span class="boxes"><i class="y">19</i><i class="y">21</i><i class="y">25</i><i class="y">18</i><i class="y">23</i><i class="y">16</i><i class="y">22</i><i class="y">23</i><i class="y">17</i><i class="n">5</i></span></td>
+        <td><span class="rate hi">9/10</span></td>
+        <td class="hs"><span class="rate hi">19/21</span></td>
+        <td class="num"><span class="muted">–</span></td>
       </tr></tbody></table></div>
 </section>
-<section class="two even"><div><div class="sec-h"><h2><span class="tb" style="--tc:#2b2b2b">BKN</span> Brooklyn Nets</h2><span class="muted">Last 10 avg</span></div>
-          <div class="panel tw"><table class="tbl compact"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th class="hs">3PM</th></tr></thead>
+<section class="two"><div><div class="sec-h"><h2><span class="tb " style="--tc:#3a3a3a">BKN</span> Brooklyn Nets</h2><span class="muted sub">Last 10 avg</span></div>
+          <div class="panel flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">REB</th><th class="num">AST</th><th class="num hs">3PM</th></tr></thead>
           <tbody><tr onclick="location.href='../../players/julius-randle/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">JR</span><a href="../../players/julius-randle/">Julius Randle</a></div></td>
-            <td class="mono">35.6</td><td class="mono">25.3</td><td class="mono">6.5</td>
-            <td class="mono">4.4</td><td class="mono hs">1.7</td></tr><tr onclick="location.href='../../players/trey-murphy-iii/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">TI</span><a href="../../players/trey-murphy-iii/">Trey Murphy III</a></div></td>
-            <td class="mono">33.0</td><td class="mono">18.4</td><td class="mono">4.8</td>
-            <td class="mono">2.4</td><td class="mono hs">2.7</td></tr><tr onclick="location.href='../../players/mikel-brown-jr/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">MJ</span><a href="../../players/mikel-brown-jr/">Mikel Brown Jr.</a></div></td>
-            <td class="mono">28.0</td><td class="mono">16.3</td><td class="mono">2.5</td>
-            <td class="mono">3.7</td><td class="mono hs">2.9</td></tr><tr onclick="location.href='../../players/day-ron-sharpe/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">DS</span><a href="../../players/day-ron-sharpe/">Day&#x27;Ron Sharpe</a></div></td>
-            <td class="mono">27.7</td><td class="mono">10.2</td><td class="mono">8.6</td>
-            <td class="mono">3.8</td><td class="mono hs">0.3</td></tr><tr onclick="location.href='../../players/danny-wolf/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">DW</span><a href="../../players/danny-wolf/">Danny Wolf</a></div></td>
-            <td class="mono">25.9</td><td class="mono">10.9</td><td class="mono">5.9</td>
-            <td class="mono">2.7</td><td class="mono hs">2.7</td></tr><tr onclick="location.href='../../players/noah-clowney/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">NC</span><a href="../../players/noah-clowney/">Noah Clowney</a></div></td>
-            <td class="mono">25.4</td><td class="mono">9.8</td><td class="mono">3.4</td>
-            <td class="mono">1.7</td><td class="mono hs">1.9</td></tr><tr onclick="location.href='../../players/nolan-traore/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">NT</span><a href="../../players/nolan-traore/">Nolan Traoré</a></div></td>
-            <td class="mono">24.2</td><td class="mono">14.2</td><td class="mono">1.6</td>
-            <td class="mono">3.0</td><td class="mono hs">1.8</td></tr><tr onclick="location.href='../../players/egor-demin/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">ED</span><a href="../../players/egor-demin/">Egor Demin</a></div></td>
-            <td class="mono">20.2</td><td class="mono">8.7</td><td class="mono">1.8</td>
-            <td class="mono">3.2</td><td class="mono hs">1.1</td></tr><tr onclick="location.href='../../players/jordan-poole/'">
-            <td><div class="pcell"><span class="av av-sm" style="--tc:#2b2b2b">JP</span><a href="../../players/jordan-poole/">Jordan Poole</a></div></td>
-            <td class="mono">20.2</td><td class="mono">13.8</td><td class="mono">1.6</td>
-            <td class="mono">2.1</td><td class="mono hs">2.5</td></tr></tbody></table></div></div><div><div class="sec-h"><h2><span class="tb" style="--tc:#C8102E">DET</span> Detroit Pistons</h2><span class="muted">Last 10 avg</span></div>
-          <div class="panel tw"><table class="tbl compact"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th class="hs">3PM</th></tr></thead>
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">JR</span><a href="../../players/julius-randle/">Julius Randle</a></div></td>
+            <td class="num">35.6</td><td class="num">25.3</td><td class="num">6.5</td>
+            <td class="num">4.4</td><td class="num hs">1.7</td></tr><tr onclick="location.href='../../players/trey-murphy-iii/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">TI</span><a href="../../players/trey-murphy-iii/">Trey Murphy III</a></div></td>
+            <td class="num">33.0</td><td class="num">18.4</td><td class="num">4.8</td>
+            <td class="num">2.4</td><td class="num hs">2.7</td></tr><tr onclick="location.href='../../players/mikel-brown-jr/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">MJ</span><a href="../../players/mikel-brown-jr/">Mikel Brown Jr.</a></div></td>
+            <td class="num">28.0</td><td class="num">16.3</td><td class="num">2.5</td>
+            <td class="num">3.7</td><td class="num hs">2.9</td></tr><tr onclick="location.href='../../players/day-ron-sharpe/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">DS</span><a href="../../players/day-ron-sharpe/">Day&#x27;Ron Sharpe</a></div></td>
+            <td class="num">27.7</td><td class="num">10.2</td><td class="num">8.6</td>
+            <td class="num">3.8</td><td class="num hs">0.3</td></tr><tr onclick="location.href='../../players/danny-wolf/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">DW</span><a href="../../players/danny-wolf/">Danny Wolf</a></div></td>
+            <td class="num">25.9</td><td class="num">10.9</td><td class="num">5.9</td>
+            <td class="num">2.7</td><td class="num hs">2.7</td></tr><tr onclick="location.href='../../players/noah-clowney/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">NC</span><a href="../../players/noah-clowney/">Noah Clowney</a></div></td>
+            <td class="num">25.4</td><td class="num">9.8</td><td class="num">3.4</td>
+            <td class="num">1.7</td><td class="num hs">1.9</td></tr><tr onclick="location.href='../../players/nolan-traore/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">NT</span><a href="../../players/nolan-traore/">Nolan Traoré</a></div></td>
+            <td class="num">24.2</td><td class="num">14.2</td><td class="num">1.6</td>
+            <td class="num">3.0</td><td class="num hs">1.8</td></tr><tr onclick="location.href='../../players/egor-demin/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">ED</span><a href="../../players/egor-demin/">Egor Demin</a></div></td>
+            <td class="num">20.2</td><td class="num">8.7</td><td class="num">1.8</td>
+            <td class="num">3.2</td><td class="num hs">1.1</td></tr><tr onclick="location.href='../../players/jordan-poole/'">
+            <td><div class="pcell"><span class="av av-sm" style="--tc:#3a3a3a">JP</span><a href="../../players/jordan-poole/">Jordan Poole</a></div></td>
+            <td class="num">20.2</td><td class="num">13.8</td><td class="num">1.6</td>
+            <td class="num">2.1</td><td class="num hs">2.5</td></tr></tbody></table></div></div><div><div class="sec-h"><h2><span class="tb " style="--tc:#C8102E">DET</span> Detroit Pistons</h2><span class="muted sub">Last 10 avg</span></div>
+          <div class="panel flush tw"><table class="tbl"><thead><tr><th>Player</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">REB</th><th class="num">AST</th><th class="num hs">3PM</th></tr></thead>
           <tbody><tr onclick="location.href='../../players/cade-cunningham/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">CC</span><a href="../../players/cade-cunningham/">Cade Cunningham</a></div></td>
-            <td class="mono">35.1</td><td class="mono">25.0</td><td class="mono">4.8</td>
-            <td class="mono">8.6</td><td class="mono hs">1.7</td></tr><tr onclick="location.href='../../players/daniss-jenkins/'">
+            <td class="num">35.1</td><td class="num">25.0</td><td class="num">4.8</td>
+            <td class="num">8.6</td><td class="num hs">1.7</td></tr><tr onclick="location.href='../../players/daniss-jenkins/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">DJ</span><a href="../../players/daniss-jenkins/">Daniss Jenkins</a></div></td>
-            <td class="mono">34.0</td><td class="mono">15.5</td><td class="mono">3.0</td>
-            <td class="mono">4.0</td><td class="mono hs">2.3</td></tr><tr onclick="location.href='../../players/ausar-thompson/'">
+            <td class="num">34.0</td><td class="num">15.5</td><td class="num">3.0</td>
+            <td class="num">4.0</td><td class="num hs">2.3</td></tr><tr onclick="location.href='../../players/ausar-thompson/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">AT</span><a href="../../players/ausar-thompson/">Ausar Thompson</a></div></td>
-            <td class="mono">32.0</td><td class="mono">12.0</td><td class="mono">8.0</td>
-            <td class="mono">5.7</td><td class="mono hs">0.0</td></tr><tr onclick="location.href='../../players/kevin-huerter/'">
+            <td class="num">32.0</td><td class="num">12.0</td><td class="num">8.0</td>
+            <td class="num">5.7</td><td class="num hs">0.0</td></tr><tr onclick="location.href='../../players/kevin-huerter/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">KH</span><a href="../../players/kevin-huerter/">Kevin Huerter</a></div></td>
-            <td class="mono">29.8</td><td class="mono">9.8</td><td class="mono">3.7</td>
-            <td class="mono">3.7</td><td class="mono hs">1.2</td></tr><tr onclick="location.href='../../players/duncan-robinson/'">
+            <td class="num">29.8</td><td class="num">9.8</td><td class="num">3.7</td>
+            <td class="num">3.7</td><td class="num hs">1.2</td></tr><tr onclick="location.href='../../players/duncan-robinson/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">DR</span><a href="../../players/duncan-robinson/">Duncan Robinson</a></div></td>
-            <td class="mono">29.6</td><td class="mono">14.5</td><td class="mono">1.7</td>
-            <td class="mono">1.9</td><td class="mono hs">2.9</td></tr><tr onclick="location.href='../../players/isaiah-joe/'">
+            <td class="num">29.6</td><td class="num">14.5</td><td class="num">1.7</td>
+            <td class="num">1.9</td><td class="num hs">2.9</td></tr><tr onclick="location.href='../../players/isaiah-joe/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">IJ</span><a href="../../players/isaiah-joe/">Isaiah Joe</a></div></td>
-            <td class="mono">29.6</td><td class="mono">16.5</td><td class="mono">2.7</td>
-            <td class="mono">3.3</td><td class="mono hs">3.4</td></tr><tr onclick="location.href='../../players/john-collins/'">
+            <td class="num">29.6</td><td class="num">16.5</td><td class="num">2.7</td>
+            <td class="num">3.3</td><td class="num hs">3.4</td></tr><tr onclick="location.href='../../players/john-collins/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">JC</span><a href="../../players/john-collins/">John Collins</a></div></td>
-            <td class="mono">25.5</td><td class="mono">14.2</td><td class="mono">5.0</td>
-            <td class="mono">0.8</td><td class="mono hs">2.1</td></tr><tr onclick="location.href='../../players/paul-reed/'">
+            <td class="num">25.5</td><td class="num">14.2</td><td class="num">5.0</td>
+            <td class="num">0.8</td><td class="num hs">2.1</td></tr><tr onclick="location.href='../../players/paul-reed/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">PR</span><a href="../../players/paul-reed/">Paul Reed</a></div></td>
-            <td class="mono">23.2</td><td class="mono">11.0</td><td class="mono">5.9</td>
-            <td class="mono">2.0</td><td class="mono hs">0.3</td></tr><tr onclick="location.href='../../players/javonte-green/'">
+            <td class="num">23.2</td><td class="num">11.0</td><td class="num">5.9</td>
+            <td class="num">2.0</td><td class="num hs">0.3</td></tr><tr onclick="location.href='../../players/javonte-green/'">
             <td><div class="pcell"><span class="av av-sm" style="--tc:#C8102E">JG</span><a href="../../players/javonte-green/">Javonte Green</a></div></td>
-            <td class="mono">20.3</td><td class="mono">8.1</td><td class="mono">3.8</td>
-            <td class="mono">0.3</td><td class="mono hs">1.4</td></tr></tbody></table></div></div></section>
+            <td class="num">20.3</td><td class="num">8.1</td><td class="num">3.8</td>
+            <td class="num">0.3</td><td class="num hs">1.4</td></tr></tbody></table></div></div></section>
 <section>
   <div class="sec-h"><h2>Head to head this season</h2></div>
-  <div class="panel"><div class="h2h"><span>10/30</span><span><span class="tb" style="--tc:#C8102E">DET</span> 110 – 94 <span class="tb" style="--tc:#2b2b2b">BKN</span></span></div></div>
+  <div class="panel"><div class="h2h"><span class="muted">10/30</span><span><span class="tb " style="--tc:#C8102E">DET</span> <b>110</b> – <b>94</b> <span class="tb " style="--tc:#3a3a3a">BKN</span></span></div></div>
 </section>
 
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <b>SWISHLINE</b> · NBA stats & hit rates<br>
+      <b>Swishline</b> · NBA player stats & hit rates<br>
       <span class="muted">Stats and research only. Not betting advice. Swishline does not take bets. Past results don't predict future ones.</span>
     </div>
     <div class="foot-links">
@@ -132,5 +137,7 @@
   </div>
 </footer>
 <script src="../../assets/app.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

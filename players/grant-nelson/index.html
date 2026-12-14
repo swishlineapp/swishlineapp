@@ -7,73 +7,76 @@
 <meta name="description" content="Grant Nelson (BKN) hit rates for points, rebounds, assists and threes, plus full game log.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body data-root="../../">
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="../../">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13.5" stroke="#ff6b1a" stroke-width="2.6"/><path d="M2.5 16h27M16 2.5v27M7 9c4 3 4 11 0 14M25 9c-4 3-4 11 0 14" stroke="#ff6b1a" stroke-width="2" opacity=".55"/></svg>
-      <span>SWISHLINE</span>
+      <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12.5" stroke="#fff" stroke-width="2.4"/><path d="M3.5 16h25M16 3.5v25M8 8.5c3.6 3.2 3.6 11.8 0 15M24 8.5c-3.6 3.2-3.6 11.8 0 15" stroke="#fff" stroke-width="1.9" opacity=".7"/></svg></span>
+      <span class="logo-txt">Swishline</span>
     </a>
     <nav class="nav"><a href="../../" class="">Tonight</a><a href="../../trends/" class="">Trends</a></nav>
     <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search players…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
       <div class="results" id="results"></div>
     </div>
+    <a class="btn btn-accent follow-btn" href="https://x.com/swishlineapp" target="_blank" rel="noopener">Follow on X</a>
   </div>
 </header>
 <main class="wrap">
 
-<div class="crumbs"><a href="../../">Tonight</a> / Players / Grant Nelson</div>
-<section class="phead">
-  <span class="av av-lg" style="--tc:#2b2b2b">GN</span>
+<div class="crumbs"><a href="../../">Tonight</a> › Players › Grant Nelson</div>
+<section class="panel phead">
+  <span class="av av-lg" style="--tc:#3a3a3a">GN</span>
   <div class="pinfo">
     <h1>Grant Nelson</h1>
-    <div class="muted"><span class="tb" style="--tc:#2b2b2b">BKN</span> F · 8 games this season</div>
-    <a class="next" href="../../games/2026-12-14-bkn-at-det/">Next: @ <span class="tb" style="--tc:#C8102E">DET</span> <time data-t="2026-12-15T00:00:00.000Z">2026-12-15T00:00:00.000Z</time> →</a>
+    <div class="pmeta"><span class="tb " style="--tc:#3a3a3a">BKN</span> <span>Brooklyn Nets</span> · F</div>
+    <a class="next" href="../../games/2026-12-14-bkn-at-det/"><span class="muted">Next game</span> @ <span class="tb " style="--tc:#C8102E">DET</span> <time data-t="2026-12-15T00:00:00.000Z" data-fmt="short">2026-12-15T00:00:00.000Z</time> ›</a>
   </div>
 </section>
-<div class="tiles"><div class="tile"><span>GP</span><b>8</b></div><div class="tile"><span>MIN</span><b>15.4</b></div><div class="tile"><span>PTS</span><b>2.4</b></div><div class="tile"><span>REB</span><b>3.5</b></div><div class="tile"><span>AST</span><b>2.2</b></div><div class="tile"><span>3PM</span><b>0.0</b></div><div class="tile"><span>PRA</span><b>8.1</b></div></div>
+<div class="tiles"><div class="tile"><span>Games</span><b>8</b></div><div class="tile"><span>Minutes</span><b>15.4</b></div><div class="tile"><span>Points</span><b>2.4</b></div><div class="tile"><span>Rebounds</span><b>3.5</b></div><div class="tile"><span>Assists</span><b>2.2</b></div><div class="tile"><span>3PM</span><b>0.0</b></div><div class="tile"><span>PRA</span><b>8.1</b></div></div>
 
 <section>
   <div class="sec-h"><h2>Hit rates</h2></div>
   <div class="panel">
     <div class="controls">
-      <div class="chips" id="pchips"></div>
+      <div class="seg" id="pchips"></div>
       <div class="linebox"><span>Over</span><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
     </div>
     <div class="rates" id="rates"></div>
     <div class="chart" id="chart"></div>
     <p class="note">Last 20 games, oldest on the left. Green = cleared the line.</p>
   </div>
-  <div class="panel tw" style="margin-top:14px"><table class="tbl compact">
+  <div class="panel flush tw" style="margin-top:14px"><table class="tbl">
     <thead><tr><th>Market</th><th>Line</th><th>L5</th><th>L10</th><th>L20</th><th>Season</th></tr></thead>
     <tbody id="matrix"></tbody></table></div>
 </section>
 
 <section>
   <div class="sec-h"><h2>Game log</h2></div>
-  <div class="panel tw"><table class="tbl compact">
-    <thead><tr><th>Date</th><th>Opp</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>3PM</th><th>PRA</th></tr></thead>
-    <tbody><tr><td>12/10</td><td>vs NOP</td>
-        <td class="mono">16</td><td class="mono">2</td><td class="mono">3</td>
-        <td class="mono">5</td><td class="mono">0</td><td class="mono">10</td></tr><tr><td>12/07</td><td>@ CHI</td>
-        <td class="mono">15</td><td class="mono">6</td><td class="mono">3</td>
-        <td class="mono">3</td><td class="mono">0</td><td class="mono">12</td></tr><tr><td>12/02</td><td>@ OKC</td>
-        <td class="mono">9</td><td class="mono">0</td><td class="mono">3</td>
-        <td class="mono">1</td><td class="mono">0</td><td class="mono">4</td></tr><tr><td>11/30</td><td>vs OKC</td>
-        <td class="mono">21</td><td class="mono">2</td><td class="mono">5</td>
-        <td class="mono">2</td><td class="mono">0</td><td class="mono">9</td></tr><tr><td>11/28</td><td>@ CHA</td>
-        <td class="mono">20</td><td class="mono">6</td><td class="mono">2</td>
-        <td class="mono">1</td><td class="mono">0</td><td class="mono">9</td></tr><tr><td>11/27</td><td>@ TOR</td>
-        <td class="mono">21</td><td class="mono">0</td><td class="mono">5</td>
-        <td class="mono">4</td><td class="mono">0</td><td class="mono">9</td></tr><tr><td>11/25</td><td>@ MIL</td>
-        <td class="mono">13</td><td class="mono">1</td><td class="mono">6</td>
-        <td class="mono">0</td><td class="mono">0</td><td class="mono">7</td></tr><tr><td>11/23</td><td>@ MIN</td>
-        <td class="mono">8</td><td class="mono">2</td><td class="mono">1</td>
-        <td class="mono">2</td><td class="mono">0</td><td class="mono">5</td></tr></tbody></table></div>
+  <div class="panel flush tw"><table class="tbl">
+    <thead><tr><th>Date</th><th>Opponent</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">REB</th><th class="num">AST</th><th class="num">3PM</th><th class="num">PRA</th></tr></thead>
+    <tbody><tr><td>12/10</td><td>vs <span class="tb " style="--tc:#0C2340">NOP</span></td>
+        <td class="num">16</td><td class="num">2</td><td class="num">3</td>
+        <td class="num">5</td><td class="num">0</td><td class="num">10</td></tr><tr><td>12/07</td><td>@ <span class="tb " style="--tc:#CE1141">CHI</span></td>
+        <td class="num">15</td><td class="num">6</td><td class="num">3</td>
+        <td class="num">3</td><td class="num">0</td><td class="num">12</td></tr><tr><td>12/02</td><td>@ <span class="tb " style="--tc:#007AC1">OKC</span></td>
+        <td class="num">9</td><td class="num">0</td><td class="num">3</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">4</td></tr><tr><td>11/30</td><td>vs <span class="tb " style="--tc:#007AC1">OKC</span></td>
+        <td class="num">21</td><td class="num">2</td><td class="num">5</td>
+        <td class="num">2</td><td class="num">0</td><td class="num">9</td></tr><tr><td>11/28</td><td>@ <span class="tb " style="--tc:#1D1160">CHA</span></td>
+        <td class="num">20</td><td class="num">6</td><td class="num">2</td>
+        <td class="num">1</td><td class="num">0</td><td class="num">9</td></tr><tr><td>11/27</td><td>@ <span class="tb " style="--tc:#CE1141">TOR</span></td>
+        <td class="num">21</td><td class="num">0</td><td class="num">5</td>
+        <td class="num">4</td><td class="num">0</td><td class="num">9</td></tr><tr><td>11/25</td><td>@ <span class="tb " style="--tc:#00471B">MIL</span></td>
+        <td class="num">13</td><td class="num">1</td><td class="num">6</td>
+        <td class="num">0</td><td class="num">0</td><td class="num">7</td></tr><tr><td>11/23</td><td>@ <span class="tb " style="--tc:#0C2340">MIN</span></td>
+        <td class="num">8</td><td class="num">2</td><td class="num">1</td>
+        <td class="num">2</td><td class="num">0</td><td class="num">5</td></tr></tbody></table></div>
 </section>
 <script id="pdata" type="application/json">{"name":"Grant Nelson","log":[["2026-12-10","NOP",1,16,2,3,5,0],["2026-12-07","CHI",0,15,6,3,3,0],["2026-12-02","OKC",0,9,0,3,1,0],["2026-11-30","OKC",1,21,2,5,2,0],["2026-11-28","CHA",0,20,6,2,1,0],["2026-11-27","TOR",0,21,0,5,4,0],["2026-11-25","MIL",0,13,1,6,0,0],["2026-11-23","MIN",0,8,2,1,2,0]]}</script>
 
@@ -81,7 +84,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <b>SWISHLINE</b> · NBA stats & hit rates<br>
+      <b>Swishline</b> · NBA player stats & hit rates<br>
       <span class="muted">Stats and research only. Not betting advice. Swishline does not take bets. Past results don't predict future ones.</span>
     </div>
     <div class="foot-links">
@@ -93,5 +96,7 @@
   </div>
 </footer>
 <script src="../../assets/app.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
