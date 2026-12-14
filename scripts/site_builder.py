@@ -510,6 +510,18 @@ POS_NAMES = {"G": "Guards", "F": "Forwards", "C": "Centers"}
 DEF_STATS = (("pts", "PTS"), ("reb", "REB"), ("ast", "AST"), ("fg3m", "3PM"))
 
 
+def pos_bucket(pos):
+    """Big men are often listed F-C or C-F, so anyone with a C is a center; G, G-F, SG, PG are guards."""
+    pos = (pos or "").upper().strip()
+    if not pos:
+        return None
+    if "C" in pos.split("-"):
+        return "C"
+    if pos.startswith(("G", "SG", "PG")):
+        return "G"
+    return "F"
+
+
 def team_defence(model):
     """What each team allows per game to guards, forwards and centers, with ranks.
     Rank 1 = allows the most (easiest matchup for that position)."""
@@ -517,8 +529,8 @@ def team_defence(model):
         return model["_defence"]
     sums, games = {}, {}
     for p in model["players"].values():
-        bucket = (p.get("pos") or "").strip()[:1].upper()
-        if bucket not in POS_NAMES:
+        bucket = pos_bucket(p.get("pos"))
+        if not bucket:
             continue
         for e in p["log"]:
             opp = e["opp"]
