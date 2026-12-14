@@ -27,11 +27,7 @@ TEAM_COLORS = {
 MARKETS = {"pts": "Points", "reb": "Rebounds", "ast": "Assists", "fg3m": "3-pointers", "pra": "Pts+Reb+Ast"}
 E = html.escape
 
-LOGO = """<svg class="mark" viewBox="0 0 44 32" aria-hidden="true">
-  <path d="M8 0h36l-8 32H0z" fill="var(--red)"/>
-  <path d="M10.5 11.5c5-5.5 18-5.5 23 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M7.5 22.5h26" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-</svg><span class="word">SWISH<b>LINE</b></span>"""
+LOGO = '<span class="word"><span class="sw">swish</span><span class="ln">line</span></span>'
 
 
 # ------------------------------------------------------------------ helpers
@@ -126,7 +122,8 @@ def page(title, body, description, model, depth=0, active=""):
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
 <script>try{{var t=localStorage.getItem("sl-theme");if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
-<link rel="preload" href="{root}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
 </head>
 <body data-root="{root}">
