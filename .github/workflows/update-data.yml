@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install image library (for the daily social graphic)
+        run: pip install --quiet "pillow>=11,<13"
+
       - name: Build data
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}

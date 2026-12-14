@@ -1255,5 +1255,12 @@ def write_site(model, root: Path):
             "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in pl["log"]],
         }, separators=(",", ":")))
     w(root / "compare" / "index.html", compare_page(model))
+    try:  # daily ready-to-post graphic; skipped quietly if Pillow isn't installed
+        import social
+        social.streaks_image(model, color, root / "social")
+    except ImportError:
+        pass
+    except Exception as e:
+        print("Social image skipped:", e)
     w(root / "data" / "trends.json", json.dumps({"updated": model["updated"], "slate_date": model["slate_date"],
                                                  "trends": model["trends"]}, separators=(",", ":")))
