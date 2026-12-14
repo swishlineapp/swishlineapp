@@ -505,6 +505,65 @@ def player_page(pl, model):
                 f"{pl['name']} ({team}) hit rates for points, rebounds, assists and threes, plus full game log.", model, 2)
 
 
+# ------------------------------------------------------- defence by position
+POS_NAMES = {"G": "Guards", "F": "Forwards", "C": "Centers"}
+DEF_STATS = (("pts", "PTS"), ("reb", "REB"), ("ast", "AST"), ("fg3m", "3PM"))
+
+
+def team_defence(model):
+    """What each team allows per game to guards, forwards and centers, with ranks.
+    Rank 1 = allows the most (easiest matchup for that position)."""
+    if "_defence" in model:
+        return model["_defence"]
+    sums, games = {}, {}
+    for p in model["players"].values():
+        bucket = (p.get("pos") or "").strip()[:1].upper()
+        if bucket not in POS_NAMES:
+            continue
+        for e in p["log"]:
+            opp = e["opp"]
+            games.setdefault(opp, set()).add(e["gid"])
+            t = sums.setdefault(opp, {}).setdefault(bucket, {k: 0 for k, _ in DEF_STATS})
+            for k, _ in DEF_STATS:
+                t[k] += e.get(k, 0) or 0
+    out = {}
+    for team, by in sums.items():
+        n = len(games.get(team, ())) or 1
+        out[team] = {b: {k: round(v / n, 1) for k, v in st.items()} for b, st in by.items()}
+        out[team]["_n"] = n
+    teams = [t for t in out if out[t]["_n"] >= 3]
+    for b in POS_NAMES:
+        for k, _ in DEF_STATS:
+            ranked = sorted((t for t in teams if b in out[t]), key=lambda t: -out[t][b][k])
+            for i, t in enumerate(ranked, 1):
+                out[t][b][k + "_rank"] = i
+    model["_defence"] = out
+    return out
+
+
+def defence_table(team, model, compact=False):
+    d = team_defence(model).get(team)
+    if not d or d.get("_n", 0) < 3:
+        return '<div class="muted small">Not enough games yet.</div>'
+    n_teams = sum(1 for t in team_defence(model).values() if t.get("_n", 0) >= 3)
+
+    def cell(b, k):
+        v = d.get(b, {}).get(k)
+        r = d.get(b, {}).get(k + "_rank")
+        if v is None:
+            return '<td class="c muted">–</td>'
+        cls = "soft" if r and r <= 10 else "tough" if r and r > n_teams - 10 else "mid"
+        return f'<td class="c">{v}<span class="rk {cls}" title="Rank {r} of {n_teams}: 1 = allows the most">{r}</span></td>'
+    rows = "".join(f'<tr><td><b>{POS_NAMES[b]}</b></td>{"".join(cell(b, k) for k, _ in DEF_STATS)}</tr>' for b in POS_NAMES)
+    return f"""<div class="box flush tw"><table class="tbl num dtab"><thead><tr><th>Allowed to</th>{''.join(f'<th class="c">{l}</th>' for _, l in DEF_STATS)}</tr></thead>
+      <tbody>{rows}</tbody></table></div>"""
+
+
+DEF_NOTE = ('<p class="note">Points, rebounds, assists and threes allowed per game this season, by the opponent\'s listed position. '
+            'The small number is the rank out of 30: <span class="rk soft">1</span> allows the most (easiest matchup), '
+            '<span class="rk tough">30</span> allows the least.</p>')
+
+
 def injury_report(g, model):
     links = model["links"]
     cols = []
@@ -560,6 +619,11 @@ def _game_page(g, model):
 </section>
 <section>{sec('Trends in this game')}{trends_table(trends, links, 2)}</section>
 {injury_report(g, model)}
+<section>{sec('How they defend')}
+<div class="two">
+  <div><div class="dhead">{badge(g['away'])} {E(model['team_names'].get(g['away'], g['away']))} defence <span class="muted small">· faced by {E(g['home'])}</span></div>{defence_table(g['away'], model)}</div>
+  <div><div class="dhead">{badge(g['home'])} {E(model['team_names'].get(g['home'], g['home']))} defence <span class="muted small">· faced by {E(g['away'])}</span></div>{defence_table(g['home'], model)}</div>
+</div>{DEF_NOTE}</section>
 <section class="two">{roster(g['away_id'], g['away'])}{roster(g['home_id'], g['home'])}</section>
 <section>{sec('Head to head this season')}<div class="box">{h2h_html}</div></section>
 """
@@ -782,6 +846,10 @@ def team_page(t, model):
 </section>
 <div class="tiles">{tiles}</div>
 {tr_html}
+<section>
+  {sec('Defence vs position', '<span class="muted small">What opponents score against them</span>')}
+  {defence_table(team, model)}{DEF_NOTE}
+</section>
 <section>
   {sec('Roster', '<span class="muted small">Season averages</span>')}
   <div class="box flush tw"><table class="tbl num">
