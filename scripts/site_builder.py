@@ -1,5 +1,5 @@
 """
-Swishline static site generator.
+swishline static site generator.
 
 Turns the data model from build_data.py into real HTML pages:
   index.html                    home: scores ticker, lead streak, top trends
@@ -253,7 +253,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/brand/favicon-192.png">
 <link rel="apple-touch-icon" href="{root}assets/brand/apple-touch-icon.png">
 <meta name="theme-color" content="#6D3BFF">
-<meta property="og:site_name" content="Swishline">
+<meta property="og:site_name" content="swishline">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
 <meta property="og:image" content="https://www.swishline.app/assets/brand/og-image.png">
@@ -263,7 +263,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <body data-root="{root}">
 <header class="mast">
   <div class="wrap mast-in">
-    <a class="logo" href="{root}" aria-label="Swishline home">{logo(root)}</a>
+    <a class="logo" href="{root}" aria-label="swishline home">{logo(root)}</a>
     <nav class="nav">{nav}</nav>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -283,8 +283,8 @@ def page(title, body, description, model, depth=0, active="", root=None):
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="logo" href="{root}" aria-label="Swishline home">{logo(root, True)}</a>
-    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. Swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
+    <a class="logo" href="{root}" aria-label="swishline home">{logo(root, True)}</a>
+    <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
     <div class="foot-links">
       <a href="{root}about/">About</a>
       <a href="{root}privacy/">Privacy</a>
@@ -387,7 +387,7 @@ def home_page(model):
   <p class="note">Updated {tip(model['updated'], 'full')}. Lines are our estimate of a typical line, not bookmaker prices.</p>
 </section>
 """
-    return page("Swishline · NBA player stats, hit rates & streaks tonight", body,
+    return page("swishline · NBA player stats, hit rates & streaks tonight", body,
                 "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today")
 
 
@@ -407,7 +407,7 @@ def trends_page(model):
 </div>
 <p class="note">Updated {tip(model['updated'], 'full')}. Marks are stat thresholds and our own line estimates, not bookmaker prices.</p>
 """
-    return page("Tonight's NBA trends · Swishline", body,
+    return page("Tonight's NBA trends · swishline", body,
                 "NBA players on tonight's slate with the most consistent hit rates.", model, 1, "trends")
 
 
@@ -501,7 +501,7 @@ def player_page(pl, model):
 </section>
 <script id="pdata" type="application/json">{safe_json(data)}</script>
 """
-    return page(f"{pl['name']} stats, hit rates & game log · Swishline", body,
+    return page(f"{pl['name']} stats, hit rates & game log · swishline", body,
                 f"{pl['name']} ({team}) hit rates for points, rebounds, assists and threes, plus full game log.", model, 2)
 
 
@@ -563,7 +563,7 @@ def _game_page(g, model):
 <section class="two">{roster(g['away_id'], g['away'])}{roster(g['home_id'], g['home'])}</section>
 <section>{sec('Head to head this season')}<div class="box">{h2h_html}</div></section>
 """
-    return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · Swishline", body,
+    return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · swishline", body,
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
 
 
@@ -609,7 +609,7 @@ def games_index(model):
 {blocks or '<div class="empty">No games played yet.</div>'}
 <p class="empty" id="gnone" hidden>No games for this team.</p>
 """
-    return page("NBA games, scores & box scores · Swishline", body, "Every NBA game this season with final scores and full box scores.", model, 1, "games")
+    return page("NBA games, scores & box scores · swishline", body, "Every NBA game this season with final scores and full box scores.", model, 1, "games")
 
 
 # --------------------------------------------------------------- final games
@@ -654,7 +654,7 @@ def _final_page(x, model):
 <section class="stack">{box(x['away'])}{box(x['home'])}</section>
 """
     title = f"{model['team_names'].get(x['away'], x['away'])} {x['away_pts']}, {model['team_names'].get(x['home'], x['home'])} {x['home_pts']}"
-    return page(f"{title}: box score · Swishline", body, f"Final score and full player box score: {title} ({x['date']}).", model, 2)
+    return page(f"{title}: box score · swishline", body, f"Final score and full player box score: {title} ({x['date']}).", model, 2)
 
 
 # --------------------------------------------------------------------- teams
@@ -719,7 +719,7 @@ def teams_page(model):
 <section class="stack">{''.join(blocks)}</section>
 <p class="note">Updated {tip(model['updated'], 'full')}. Regular season and NBA Cup group games.</p>
 """
-    return page("NBA teams & standings · Swishline", body, "NBA standings with team pages: rosters, form, injuries and results.", model, 1, "teams")
+    return page("NBA teams & standings · swishline", body, "NBA standings with team pages: rosters, form, injuries and results.", model, 1, "teams")
 
 
 def team_page(t, model):
@@ -793,7 +793,7 @@ def team_page(t, model):
   <div>{sec('Recent results')}<div class="box">{res}</div></div>
 </section>
 """
-    return page(f"{t['name']} roster, stats, injuries & results · Swishline", body,
+    return page(f"{t['name']} roster, stats, injuries & results · swishline", body,
                 f"{t['name']} record, form, roster averages, injury report and recent results.", model, 2, "teams")
 
 
@@ -801,14 +801,14 @@ def team_page(t, model):
 def account_page(model, cfg):
     conf = json.dumps({"url": cfg["supabase_url"], "key": cfg["supabase_anon_key"]})
     body = f"""<article class="tpage acc">
-  <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join Swishline</h1>
-  <p id="acc-intro">Free, no password. Early members get a special offer if Swishline ever launches paid features.</p></header>
+  <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join swishline</h1>
+  <p id="acc-intro">Free, no password. Early members get a special offer if swishline ever launches paid features.</p></header>
   <div class="acc-box" id="acc-out" hidden>
     <form id="acc-form" novalidate>
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
-      <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when Swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
+      <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
       <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
       <div class="acc-or"><span>or</span></div>
       <button class="acc-btn ghost" type="button" id="acc-google">
@@ -824,7 +824,7 @@ def account_page(model, cfg):
       <div class="acc-row"><span>Email</span><b id="acc-mail"></b></div>
       <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
     </div>
-    <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when Swishline launches paid features, with my early-member offer.</span></label>
+    <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
     <div class="acc-age-ask" id="acc-age-ask" hidden>
       <label class="acc-chk"><input type="checkbox" id="acc-age2"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
     </div>
@@ -839,7 +839,7 @@ def account_page(model, cfg):
 <script id="sbcfg" type="application/json">{conf}</script>
 <script src="../assets/vendor/supabase.js" defer></script>
 <script src="../assets/account.js" defer></script>"""
-    return page("Your account · Swishline", body, "Join Swishline for free.", model, 1, "account")
+    return page("Your account · swishline", body, "Join swishline for free.", model, 1, "account")
 
 
 # -------------------------------------------------------------- static pages
@@ -850,7 +850,7 @@ def privacy_html(cfg):
     mail = E(cfg.get("contact") or "swishlineapp@gmail.com")
     extra = f"""
 <h2>Who we are</h2>
-<p>Swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR). Contact: <a href="mailto:{mail}">{mail}</a>.</p>
+<p>swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR). Contact: <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>Accounts</h2>
 <p>An account is optional. If you create one, we store your email address, the date you joined, your member number, that you confirmed your age and whether you want emails about paid features. If you use Google sign-in, Google shares your name and email with us. We use this only to run your account and, if you opted in, to email you about paid features and your early-member offer.</p>
 <p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>"""
@@ -874,17 +874,17 @@ def text_page(model, slug, title, description, inner):
   <header class="thead">{head.strip()}</header>
   <div class="tgrid" style="--cols:{2 if len(parts) % 2 == 0 and len(parts) % 3 else 3}">{cards}</div>
 </article>"""
-    return page(f"{title} · Swishline", body, description, model, 1)
+    return page(f"{title} · swishline", body, description, model, 1)
 
 
 ABOUT = """
 <div class="eyebrow">About</div>
 <h1>Clean NBA numbers, no hype.</h1>
-<p>Swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically four times a day, with the last update shortly before most games tip off, and is free to use.</p>
+<p>swishline shows how often NBA players clear their numbers: hit rates over the last 5, 10 and 20 games and the season, streaks, matchups and injury news for every game on the slate. It updates automatically four times a day, with the last update shortly before most games tip off, and is free to use.</p>
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
-<h2>What Swishline is not</h2>
-<p>Swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
+<h2>What swishline is not</h2>
+<p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
 <h2>Contact</h2>
 <p>Questions, corrections or ideas: <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a> or <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">@swishlineapp</a> on X.</p>
 """
@@ -893,7 +893,7 @@ PRIVACY = """
 <div class="eyebrow">Privacy</div>
 <h1>Privacy policy</h1>
 <p><em>Last updated: 14 December 2026</em></p>
-<p>Swishline is a free statistics website. You can use it without an account, and we don't ask for your name, email address or any other personal details.</p>
+<p>swishline is a free statistics website. You can use it without an account, and we don't ask for your name, email address or any other personal details.</p>
 <h2>What we collect</h2>
 <p>We use Vercel Web Analytics to count visits. It doesn't use cookies and doesn't identify you personally; it records anonymous, aggregated information such as which pages are visited, the referring site, the country and the type of device and browser. We use it only to understand which pages are useful.</p>
 <p>If you switch between light and dark mode, your choice is stored in your own browser (local storage) so the site remembers it. It never leaves your device.</p>
@@ -912,7 +912,7 @@ PRIVACY = """
 RESPONSIBLE = """
 <div class="eyebrow">Play responsibly</div>
 <h1>Betting should stay fun.</h1>
-<p>Swishline shows statistics. It doesn't take bets and doesn't tell you what to bet. Past hit rates don't guarantee anything about tonight. In Belgium you must be 21 or older to gamble, including sports betting. Elsewhere, check your country's legal age.</p>
+<p>swishline shows statistics. It doesn't take bets and doesn't tell you what to bet. Past hit rates don't guarantee anything about tonight. In Belgium you must be 21 or older to gamble, including sports betting. Elsewhere, check your country's legal age.</p>
 <h2>Keep it under control</h2>
 <ul>
 <li>Set a budget before you start, and never chase losses.</li>
@@ -935,7 +935,7 @@ RESPONSIBLE = """
 def not_found_page(model):
     body = """<article class="prose nf"><div class="eyebrow">404</div><h1>Airball.</h1>
 <p>This page doesn't exist, or a player's page moved. Try the search at the top, or go back to <a href="/">tonight's games</a>.</p></article>"""
-    return page("Page not found · Swishline", body, "Page not found.", model, 0, root="/")
+    return page("Page not found · swishline", body, "Page not found.", model, 0, root="/")
 
 
 # --------------------------------------------------------------------- write
@@ -956,9 +956,9 @@ def write_site(model, root: Path):
     w(root / "games" / "index.html", games_index(model))
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
-    w(root / "about" / "index.html", text_page(model, "about", "About", "What Swishline is and where its data comes from.", ABOUT))
+    w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is and where its data comes from.", ABOUT))
     acfg = accounts_cfg()
-    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How Swishline handles data.", privacy_html(acfg)))
+    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How swishline handles data.", privacy_html(acfg)))
     if acfg.get("enabled"):
         w(root / "account" / "index.html", account_page(model, acfg))
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))

@@ -1,4 +1,4 @@
-/* Swishline accounts: email-link and Google sign-in through Supabase. */
+/* swishline accounts: email-link and Google sign-in through Supabase. */
 (function () {
   const $ = id => document.getElementById(id);
   const cfg = JSON.parse($("sbcfg").textContent);
@@ -47,7 +47,7 @@
     $("acc-out").hidden = true; $("acc-in").hidden = false;
     const hb = $("acct"); if (hb) { hb.textContent = "Account"; hb.classList.add("in"); }
     $("acc-title").textContent = "You're in.";
-    $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if Swishline launches paid features.";
+    $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
     let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in").eq("id", user.id).maybeSingle();
     // Choices made before a Google sign-in (or a link opened elsewhere) are saved now.
