@@ -215,6 +215,34 @@
   /* ---- short search placeholder on phones ---- */
   (function () { const q = $("q"); if (q && window.innerWidth < 720) q.placeholder = "Search"; })();
 
+  /* ---- live injury tags: refresh from the latest report (cached 5 minutes on the server) ---- */
+  (function () {
+    const slots = document.querySelectorAll(".injslot[data-pid]");
+    if (!slots.length) return;
+    const SHORT = { out: "OUT", doubtful: "DOUBTFUL", questionable: "QUESTIONABLE", probable: "PROBABLE", "day-to-day": "DAY-TO-DAY", "day to day": "DAY-TO-DAY" };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function pill(st, ret, long) {
+      if (!st) return "";
+      const label = SHORT[st.toLowerCase()] || st.toUpperCase();
+      const extra = long && ret && label === "OUT" ? " · back " + esc(ret) : "";
+      return `<span class="inj ${label === "OUT" ? "out" : "q"}" title="Injury report: ${esc(st)}">${esc(label)}${extra}</span>`;
+    }
+    async function refresh() {
+      let data;
+      try { const r = await fetch((document.body.dataset.root || "/") + "api/injuries"); if (!r.ok) return; data = await r.json(); } catch (e) { return; }
+      if (!data || !data.inj) return;
+      slots.forEach(el => {
+        const i = data.inj[el.dataset.pid];
+        const html = i ? pill(i.s, i.r, el.dataset.long) : "";
+        if (el.innerHTML !== html) el.innerHTML = html;
+        const line = el.closest(".injline");
+        if (line) line.hidden = !html;
+      });
+    }
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
+  })();
+
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
   const showPane = t => {

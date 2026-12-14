@@ -321,7 +321,7 @@ def trends_table(trends, links, depth, show_filter=False, limit=None):
             f'<button data-k="{k}">{v}</button>' for k, v in MARKETS.items()) + "</div>"
     body = "".join(f"""
       <tr data-m="{t['market']}" onclick="location.href='{root}players/{links[t['player_id']]}/'">
-        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a> {inj_pill(t.get('inj'))}<small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
+        <td><div class="pcell">{avatar(t['name'], t['team'], 'sm', t.get('num'))}<div><a href="{root}players/{links[t['player_id']]}/">{E(t['name'])}</a> <span class="injslot" data-pid="{t['player_id']}">{inj_pill(t.get('inj'))}</span><small>{E(t['team'])} {'vs' if t['home'] else '@'} {E(t['opp'])}</small></div></div></td>
         <td><b class="mark">{mark_text(t)}</b></td>
         <td class="hs">{boxes(t.get('last10', []), t['line'], t['market'] in YESNO)}</td>
         <td class="c">{rate(t['l10'])}</td>
@@ -471,7 +471,7 @@ def player_page(pl, model):
   <div class="pinfo">
     <div class="eyebrow">{team_a(model, team, '../../')}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
     <h1>{E(pl['name'])}</h1>
-    {('<div class="injline">' + inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret')) + ' <span class="muted small">on the latest injury report</span></div>') if pl.get('inj') else ''}
+    <div class="injline"{'' if pl.get('inj') else ' hidden'}><span class="injslot" data-pid="{pl['id']}" data-long="1">{inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret'))}</span> <span class="muted small">on the latest injury report</span></div>
     {next_html}
     <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
   </div>
