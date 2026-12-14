@@ -203,6 +203,11 @@ def fetch_birthdates(cache_path):
     for r in rows:
         key, dob = name_key(r["name"]["value"]), r["dob"]["value"][:10]
         found.setdefault(key, {}).setdefault(r["p"]["value"], []).append(dob)
+    try:  # temporary diagnostics
+        dbg = {k: v for k, v in found.items() if any(x in k for x in ("curry", "brunson", "towns", "gilgeous", "tatum"))}
+        (cache_path.parent / "_wikidata_debug.json").write_text(json.dumps({"rows": len(rows), "names": dbg}, indent=1))
+    except Exception:
+        pass
     dates = {}
     for key, items in found.items():
         if len(items) != 1:
