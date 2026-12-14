@@ -236,7 +236,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
-        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams")))
+        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams"), ("compare", "compare/", "Compare")))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -270,12 +270,13 @@ def page(title, body, description, model, depth=0, active="", root=None):
       <input id="q" type="search" placeholder="Search players" autocomplete="off">
       <div class="results" id="results"></div>
     </div>
-    {f'<a class="acct" id="acct" href="{root}account/">Sign in</a>' if accounts_cfg().get("enabled") else ''}
+    {f'<a class="acct" id="acct" href="{root}account/" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 20.5c1.2-4 4.4-6 8-6s6.8 2 8 6" fill="currentColor"/></svg><span>Sign in</span></a>' if accounts_cfg().get("enabled") else ''}
     <button class="theme" id="theme" aria-label="Switch light or dark mode">
       <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </div>
+  <nav class="mnav wrap">{nav}</nav>
 </header>
 {ticker(model, depth)}
 <main class="wrap">
@@ -470,6 +471,7 @@ def player_page(pl, model):
     <h1>{E(pl['name'])}</h1>
     {('<div class="injline">' + inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret')) + ' <span class="muted small">on the latest injury report</span></div>') if pl.get('inj') else ''}
     {next_html}
+    <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
   </div>
 </section>
 {bio_html(pl.get('bio'))}
@@ -641,6 +643,33 @@ def _game_page(g, model):
 """
     return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · swishline", body,
                 f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
+
+
+# ------------------------------------------------------------------ compare
+def compare_page(model):
+    chips = "".join(f'<button data-k="{k}"{" class=on" if k == "pts" else ""}>{v}</button>' for k, v in MARKETS.items() if k not in YESNO)
+    body = f"""
+<section class="pagehead"><div class="eyebrow">Head to head</div><h1>Compare players</h1>
+<p class="muted">Pick two players to see their averages, form and hit rates side by side.</p></section>
+<div class="cmp-pick">
+  <div class="cpick" data-side="a"><input class="cin" type="search" placeholder="First player" autocomplete="off"><div class="results"></div><div class="ccard"></div></div>
+  <div class="cvs">vs</div>
+  <div class="cpick" data-side="b"><input class="cin" type="search" placeholder="Second player" autocomplete="off"><div class="results"></div><div class="ccard"></div></div>
+</div>
+<div id="cmp-out" hidden>
+  <section>{sec('Averages', '<div class="seg" id="cwin"><button class="on" data-w="0">Season</button><button data-w="10">Last 10</button><button data-w="5">Last 5</button></div>')}
+    <div class="box flush tw"><table class="tbl num ctab"><thead><tr><th class="c ca"></th><th class="c">Stat</th><th class="c cb"></th></tr></thead><tbody id="cavg"></tbody></table></div>
+  </section>
+  <section>{sec('Hit rates')}
+    <div class="seg" id="cmk">{chips}</div>
+    <div class="linebox">Line <button type="button" id="cminus">−</button><input id="cline" type="number" step="1" inputmode="decimal"><button type="button" id="cplus">+</button><span class="muted small">or more in a game</span></div>
+    <div class="box flush tw"><table class="tbl num ctab"><thead><tr><th class="c ca"></th><th class="c">Games</th><th class="c cb"></th></tr></thead><tbody id="crate"></tbody></table></div>
+    <div class="two cform"><div><div class="muted small" id="cfa"></div><div class="boxes" id="cba"></div></div><div><div class="muted small" id="cfb"></div><div class="boxes" id="cbb"></div></div></div>
+  </section>
+</div>
+<p class="note">Regular season and NBA Cup games. Updated {tip(model['updated'], 'full')}.</p>
+<script src="../assets/compare.js" defer></script>"""
+    return page("Compare NBA players · swishline", body, "Compare two NBA players: averages, form and hit rates side by side.", model, 1, "compare")
 
 
 # --------------------------------------------------------------- games index
@@ -1020,7 +1049,7 @@ def not_found_page(model):
 
 # --------------------------------------------------------------------- write
 def write_site(model, root: Path):
-    for folder in ("players", "games", "trends", "teams", "data/p", "about", "privacy", "responsible-gambling", "account"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -1044,7 +1073,7 @@ def write_site(model, root: Path):
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"
-    urls = ["", "games/", "trends/", "teams/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
+    urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -1062,5 +1091,16 @@ def write_site(model, root: Path):
              for pid, p in model["players"].items()]
     index.sort(key=lambda x: -x["min"])
     w(root / "data" / "players.json", json.dumps({"updated": model["updated"], "players": index}, separators=(",", ":")))
+    # one small file per player: used by Compare and members' followed players
+    for pid, pl in model["players"].items():
+        nxt = model["next_game"].get(pl["team_id"])
+        w(root / "data" / "p" / f"{model['links'][pid]}.json", json.dumps({
+            "n": pl["name"], "s": model["links"][pid], "t": pl["team"], "c": color(pl["team"]),
+            "num": pl.get("num") or "", "pos": pl.get("pos") or "",
+            "inj": (pl.get("inj") or {}).get("status") or "",
+            "nx": {"opp": nxt["opp"], "home": nxt["home"], "time": nxt["time"], "slug": nxt["slug"]} if nxt else None,
+            "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in pl["log"]],
+        }, separators=(",", ":")))
+    w(root / "compare" / "index.html", compare_page(model))
     w(root / "data" / "trends.json", json.dumps({"updated": model["updated"], "slate_date": model["slate_date"],
                                                  "trends": model["trends"]}, separators=(",", ":")))

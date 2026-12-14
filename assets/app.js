@@ -207,10 +207,13 @@
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) { a.textContent = "Account"; a.classList.add("in"); break; }
+        if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) { (a.querySelector("span") || a).textContent = "Account"; a.setAttribute("aria-label", "Account"); a.classList.add("in"); break; }
       }
     } catch (e) {}
   })();
+
+  /* ---- short search placeholder on phones ---- */
+  (function () { const q = $("q"); if (q && window.innerWidth < 720) q.placeholder = "Search"; })();
 
   /* ---- streaks / near-the-line tabs ---- */
   const ttabs = $("ttabs");
