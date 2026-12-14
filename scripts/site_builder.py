@@ -83,6 +83,36 @@ def boxes(values, line, yesno=False):
         f'<i class="{"y" if v >= line else "n"}">{("✓" if v >= line else "✗") if yesno else v}</i>' for v in values) + "</span>"
 
 
+def bio_html(bio):
+    """Height, weight, country, college, draft as small facts; skips anything missing."""
+    bio = bio or {}
+    facts = []
+    h = str(bio.get("height") or "")
+    if "-" in h:
+        try:
+            ft, inch = (int(x) for x in h.split("-")[:2])
+            facts.append(("Height", f"{ft}'{inch}\" · {round((ft * 12 + inch) * 2.54)} cm"))
+        except ValueError:
+            pass
+    w = str(bio.get("weight") or "")
+    if w.isdigit():
+        facts.append(("Weight", f"{w} lb · {round(int(w) * 0.4536)} kg"))
+    if bio.get("country"):
+        facts.append(("Country", str(bio["country"])))
+    if bio.get("college"):
+        facts.append(("College", str(bio["college"])))
+    if bio.get("draft_year"):
+        d = str(bio["draft_year"])
+        if bio.get("draft_round") and bio.get("draft_number"):
+            d += f" · Round {bio['draft_round']}, pick {bio['draft_number']}"
+        facts.append(("Draft", d))
+    elif any(bio.get(k) for k in ("height", "weight", "country")):
+        facts.append(("Draft", "Undrafted"))
+    if not facts:
+        return ""
+    return '<dl class="bio">' + "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in facts) + "</dl>"
+
+
 def tip(t, fmt="short"):
     return f'<time data-t="{E(t)}" data-fmt="{fmt}">{E(t)}</time>'
 
@@ -299,6 +329,7 @@ def player_page(pl, model):
     {next_html}
   </div>
 </section>
+{bio_html(pl.get('bio'))}
 <div class="tiles">{tiles}</div>
 
 <section>

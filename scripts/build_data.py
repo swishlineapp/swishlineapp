@@ -165,7 +165,8 @@ def team_id_of(game, side):
 
 
 # --------------------------------------------------------------------- build
-def build(rows, teams, slate, slate_date, season, now_utc):
+def build(rows, teams, slate, slate_date, season, now_utc, bios=None):
+    bios = bios or {}
     abbr = {t.get("id"): t.get("abbreviation", "") for t in teams}
     # balldontlie also lists historical teams (e.g. the 1940s Washington Capitols) that reuse
     # an abbreviation. Current franchises have the lowest ids, so let them win.
@@ -225,6 +226,15 @@ def build(rows, teams, slate, slate_date, season, now_utc):
         if p.get("jersey_number") not in (None, ""):
             pl["num"] = str(p["jersey_number"]).strip()   # keep the most recent number
         pl["log"].append(entry)
+
+    # Player bio: from the active-players list, else from the player object in the box scores
+    bio_src = {r.get("player", {}).get("id"): r.get("player", {}) for r in rows if r.get("player")}
+    for pid, pl in players.items():
+        b = {**bio_src.get(pid, {}), **{k: v for k, v in bios.get(pid, {}).items() if v not in (None, "")}}
+        pl["bio"] = {k: b.get(k) for k in ("height", "weight", "country", "college",
+                                            "draft_year", "draft_round", "draft_number")}
+        if b.get("jersey_number") not in (None, ""):
+            pl["num"] = str(b["jersey_number"]).strip()
 
     for pl in players.values():
         pl["log"].sort(key=lambda e: (e["d"], e["gid"]), reverse=True)
@@ -344,6 +354,13 @@ def main():
     print(f"Season {season}-{str(season + 1)[-2:]}, ET date {now_et.date()}")
 
     teams = api_get("teams", {}, key).get("data") or []
+
+    bios = {}
+    try:
+        bios = {p["id"]: p for p in fetch_all("players/active", {}, key) if p.get("id")}
+        print(f"Active players: {len(bios)}")
+    except (RuntimeError, urllib.error.HTTPError) as e:
+        print(f"  skipped player bios: {e}")
     print(f"Teams: {len(teams)}")
 
     rows = []
@@ -364,7 +381,7 @@ def main():
             break
     print(f"Slate: {slate_date} with {len(slate)} games")
 
-    model = build(rows, teams, slate, slate_date, season, now_utc)
+    model = build(rows, teams, slate, slate_date, season, now_utc, bios)
     write_site(model, ROOT)
     print(f"Built {len(model['players'])} player pages, {len(model['games'])} game pages, "
           f"{len(model['trends'])} trends.")

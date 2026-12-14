@@ -260,3 +260,10 @@ section{margin-top:40px}
 .av-sm.jn{font-size:14px}
 .av-lg.jn{font-size:36px}
 .av-xl.jn{font-size:50px}
+
+/* player bio facts */
+.bio{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bio div{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:flex;gap:8px;align-items:baseline;font-size:14px}
+.bio dt{color:var(--muted);font-weight:600;font-size:12.5px}
+.bio dd{font-weight:700}
+.next{white-space:nowrap}
