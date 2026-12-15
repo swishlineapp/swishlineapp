@@ -638,7 +638,7 @@ def pace_usage(model):
         for e in q["log"]:
             if "fga" not in e or e["min"] <= 0:
                 continue
-            t = tg.setdefault((e["gid"], e.get("team_id", q["team_id"])), {"min": 0, "poss": 0.0, "use": 0.0, "opp": e["opp"]})
+            t = tg.setdefault((e["gid"], e.get("team_id", q["team_id"])), {"min": 0, "poss": 0.0, "use": 0.0, "opp": e["opp"], "d": e["d"]})
             t["min"] += e["min"]
             t["poss"] += e["fga"] + 0.44 * e["fta"] - e["oreb"] + e["tov"]
             t["use"] += e["fga"] + 0.44 * e["fta"] + e["tov"]
@@ -649,7 +649,7 @@ def pace_usage(model):
     games = {}
     for (gid, tid), t in tg.items():
         games.setdefault(gid, []).append((tid, t))
-    team_p = {}
+    team_p, game_pace = {}, {}
     for gid, sides in games.items():
         if len(sides) != 2 or min(t["min"] for _, t in sides) < 200:
             continue
@@ -657,9 +657,11 @@ def pace_usage(model):
         pace = sum(t["poss"] for _, t in sides) / 2 * 48 / mins
         for tid, _ in sides:
             team_p.setdefault(tid, []).append(pace)
+        for _, t in sides:   # per-game pace by date and opponent, saved for testing the estimate
+            game_pace[f'{t["d"]}|{t["opp"]}'] = round(pace, 1)
     pace = {tid: round(sum(v) / len(v), 1) for tid, v in team_p.items() if len(v) >= 3}
     ranked = sorted(pace, key=lambda t: -pace[t])
-    out = {"team": {t: (pace[t], i + 1) for i, t in enumerate(ranked)}, "n": len(ranked), "tg": tg,
+    out = {"team": {t: (pace[t], i + 1) for i, t in enumerate(ranked)}, "n": len(ranked), "tg": tg, "games": game_pace,
            "league": round(sum(pace.values()) / len(pace), 1) if pace else None}
     model["_pace"] = out
     return out
@@ -1375,5 +1377,6 @@ def write_site(model, root: Path):
         pass
     except Exception as e:
         print("Social image skipped:", e)
+    w(root / "data" / "pace.json", json.dumps(pace_usage(model)["games"], separators=(",", ":")))
     w(root / "data" / "trends.json", json.dumps({"updated": model["updated"], "slate_date": model["slate_date"],
                                                  "trends": model["trends"]}, separators=(",", ":")))
