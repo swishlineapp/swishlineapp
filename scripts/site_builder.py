@@ -479,15 +479,15 @@ def player_page(pl, model):
         return f'<span class="d {cls}">{"+" if d > 0 else ""}{d}</span>'
     ww_rows = "".join(f"""<tr onclick="location.href='../{links[r['id']]}/'">
         <td><div class="pcell">{avatar(r['name'], r['team'], 'sm', r.get('num'))}<div><a href="../{links[r['id']]}/">{E(r['name'])}</a><small>{r['n_with']} with · {r['n_without']} without</small></div></div></td>
-        <td class="c">{r['min_w']} → <b>{r['min_wo']}</b></td>
-        <td class="c">{r['pts_w']} → <b>{r['pts_wo']}</b> {diff(r['pts_wo'], r['pts_w'])}</td>
-        <td class="c hs">{r['reb_w']} → <b>{r['reb_wo']}</b> {diff(r['reb_wo'], r['reb_w'])}</td>
-        <td class="c hs">{r['ast_w']} → <b>{r['ast_wo']}</b> {diff(r['ast_wo'], r['ast_w'])}</td>
-        <td class="c">{r['pra_w']} → <b>{r['pra_wo']}</b> {diff(r['pra_wo'], r['pra_w'])}</td></tr>""" for r in ww)
+        <td class="c"><span class="wv">{r['min_w']} → </span><b>{r['min_wo']}</b></td>
+        <td class="c"><span class="wv">{r['pts_w']} → </span><b>{r['pts_wo']}</b> {diff(r['pts_wo'], r['pts_w'])}</td>
+        <td class="c hs"><span class="wv">{r['reb_w']} → </span><b>{r['reb_wo']}</b> {diff(r['reb_wo'], r['reb_w'])}</td>
+        <td class="c hs"><span class="wv">{r['ast_w']} → </span><b>{r['ast_wo']}</b> {diff(r['ast_wo'], r['ast_w'])}</td>
+        <td class="c"><span class="wv">{r['pra_w']} → </span><b>{r['pra_wo']}</b> {diff(r['pra_wo'], r['pra_w'])}</td></tr>""" for r in ww)
     ww_html = f"""<section>
   {sec('With / without')}
   <p class="intro muted">{E(pl['name'].split(' ')[-1])}'s averages when a key teammate played → when he didn't. Small samples, so treat with care.</p>
-  <div class="box flush tw"><table class="tbl num">
+  <div class="box flush tw"><table class="tbl num ww">
     <thead><tr><th>When this teammate sat</th><th class="c">MIN</th><th class="c">PTS</th><th class="c hs">REB</th><th class="c hs">AST</th><th class="c">PRA</th></tr></thead>
     <tbody>{ww_rows}</tbody></table></div>
 </section>""" if ww else ""
