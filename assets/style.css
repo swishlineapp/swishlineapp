@@ -626,3 +626,18 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 .linebox button{transition:transform .08s ease}
 .linebox button:active{transform:scale(.88)}
 @media (max-width:560px){.linebox button{width:36px;height:36px;font-size:17px}}
+
+/* ---------- minutes under bars, matchup line, without-teammate splits ---------- */
+.chart{padding-bottom:46px}
+.col .o{bottom:-43px}
+.col .o em{font-style:normal;font-size:9px;font-weight:600;opacity:.7;margin-top:1px}
+.col .o em.lowm{color:var(--mid,#d97706);opacity:1;font-weight:800}
+.col .b.low{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px)}
+.mup{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.mup[hidden],.wo[hidden]{display:none}
+.mup b{color:var(--ink)}
+.mup .rk{flex:none}
+.wo{margin:14px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wo-h{padding:9px 14px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+.wo-r{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.wo-r b.hi{color:var(--good)} .wo-r b.mid{color:var(--mid)}

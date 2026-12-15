@@ -303,6 +303,7 @@
   const vals = m => P.log.map(g => m in YESNO ? tens(g) : m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
   const defLine = m => { if (m in YESNO) return YESNO[m]; const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
   const hits = (v, line, n) => { const s = n ? v.slice(0, n) : v; return [s.filter(x => x > line).length, s.length]; };
+  const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const cls = ([h, n]) => { const p = n ? 100 * h / n : 0; return p >= 80 ? "hi" : p >= 60 ? "mid" : "lo"; };
   const pct = ([h, n]) => n ? Math.round(100 * h / n) : 0;
   const lineEl = $("line");
@@ -354,7 +355,7 @@
     document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
     $("cnote").textContent = market in YESNO
       ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}. Tap a bar for the box score.`
-      : `Last ${nChart()} games, oldest on the left. Green = cleared the line. Tap a bar for the box score.`;
+      : `Last ${nChart()} games, oldest on the left, with minutes played under each. Green = cleared the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
     const est = market in YESNO ? null : estimate(market, line), estEl = $("est");
     if (estEl) {
@@ -368,15 +369,39 @@
       const hn = hits(v, line, n);
       return `<div class="rc ${cls(hn)}"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
     }).join("");
+    /* matchup: what tonight's opponent allows to his position */
+    const mup = $("mup"), ms = P.mu && P.mu.s[market];
+    if (mup) {
+      mup.hidden = !ms;
+      if (ms) {
+        const [val, rk] = ms, n = P.mu.n, tag = rk <= 10 ? "soft" : rk > n - 10 ? "tough" : "mid";
+        const word = rk <= n / 2 ? `${ordinal(rk)} most` : `${ordinal(n + 1 - rk)} fewest`;
+        mup.innerHTML = `<span class="rk ${tag}">${rk}</span><span><b>Matchup:</b> ${esc(P.mu.opp)} gives up the ${word} ${MARKETS[market].toLowerCase()} to ${esc(P.mu.pos)} <small>(${val} a game, all ${esc(P.mu.pos)} combined)</small></span>`;
+      }
+    }
+    /* without-teammate splits: games this season when tonight's absent teammate didn't play */
+    const wo = $("wo");
+    if (wo) {
+      const rows = (P.wo || []).map(w => {
+        const ds = new Set(w.d), sub = v.filter((_, i) => ds.has(P.log[i][C.date]));
+        if (!sub.length) return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b></span><small class="muted">No games without him this season</small></div>`;
+        const hn = hits(sub, line, 0), avg = (sub.reduce((x, y) => x + y, 0) / sub.length).toFixed(1);
+        const what = market in YESNO ? MARKETS[market].toLowerCase() : `avg ${avg}`;
+        return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b> <small class="muted">(out tonight)</small></span><span><b class="${cls(hn)}">${hn[0]} of ${hn[1]}</b> <small class="muted">${what}${sub.length < 4 ? " · small sample" : ""}</small></span></div>`;
+      });
+      wo.hidden = !rows.length;
+      wo.innerHTML = rows.length ? `<div class="wo-h">This season without a teammate who is out tonight</div>${rows.join("")}` : "";
+    }
     const N = nChart(), games = P.log.slice(0, N).reverse(), gv = v.slice(0, N).reverse();
+    const played = P.log.filter(g => g[C.min] > 0), avgMin = played.reduce((x, g) => x + g[C.min], 0) / (played.length || 1);
     const max = Math.max(line * 1.25, ...gv, 1), h = 200 - 42;
     const root = document.body.dataset.root || "../../";
     $("chart").innerHTML = games.map((g, i) => {
       const tag = g[C.slug] ? "a" : "div", href = g[C.slug] ? ` href="${root}games/${esc(g[C.slug])}/"` : "";
       return `<${tag} class="col"${href} title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
-        <div class="b ${gv[i] > line ? "hit" : ""}" style="height:${(gv[i] / max) * h}px"></div>
-        <span class="o"><i>${g[C.home] ? "vs" : "@"}</i>${esc(g[C.opp])}</span>
+        <div class="b ${gv[i] > line ? "hit" : ""} ${g[C.min] < 0.7 * avgMin ? "low" : ""}" style="height:${(gv[i] / max) * h}px"></div>
+        <span class="o"><i>${g[C.home] ? "vs" : "@"}</i>${esc(g[C.opp])}<em class="${g[C.min] < 0.7 * avgMin ? "lowm" : ""}">${Math.round(g[C.min])}m</em></span>
       </${tag}>`;
     }).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));

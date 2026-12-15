@@ -493,7 +493,7 @@ def player_page(pl, model):
 </section>""" if ww else ""
     _ei = est_inputs(pl, model)
     _nx = model["next_game"].get(pl["team_id"])
-    data = {"est": _ei, "cal": [EST["cal_a"], EST["cal_b"]],
+    data = {"est": _ei, "cal": [EST["cal_a"], EST["cal_b"]], "wo": without_splits(pl, model), "mu": matchup_info(pl, model),
             "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
@@ -518,7 +518,9 @@ def player_page(pl, model):
       <div class="linebox"><span>Over</span><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
     </div>
     <div class="est" id="est" hidden></div>
+    <div class="mup" id="mup" hidden></div>
     <div class="rates" id="rates"></div>
+    <div class="wo" id="wo" hidden></div>
     <div class="chart" id="chart"></div>
     <p class="note" id="cnote">Oldest game on the left. Green = cleared the line. Tap a bar for the box score.</p>
   </div>
@@ -605,8 +607,33 @@ def teammates_out(pl, model):
         am = sum(e["min"] for e in played) / len(played)
         if am < 20 or sum(1 for d in last5 if q["id"] in games[d]) < 3:
             continue
-        out.append((q["name"], am))
+        out.append((q["name"], am, q["id"]))
     return out
+
+
+def without_splits(pl, model):
+    """For each regular teammate listed Out tonight: the dates this season he missed and this player played."""
+    if not est_inputs(pl, model):
+        return []
+    games = model["_tdates"].get(pl["team_id"], {})
+    mine = {e["d"] for e in pl["log"] if e["min"] > 0}
+    out = []
+    for name, _, qid in teammates_out(pl, model):
+        dates = sorted(d for d in games if qid not in games[d] and d in mine)
+        out.append({"n": name, "d": dates})
+    return out
+
+
+def matchup_info(pl, model):
+    """What tonight's opponent allows to this player's position, per stat, with rank (1 = allows the most)."""
+    nxt = model["next_game"].get(pl["team_id"])
+    b = pos_bucket(pl.get("pos"))
+    d = team_defence(model).get(nxt["opp"], {}) if nxt else {}
+    if not b or b not in d or d.get("_n", 0) < 3:
+        return None
+    n = sum(1 for t in team_defence(model).values() if t.get("_n", 0) >= 3)
+    return {"opp": nxt["opp"], "pos": POS_NAMES[b].lower(), "n": n,
+            "s": {k: [d[b][k], d[b].get(k + "_rank")] for k, _ in DEF_STATS}}
 
 
 def est_inputs(pl, model):
@@ -623,7 +650,7 @@ def est_inputs(pl, model):
     rmin = sum(e["min"] for e in log[:5]) / 5
     pmin = EST["wm"] * rmin + (1 - EST["wm"]) * smin
     gone = teammates_out(pl, model)
-    pmin = min(42.0, pmin * (1 + EST["a_min"] * sum(m for _, m in gone) / 240))
+    pmin = min(42.0, pmin * (1 + EST["a_min"] * sum(g[1] for g in gone) / 240))
     tot_min = sum(e["min"] for e in log) or 1
     dfn = team_defence(model)
     opp = dfn.get(nxt["opp"], {})
@@ -646,7 +673,7 @@ def est_inputs(pl, model):
         disp = (len(vals) * disp + EST["kd"] * EST["disp"][k]) / (len(vals) + EST["kd"])
         out[k] = [round(mu, 3), round(max(mu * 1.0001, disp * mu), 3)]
     if gone:
-        out["out"] = [n for n, _ in gone]
+        out["out"] = [g[0] for g in gone]
     model["_est"][pl["id"]] = out
     return out
 
