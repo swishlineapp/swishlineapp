@@ -619,3 +619,10 @@ a.col:hover .o{color:var(--ink)}
 .col .o{bottom:-31px;display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:10.5px}
 .col .o i{font-style:normal;font-size:9px;font-weight:600;opacity:.75}
 @media (max-width:560px){.chart{gap:7px;padding-left:44px}.col .o{font-size:9.5px;letter-spacing:-.2px}}
+
+/* ---------- taps: no double-tap zoom on buttons, quick feedback ---------- */
+button,a,input,select,label,.chip,#pchips button,#matrix tr{touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.linebox button{transition:transform .08s ease}
+.linebox button:active{transform:scale(.88)}
+@media (max-width:560px){.linebox button{width:36px;height:36px;font-size:17px}}
