@@ -394,6 +394,7 @@ def home_page(model):
   <div class="hello-acts"><button class="pbtn" type="button" id="hello-search">🔍 Search a player</button><a class="pbtn pri" href="account/">Join free</a></div>
   <button class="hello-x" type="button" id="hello-x" aria-label="Close">×</button>
 </section>
+<section class="board" id="board" hidden></section>
 <section class="myp" id="myp" hidden></section>
 <section class="top-grid">
   {lead_html}
@@ -496,7 +497,8 @@ def player_page(pl, model):
     _played = [e for e in log if e["min"] > 0]
     data = {"use": [usage_of(_played, model), usage_of(_played[:5], model)],
             "est": _ei, "cal": [EST["cal_a"], EST["cal_b"]], "wo": without_splits(pl, model), "mu": matchup_info(pl, model),
-            "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
+            "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "gd": _nx["slug"][:10] if _nx else "",
+            "slug": model["links"][pl["id"]], "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
     def _ord(n):
         return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
     _bits = []
@@ -530,7 +532,7 @@ def player_page(pl, model):
   <div class="box">
     <div class="controls">
       <div class="seg" id="pchips"></div>
-      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>{'<button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>' if accounts_cfg().get("enabled") else ''}
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
@@ -1197,6 +1199,7 @@ def account_page(model, cfg):
       <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
     </div>
     <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
+    <div class="acc-board" id="acc-board" hidden></div>
     <div class="acc-follows" id="acc-follows" hidden></div>
     <div class="acc-age-ask" id="acc-age-ask" hidden>
       <label class="acc-chk"><input type="checkbox" id="acc-age2"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
@@ -1370,6 +1373,7 @@ def write_site(model, root: Path):
             "num": pl.get("num") or "", "pos": pl.get("pos") or "",
             "inj": (pl.get("inj") or {}).get("status") or "",
             "nx": {"opp": nxt["opp"], "home": nxt["home"], "time": nxt["time"], "slug": nxt["slug"]} if nxt else None,
+            "est": est_inputs(pl, model), "cal": [EST["cal_a"], EST["cal_b"]],
             "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in pl["log"]],
         }, separators=(",", ":")))
     w(root / "compare" / "index.html", compare_page(model))

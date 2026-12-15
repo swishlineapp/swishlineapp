@@ -676,3 +676,27 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .ctx{display:flex;flex-direction:column;gap:4px;margin:-6px 0 14px;font-size:13px;color:var(--muted)}
 .ctx b{color:var(--ink)}
 .ctx .d{margin-left:2px}
+
+/* ---------- saved lines board ---------- */
+.pbtn.sv{margin-left:8px}
+.pbtn.sv.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.pbtn.sv[hidden]{display:none}
+.board{margin-top:22px}
+.board[hidden],.acc-board[hidden]{display:none}
+.board .sec-h{display:flex;align-items:center;gap:12px}
+.board .sec-h .link{margin-left:auto}
+.bd{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.bd-h{padding:8px 14px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+.bd-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+.bd-h + .bd-row,.bd > .bd-row:first-child{border-top:0}
+.bd-row > a{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+.bd-row > a b{font-size:14.5px}
+.bd-row > a span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-res{font-weight:800;font-size:15px;white-space:nowrap}
+.bd-res.hit{color:var(--good)} .bd-res.miss{color:#e5484d}
+.bd-now{font-size:13px;white-space:nowrap;color:var(--muted)} .bd-now b{color:var(--ink)}
+.bd-rec{font-size:13px;color:var(--muted)} .bd-rec b{color:var(--ink)}
+.bd-x{border:0;background:transparent;color:var(--muted);font-size:20px;width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none}
+.bd-x:hover{background:var(--soft);color:var(--ink)}
+.acc-board{margin-top:18px}
+@media (max-width:560px){.pbtn.sv{margin:10px 0 0}}

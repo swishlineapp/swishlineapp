@@ -99,6 +99,7 @@
     else { $("acc-in").hidden = true; $("acc-out").hidden = false; }
     const q = new URLSearchParams(location.search);
     if (q.get("follow") && !user) say(msg, "Join free to follow players. It takes 30 seconds.");
+    if (q.get("save") && !user) say(msg, "Join free to save this line. We'll track it on your board and mark it ✓ or ✗ after the game.");
     if (q.get("error_description")) say(msg, "Sign-in didn't work: " + q.get("error_description") + ". Please try again.", true);
     if (q.has("code") || q.has("error_description")) history.replaceState(null, "", here);
   }

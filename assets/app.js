@@ -431,6 +431,10 @@
       </${tag}>`;
     }).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
+    const sv = $("saveln");
+    if (sv) sv.hidden = market in YESNO || !P.gd;
+    window.slProp = { slug: P.slug, m: market, l: line, s: under() ? "u" : "o", gd: P.gd, name: P.name, label: MARKETS[market] };
+    window.dispatchEvent(new Event("sl-prop"));
   }
   lineEl.addEventListener("input", render);
   let lastN = nChart();
@@ -475,7 +479,7 @@
     if (n >= 3 && Date.now() > off) {
       const card = document.createElement("aside");
       card.className = "nudge";
-      card.innerHTML = `<div><b>Enjoying swishline?</b><span>Join free to follow players and see their next game on your homepage.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
+      card.innerHTML = `<div><b>Enjoying swishline?</b><span>Join free to save lines to your board and see if they hit, automatically.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
       document.body.appendChild(card);
       requestAnimationFrame(() => setTimeout(() => card.classList.add("on"), 1200));
       card.querySelector(".nudge-x").onclick = () => { card.remove(); store.set("sl-nudge-off", String(Date.now() + 7 * 864e5)); };
