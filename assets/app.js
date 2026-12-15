@@ -96,6 +96,28 @@
     });
   }
 
+  /* ---- sortable tables (box scores): tap a column header; tap again to flip ---- */
+  document.querySelectorAll("table.sortable").forEach(tbl => {
+    const ths = [...tbl.querySelectorAll("thead th")], body = tbl.tBodies[0];
+    if (!body || body.rows.length < 2) return;
+    ths.forEach((th, col) => {
+      th.classList.add("sth"); th.tabIndex = 0; th.setAttribute("role", "button");
+      th.title = col === 0 ? "Sort by name" : `Sort by ${th.textContent}`;
+      const go = () => {
+        const dir = th.dataset.dir === "desc" ? "asc" : th.dataset.dir === "asc" ? "desc" : (col === 0 ? "asc" : "desc");
+        ths.forEach(h => { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+        th.dataset.dir = dir; th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending");
+        const key = tr => { const c = tr.cells[col]; if (!c) return 0; const s = (col === 0 ? (c.querySelector("a") || c) : c).textContent.trim();
+          return col === 0 ? s.toLowerCase() : (parseFloat(s) || 0); };
+        const rows = [...body.rows].filter(r => r.cells.length > 1);
+        rows.sort((a, b) => { const x = key(a), y = key(b); const d = col === 0 ? x.localeCompare(y) : x < y ? -1 : x > y ? 1 : 0; return dir === "asc" ? d : -d; });
+        rows.forEach(r => body.appendChild(r));
+      };
+      th.addEventListener("click", go);
+      th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  });
+
   /* ---- trends filter ---- */
   const tchips = $("tchips");
   if (tchips) tchips.addEventListener("click", e => {
@@ -302,7 +324,10 @@
   const tens = g => [C.pts, C.reb, C.ast, C.stl, C.blk].filter(i => (g[i] || 0) >= 10).length;
   const vals = m => P.log.map(g => m in YESNO ? tens(g) : m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
   const defLine = m => { if (m in YESNO) return YESNO[m]; const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
-  const hits = (v, line, n) => { const s = n ? v.slice(0, n) : v; return [s.filter(x => x > line).length, s.length]; };
+  let side = "o";   /* "o" = over, "u" = under (not for double/triple-doubles) */
+  const under = () => side === "u" && !(market in YESNO);
+  const clears = (x, line) => (under() ? x < line : x > line);
+  const hits = (v, line, n) => { const s = n ? v.slice(0, n) : v; return [s.filter(x => clears(x, line)).length, s.length]; };
   const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const cls = ([h, n]) => { const p = n ? 100 * h / n : 0; return p >= 80 ? "hi" : p >= 60 ? "mid" : "lo"; };
   const pct = ([h, n]) => n ? Math.round(100 * h / n) : 0;
@@ -327,7 +352,8 @@
     const t = Math.floor(line) + 1;
     let p = Math.min(Math.max(nbTail(P.est[m][0], P.est[m][1], t), 0.01), 0.99);
     const z = P.cal[0] * Math.log(p / (1 - p)) + P.cal[1];
-    return { pct: Math.round(100 / (1 + Math.exp(-z))), t };
+    const over = Math.round(100 / (1 + Math.exp(-z)));
+    return under() ? { pct: 100 - over, t, under: true } : { pct: over, t };
   }
 
   function chips() {
@@ -355,14 +381,14 @@
     document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
     $("cnote").textContent = market in YESNO
       ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}. Tap a bar for the box score.`
-      : `Last ${nChart()} games, oldest on the left, with minutes played under each. Green = cleared the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
+      : `Last ${nChart()} games, oldest on the left, with minutes played under each. Green = ${under() ? "stayed under" : "cleared"} the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
     const est = market in YESNO ? null : estimate(market, line), estEl = $("est");
     if (estEl) {
       estEl.hidden = !est;
       if (est) {
         const c = est.pct >= 70 ? "hi" : est.pct >= 55 ? "mid" : "lo";
-        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.t}+ ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span>${P.est.out ? `<span class="est-out">Includes more minutes with ${P.est.out.map(esc).join(", ")} out</span>` : ""}</div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
+        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.under ? `${est.t - 1} or fewer` : `${est.t}+`} ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span>${P.est.out ? `<span class="est-out">Includes more minutes with ${P.est.out.map(esc).join(", ")} out</span>` : ""}</div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
       }
     }
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
@@ -400,7 +426,7 @@
       const tag = g[C.slug] ? "a" : "div", href = g[C.slug] ? ` href="${root}games/${esc(g[C.slug])}/"` : "";
       return `<${tag} class="col"${href} title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
-        <div class="b ${gv[i] > line ? "hit" : ""} ${g[C.min] < 0.7 * avgMin ? "low" : ""}" style="height:${(gv[i] / max) * h}px"></div>
+        <div class="b ${clears(gv[i], line) ? "hit" : ""} ${g[C.min] < 0.7 * avgMin ? "low" : ""}" style="height:${(gv[i] / max) * h}px"></div>
         <span class="o"><i>${g[C.home] ? "vs" : "@"}</i>${esc(g[C.opp])}<em class="${g[C.min] < 0.7 * avgMin ? "lowm" : ""}">${Math.round(g[C.min])}m</em></span>
       </${tag}>`;
     }).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
@@ -409,6 +435,9 @@
   lineEl.addEventListener("input", render);
   let lastN = nChart();
   addEventListener("resize", () => { if (nChart() !== lastN) { lastN = nChart(); render(); } });
+  const sideBtn = $("side");
+  const paintSide = () => { if (sideBtn) { sideBtn.textContent = side === "u" ? "Under" : "Over"; sideBtn.classList.toggle("u", side === "u"); } };
+  if (sideBtn) sideBtn.onclick = () => { side = side === "u" ? "o" : "u"; paintSide(); touched = true; render(); syncUrl(); };
   $("minus").onclick = () => { lineEl.value = Math.max(0.5, (parseFloat(lineEl.value) || 0) - 1); render(); };
   $("plus").onclick = () => { lineEl.value = (parseFloat(lineEl.value) || 0) + 1; render(); };
 
@@ -417,10 +446,12 @@
   const okLine = x => Number.isFinite(x) && x > 0 && x < 200;
   let touched = false;
   if (qs.get("m") in MARKETS) market = qs.get("m");
+  if (qs.get("s") === "u") side = "u";
+  paintSide();
   lineEl.value = okLine(parseFloat(qs.get("l"))) && !(market in YESNO) ? parseFloat(qs.get("l")) : defLine(market);
   const propUrl = () => {
     const u = new URL(location.href.split("#")[0]); u.search = "";
-    u.searchParams.set("m", market); if (!(market in YESNO)) u.searchParams.set("l", lineEl.value);
+    u.searchParams.set("m", market); if (!(market in YESNO)) { u.searchParams.set("l", lineEl.value); if (side === "u") u.searchParams.set("s", "u"); }
     return u.toString();
   };
   const syncUrl = () => { if (touched) try { history.replaceState(null, "", propUrl()); } catch (e) {} };
@@ -430,7 +461,7 @@
   const shareBtn = $("share");
   if (shareBtn) shareBtn.onclick = async () => {
     const line = parseFloat(lineEl.value) || 0, hn = hits(vals(market), market in YESNO ? YESNO[market] : line, 10);
-    const what = market in YESNO ? MARKETS[market].toLowerCase() : `${Math.floor(line) + 1}+ ${MARKETS[market].toLowerCase()}`;
+    const what = market in YESNO ? MARKETS[market].toLowerCase() : under() ? `under ${line} ${MARKETS[market].toLowerCase()}` : `${Math.floor(line) + 1}+ ${MARKETS[market].toLowerCase()}`;
     const text = `${P.name}, ${what}: ${hn[0]} of his last ${hn[1]} games`;
     const url = propUrl();
     if (navigator.share) { try { await navigator.share({ title: "swishline", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }

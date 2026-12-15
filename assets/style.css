@@ -659,3 +659,16 @@ button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-sel
 }
 @media (max-width:560px){.tbl.num.mx td:first-child b{overflow-wrap:anywhere}}
 @media (max-width:390px){.tbl.num.glog th:nth-child(7),.tbl.num.glog td:nth-child(7){display:none}}
+
+/* ---------- over/under switch, sortable headers ---------- */
+.linebox .side{width:auto;height:30px;padding:0 10px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13px;font-weight:800}
+.linebox .side.u{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.linebox .side:active{transform:scale(.94)}
+@media (max-width:560px){.linebox .side{width:auto;height:36px;font-size:14px}}
+th.sth{cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
+th.sth::after{content:"↕";margin-left:4px;opacity:.35;font-size:10px}
+th.sth[data-dir="desc"]::after{content:"▼";opacity:1;color:var(--violet-ink)}
+th.sth[data-dir="asc"]::after{content:"▲";opacity:1;color:var(--violet-ink)}
+th.sth:hover{color:var(--ink)}
+th.sth{-webkit-tap-highlight-color:transparent}
+th.sth:focus:not(:focus-visible){outline:none;background:transparent}

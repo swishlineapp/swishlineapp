@@ -515,7 +515,7 @@ def player_page(pl, model):
   <div class="box">
     <div class="controls">
       <div class="seg" id="pchips"></div>
-      <div class="linebox"><span>Over</span><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
@@ -795,7 +795,7 @@ def _game_page(g, model):
             <td class="c">{l10(p, 'min')}</td><td class="c"><b>{l10(p, 'pts')}</b></td><td class="c">{l10(p, 'reb')}</td>
             <td class="c">{l10(p, 'ast')}</td><td class="c hs">{l10(p, 'fg3m')}</td></tr>""" for p in pls[:9])
         return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), '<span class="muted small">Last 10 avg</span>')}
-          <div class="box flush tw"><table class="tbl num"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th></tr></thead>
+          <div class="box flush tw"><table class="tbl num sortable"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th><th class="c hs">3PM</th></tr></thead>
           <tbody>{rows or '<tr><td colspan="6" class="muted">No data yet</td></tr>'}</tbody></table></div></div>"""
 
     h2h = [x for x in model["results"] if {x["home"], x["away"]} == {g["home"], g["away"]}]
@@ -923,7 +923,7 @@ def _final_page(x, model):
             <td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for p, e in rows)
         top = max(rows, key=lambda pe: pe[1]["pts"], default=None)
         return f"""<div>{sec(badge(team) + ' ' + team_a(model, team, '../../'), (f'<span class="muted small">Top scorer: {E(top[0]["name"])}, {top[1]["pts"]}</span>' if top else ''))}
-          <div class="box flush tw"><table class="tbl num"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th>
+          <div class="box flush tw"><table class="tbl num sortable"><thead><tr><th>Player</th><th class="c">MIN</th><th class="c">PTS</th><th class="c">REB</th><th class="c">AST</th>
           <th class="c hs">3PM</th><th class="c hs">STL</th><th class="c hs">BLK</th><th class="c">PRA</th></tr></thead>
           <tbody>{body or '<tr><td colspan="9" class="muted">No box score available.</td></tr>'}</tbody></table></div></div>"""
 
