@@ -494,7 +494,7 @@ def player_page(pl, model):
     _ei = est_inputs(pl, model)
     _nx = model["next_game"].get(pl["team_id"])
     data = {"est": _ei, "cal": [EST["cal_a"], EST["cal_b"]],
-            "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0)] for e in log]}
+            "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
 <section class="phead" style="--tc:{color(team)}">
@@ -520,7 +520,7 @@ def player_page(pl, model):
     <div class="est" id="est" hidden></div>
     <div class="rates" id="rates"></div>
     <div class="chart" id="chart"></div>
-    <p class="note" id="cnote">Last 20 games, oldest on the left. Green = cleared the line.</p>
+    <p class="note" id="cnote">Oldest game on the left. Green = cleared the line. Tap a bar for the box score.</p>
   </div>
   <div class="box flush tw" style="margin-top:14px"><table class="tbl num mx">
     <thead><tr><th>Market</th><th class="c">Line</th><th class="c">L5</th><th class="c">L10</th><th class="c">L20</th><th class="c">Season</th></tr></thead>

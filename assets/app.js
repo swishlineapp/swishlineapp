@@ -283,7 +283,8 @@
   const pdata = $("pdata");
   if (!pdata) return;
   const P = JSON.parse(pdata.textContent);
-  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9 };
+  const nChart = () => (window.innerWidth < 360 ? 8 : window.innerWidth < 560 ? 10 : 20);
+  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9, slug: 10 };
   const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE" };
   const YESNO = { dd: 1.5, td: 2.5 };   // value = stats in double figures; DD = 2+, TD = 3+
   let market = "pts";
@@ -341,8 +342,8 @@
   function render() {
     document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
     $("cnote").textContent = market in YESNO
-      ? "Last 20 games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = " + MARKETS[market].toLowerCase() + "."
-      : "Last 20 games, oldest on the left. Green = cleared the line.";
+      ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}. Tap a bar for the box score.`
+      : `Last ${nChart()} games, oldest on the left. Green = cleared the line. Tap a bar for the box score.`;
     const line = parseFloat(lineEl.value) || 0, v = vals(market);
     const est = market in YESNO ? null : estimate(market, line), estEl = $("est");
     if (estEl) {
@@ -356,17 +357,22 @@
       const hn = hits(v, line, n);
       return `<div class="rc ${cls(hn)}"><span>${k}</span><b class="${cls(hn)}">${pct(hn)}%</b><small>${hn[0]} of ${hn[1]}</small></div>`;
     }).join("");
-    const games = P.log.slice(0, 20).reverse(), gv = v.slice(0, 20).reverse();
+    const N = nChart(), games = P.log.slice(0, N).reverse(), gv = v.slice(0, N).reverse();
     const max = Math.max(line * 1.25, ...gv, 1), h = 200 - 42;
-    $("chart").innerHTML = games.map((g, i) => `
-      <div class="col" title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
+    const root = document.body.dataset.root || "../../";
+    $("chart").innerHTML = games.map((g, i) => {
+      const tag = g[C.slug] ? "a" : "div", href = g[C.slug] ? ` href="${root}games/${esc(g[C.slug])}/"` : "";
+      return `<${tag} class="col"${href} title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
         <div class="b ${gv[i] > line ? "hit" : ""}" style="height:${(gv[i] / max) * h}px"></div>
-        <span class="o">${g[C.home] ? "" : "@"}${esc(g[C.opp])}</span>
-      </div>`).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
+        <span class="o"><i>${g[C.home] ? "vs" : "@"}</i>${esc(g[C.opp])}</span>
+      </${tag}>`;
+    }).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
   }
   lineEl.addEventListener("input", render);
+  let lastN = nChart();
+  addEventListener("resize", () => { if (nChart() !== lastN) { lastN = nChart(); render(); } });
   $("minus").onclick = () => { lineEl.value = Math.max(0.5, (parseFloat(lineEl.value) || 0) - 1); render(); };
   $("plus").onclick = () => { lineEl.value = (parseFloat(lineEl.value) || 0) + 1; render(); };
 
