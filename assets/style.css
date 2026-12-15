@@ -581,8 +581,8 @@ a.myp-nx:hover{color:var(--violet-ink)}
   .mast-in{position:relative}
   .search{flex:0 0 40px;width:40px;padding:0;justify-content:center;cursor:pointer}
   .search input{position:absolute;inset:0;opacity:0;cursor:pointer}
-  .search:focus-within{position:absolute;left:12px;right:12px;width:auto;flex:none;padding:0 14px;justify-content:flex-start;z-index:5}
-  .search:focus-within input{position:static;opacity:1;cursor:text}
+  .search:focus-within,.search.open{position:absolute;left:12px;right:12px;width:auto;flex:none;padding:0 14px;justify-content:flex-start;z-index:5}
+  .search:focus-within input,.search.open input{position:static;opacity:1;cursor:text}
 }
 
 /* ---------- welcome strip, share, join nudge ---------- */

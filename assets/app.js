@@ -46,8 +46,9 @@
   });
 
   /* ---- search ---- */
-  const q = $("q"), box = $("results");
+  const q = $("q"), box = $("results"), sbox = q && q.closest(".search");
   let index = null, sel = -1;
+  const showBox = on => { box.style.display = on ? "block" : "none"; if (sbox) sbox.classList.toggle("open", on); };
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   async function loadIndex() {
     if (index) return index;
@@ -57,13 +58,13 @@
   }
   async function search() {
     const term = norm(q.value.trim());
-    if (term.length < 2) { box.style.display = "none"; return; }
+    if (term.length < 2) { showBox(false); return; }
     const list = (await loadIndex()).filter(p => norm(p.name).includes(term)).slice(0, 8);
     sel = -1;
     box.innerHTML = list.length
       ? list.map(p => `<a href="${root}players/${p.slug}/"><span>${esc(p.name)}</span><span class="muted">${esc(p.team)} · ${p.pts} ppg</span></a>`).join("")
       : `<a><span class="muted">No player found</span></a>`;
-    box.style.display = "block";
+    showBox(true);
   }
   if (q) {
     q.addEventListener("focus", loadIndex);
@@ -78,10 +79,20 @@
       e.preventDefault();
       items.forEach((a, i) => a.classList.toggle("sel", i === sel));
     });
-    document.addEventListener("click", e => { if (!e.target.closest(".search")) box.style.display = "none"; });
+    document.addEventListener("click", e => { if (!e.target.closest(".search")) showBox(false); });
+    /* Phones: a tap on a result must not first take focus from the box (that closes it under the finger),
+       so keep focus where it is and go to the player when the finger lifts. */
+    let down = null;
+    box.addEventListener("mousedown", e => e.preventDefault());
+    box.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+    box.addEventListener("pointerup", e => {
+      const link = e.target.closest("a[href]");
+      if (!link || !down || Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10) return;
+      down = null; location.href = link.href;
+    });
     document.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); }
-      if (e.key === "Escape") { box.style.display = "none"; q.blur(); }
+      if (e.key === "Escape") { showBox(false); q.blur(); }
     });
   }
 
