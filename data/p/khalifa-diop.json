@@ -1,1 +1,1 @@
-{"n":"Khalifa Diop","s":"khalifa-diop","t":"CLE","c":"#860038","num":"18","pos":"C","inj":"Out","nx":{"opp":"SAS","home":true,"time":"2026-12-16T01:00:00.000Z","slug":"2026-12-15-sas-at-cle"},"log":[["2026-12-06","ORL",1,1,1,0,0,0],["2026-12-03","CHI",0,3,0,1,0,0]]}
+{"n":"Khalifa Diop","s":"khalifa-diop","t":"CLE","c":"#860038","num":"18","pos":"C","inj":"Out","nx":{"opp":"SAS","home":true,"time":"2026-12-16T01:00:00.000Z","slug":"2026-12-15-sas-at-cle"},"est":null,"cal":[0.88,-0.06],"log":[["2026-12-06","ORL",1,1,1,0,0,0],["2026-12-03","CHI",0,3,0,1,0,0]]}
