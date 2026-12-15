@@ -413,7 +413,7 @@
         if (!sub.length) return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b></span><small class="muted">No games without him this season</small></div>`;
         const hn = hits(sub, line, 0), avg = (sub.reduce((x, y) => x + y, 0) / sub.length).toFixed(1);
         const what = market in YESNO ? MARKETS[market].toLowerCase() : `avg ${avg}`;
-        return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b> <small class="muted">(out tonight)</small></span><span><b class="${cls(hn)}">${hn[0]} of ${hn[1]}</b> <small class="muted">${what}${sub.length < 4 ? " · small sample" : ""}</small></span></div>`;
+        return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b> <small class="muted">(out tonight)</small></span><span><b class="${cls(hn)}">${hn[0]} of ${hn[1]}</b> <small class="muted">${what}${w.u ? ` · usage ${w.u}%` : ""}${sub.length < 4 ? " · small sample" : ""}</small></span></div>`;
       });
       wo.hidden = !rows.length;
       wo.innerHTML = rows.length ? `<div class="wo-h">This season without a teammate who is out tonight</div>${rows.join("")}` : "";

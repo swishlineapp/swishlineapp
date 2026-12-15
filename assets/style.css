@@ -672,3 +672,7 @@ th.sth[data-dir="asc"]::after{content:"▲";opacity:1;color:var(--violet-ink)}
 th.sth:hover{color:var(--ink)}
 th.sth{-webkit-tap-highlight-color:transparent}
 th.sth:focus:not(:focus-visible){outline:none;background:transparent}
+
+.ctx{display:flex;flex-direction:column;gap:4px;margin:-6px 0 14px;font-size:13px;color:var(--muted)}
+.ctx b{color:var(--ink)}
+.ctx .d{margin-left:2px}

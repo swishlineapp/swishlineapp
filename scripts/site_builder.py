@@ -493,8 +493,23 @@ def player_page(pl, model):
 </section>""" if ww else ""
     _ei = est_inputs(pl, model)
     _nx = model["next_game"].get(pl["team_id"])
-    data = {"est": _ei, "cal": [EST["cal_a"], EST["cal_b"]], "wo": without_splits(pl, model), "mu": matchup_info(pl, model),
+    _played = [e for e in log if e["min"] > 0]
+    data = {"use": [usage_of(_played, model), usage_of(_played[:5], model)],
+            "est": _ei, "cal": [EST["cal_a"], EST["cal_b"]], "wo": without_splits(pl, model), "mu": matchup_info(pl, model),
             "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
+    def _ord(n):
+        return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    _bits = []
+    _pc = (data["mu"] or {}).get("pace")
+    if _pc:
+        val, rk, n, lg, mine = _pc
+        speed = f"{_ord(rk)} fastest" if rk <= n / 2 else f"{_ord(n + 1 - rk)} slowest"
+        _bits.append(f'<span><b>Pace:</b> {E(data["mu"]["opp"])} plays the {speed} ({val} possessions per 48, league {lg})</span>')
+    _u, _u5 = data["use"]
+    if _u:
+        arrow = "" if _u5 is None else (' <span class="d up">▲</span>' if _u5 - _u >= 2 else ' <span class="d down">▼</span>' if _u - _u5 >= 2 else "")
+        _bits.append(f'<span><b>Usage:</b> {_u}% this season' + (f' · {_u5}% last 5{arrow}' if _u5 is not None else "") + '</span>')
+    ctx_html = f'<div class="ctx">{"".join(_bits)}</div>' if _bits else ""
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(pl['name'])}</div>
 <section class="phead" style="--tc:{color(team)}">
@@ -519,6 +534,7 @@ def player_page(pl, model):
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
+    {ctx_html}
     <div class="rates" id="rates"></div>
     <div class="wo" id="wo" hidden></div>
     <div class="chart" id="chart"></div>
@@ -611,6 +627,64 @@ def teammates_out(pl, model):
     return out
 
 
+def pace_usage(model):
+    """Team pace (possessions per 48 minutes) with ranks (1 = fastest), and each player-game's usage rate.
+    Possessions = FGA + 0.44 x FTA - OREB + TOV (the standard estimate). Usage = share of his team's
+    possessions he finished with a shot, free throws or a turnover while on the floor."""
+    if "_pace" in model:
+        return model["_pace"]
+    tg = {}   # (gid, team_id) -> totals
+    for q in model["players"].values():
+        for e in q["log"]:
+            if "fga" not in e or e["min"] <= 0:
+                continue
+            t = tg.setdefault((e["gid"], e.get("team_id", q["team_id"])), {"min": 0, "poss": 0.0, "use": 0.0, "opp": e["opp"]})
+            t["min"] += e["min"]
+            t["poss"] += e["fga"] + 0.44 * e["fta"] - e["oreb"] + e["tov"]
+            t["use"] += e["fga"] + 0.44 * e["fta"] + e["tov"]
+    abbr = {}
+    for q in model["players"].values():
+        for e in q["log"]:
+            abbr.setdefault(e.get("team_id", q["team_id"]), None)
+    games = {}
+    for (gid, tid), t in tg.items():
+        games.setdefault(gid, []).append((tid, t))
+    team_p = {}
+    for gid, sides in games.items():
+        if len(sides) != 2 or min(t["min"] for _, t in sides) < 200:
+            continue
+        mins = sum(t["min"] for _, t in sides) / 2 / 5            # game length in minutes (48, or more with OT)
+        pace = sum(t["poss"] for _, t in sides) / 2 * 48 / mins
+        for tid, _ in sides:
+            team_p.setdefault(tid, []).append(pace)
+    pace = {tid: round(sum(v) / len(v), 1) for tid, v in team_p.items() if len(v) >= 3}
+    ranked = sorted(pace, key=lambda t: -pace[t])
+    out = {"team": {t: (pace[t], i + 1) for i, t in enumerate(ranked)}, "n": len(ranked), "tg": tg,
+           "league": round(sum(pace.values()) / len(pace), 1) if pace else None}
+    model["_pace"] = out
+    return out
+
+
+def usage_of(entries, model):
+    """Usage rate (%) over a set of a player's games, minutes-weighted."""
+    tg = pace_usage(model)["tg"]
+    num = den = 0.0
+    for e in entries:
+        t = tg.get((e["gid"], e.get("team_id")))
+        if not t or "fga" not in e or e["min"] <= 0 or t["use"] <= 0:
+            continue
+        num += e["fga"] + 0.44 * e["fta"] + e["tov"]
+        den += e["min"] * t["use"] / (t["min"] / 5)
+    return round(100 * num / den, 1) if den > 0 else None
+
+
+def team_id_of(model, abbr_):
+    for q in model["players"].values():
+        if q.get("team") == abbr_:
+            return q["team_id"]
+    return None
+
+
 def without_splits(pl, model):
     """For each regular teammate listed Out tonight: the dates this season he missed and this player played."""
     if not est_inputs(pl, model):
@@ -620,7 +694,8 @@ def without_splits(pl, model):
     out = []
     for name, _, qid in teammates_out(pl, model):
         dates = sorted(d for d in games if qid not in games[d] and d in mine)
-        out.append({"n": name, "d": dates})
+        ds = set(dates)
+        out.append({"n": name, "d": dates, "u": usage_of([e for e in pl["log"] if e["d"] in ds], model)})
     return out
 
 
@@ -632,8 +707,12 @@ def matchup_info(pl, model):
     if not b or b not in d or d.get("_n", 0) < 3:
         return None
     n = sum(1 for t in team_defence(model).values() if t.get("_n", 0) >= 3)
+    pu = pace_usage(model)
+    otid = team_id_of(model, nxt["opp"])
+    op, mine = pu["team"].get(otid), pu["team"].get(pl["team_id"])
     return {"opp": nxt["opp"], "pos": POS_NAMES[b].lower(), "n": n,
-            "s": {k: [d[b][k], d[b].get(k + "_rank")] for k, _ in DEF_STATS}}
+            "s": {k: [d[b][k], d[b].get(k + "_rank")] for k, _ in DEF_STATS},
+            "pace": ([op[0], op[1], pu["n"], pu["league"], mine[0] if mine else None] if op else None)}
 
 
 def est_inputs(pl, model):

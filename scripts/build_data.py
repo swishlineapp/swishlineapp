@@ -379,6 +379,10 @@ def build(rows, teams, slate, slate_date, season, now_utc, bios=None, birthdates
             "fg3m": num(r.get("fg3m")),
             "stl": num(r.get("stl")),
             "blk": num(r.get("blk")),
+            "fga": num(r.get("fga")),          # shot attempts, free throws, offensive rebounds and turnovers:
+            "fta": num(r.get("fta")),          # used for pace (possessions) and usage rate
+            "oreb": num(r.get("oreb")),
+            "tov": num(r.get("turnover")),
         }
         pl = players.setdefault(pid, {
             "id": pid,
