@@ -562,7 +562,7 @@ def player_page(pl, model):
 # ------------------------------------------------------- hit-chance estimate
 # Settings chosen and tested by backtest (scripts/backtest: fitted on games before 20 Nov 2026,
 # tested on the 40,792 predictions after it): beats last-10 and season hit rates for every stat.
-EST = {"wm": 0.5, "ko": 80, "kd": 80, "a_min": 1.0, "cal_a": 0.86, "cal_b": -0.04,
+EST = {"wm": 0.5, "ko": 80, "kd": 80, "c_min": 1.0, "cal_a": 0.88, "cal_b": -0.06,
        "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4}}
 EST_STATS = ("pts", "reb", "ast", "fg3m", "pra")
 
@@ -731,7 +731,10 @@ def est_inputs(pl, model):
     rmin = sum(e["min"] for e in log[:5]) / 5
     pmin = EST["wm"] * rmin + (1 - EST["wm"]) * smin
     gone = teammates_out(pl, model)
-    pmin = min(42.0, pmin * (1 + EST["a_min"] * sum(g[1] for g in gone) / 240))
+    # Extra minutes when regular teammates are out, in proportion to how far he is from a full workload:
+    # bench players pick up most of them, a star already near 36-38 minutes only a little (tested Dec 15).
+    missing = sum(g[1] for g in gone)
+    pmin = min(42.0, pmin + EST["c_min"] * missing * max(0.0, 44 - pmin) / 48 / 5)
     tot_min = sum(e["min"] for e in log) or 1
     dfn = team_defence(model)
     opp = dfn.get(nxt["opp"], {})
