@@ -411,8 +411,15 @@ def home_page(model):
   <p class="note">Updated {tip(model['updated'], 'full')}. Lines are our estimate of a typical line, not bookmaker prices.</p>
 </section>
 """
-    return page("swishline · NBA player stats, hit rates & streaks tonight", body,
-                "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today")
+    html_out = page("swishline · NBA player stats, hit rates & streaks tonight", body,
+                    "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today")
+    # Tells Google the site's name (lowercase) and its logo, for search results.
+    site = json.dumps([
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "swishline",
+         "alternateName": ["swishline.app"], "url": "https://www.swishline.app/"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "swishline",
+         "url": "https://www.swishline.app/", "logo": "https://www.swishline.app/assets/brand/favicon-512.png"}])
+    return html_out.replace("</head>", f'<script type="application/ld+json">{site}</script>\n</head>', 1)
 
 
 def trends_page(model):
