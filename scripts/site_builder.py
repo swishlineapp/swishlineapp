@@ -390,7 +390,7 @@ def home_page(model):
 
     body = f"""
 <section class="hello" id="hello" hidden>
-  <div class="hello-t"><b>Free NBA prop lookup.</b> Search any player, set a line and see how often he clears it, plus our estimate for his next game.</div>
+  <div class="hello-t"><b>Free NBA prop lookup.</b> Search any player, set a line and see how often he clears it. Join free to save lines to your board, and we mark them ✓ or ✗ after every game.</div>
   <div class="hello-acts"><button class="pbtn" type="button" id="hello-search">🔍 Search a player</button><a class="pbtn pri" href="account/">Join free</a></div>
   <button class="hello-x" type="button" id="hello-x" aria-label="Close">×</button>
 </section>
@@ -1178,6 +1178,11 @@ def account_page(model, cfg):
   <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join swishline</h1>
   <p id="acc-intro">Free, no password. Early members get a special offer if swishline ever launches paid features.</p></header>
   <div class="acc-box" id="acc-out" hidden>
+    <ul class="acc-perks">
+      <li><b>Your board.</b> Save any line and see it next to tonight's numbers. We mark it ✓ or ✗ after the game and keep your record.</li>
+      <li><b>Your players.</b> Follow players and get their next game and recent form on your homepage.</li>
+      <li><b>Early-member offer.</b> If swishline ever adds paid features, members from now get a special deal.</li>
+    </ul>
     <form id="acc-form" novalidate>
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>

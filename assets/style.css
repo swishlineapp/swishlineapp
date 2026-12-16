@@ -700,3 +700,8 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .bd-x:hover{background:var(--soft);color:var(--ink)}
 .acc-board{margin-top:18px}
 @media (max-width:560px){.pbtn.sv{margin:10px 0 0}}
+
+.acc-perks{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.acc-perks li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.acc-perks li b{color:var(--ink)}
+.acc-perks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}

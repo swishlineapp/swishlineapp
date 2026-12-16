@@ -10,6 +10,24 @@
     el.textContent = msg; el.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => el.classList.remove("on"), 2200);
   }
 
+  /* ---- join card for visitors: from their 2nd page, or after 30 s on the first; closing hides it 3 days ---- */
+  if (!signedIn() && !/\/account\//.test(location.pathname) && document.body.dataset.sb) {
+    const n = (parseInt(store.get("sl-pv"), 10) || 0) + 1; store.set("sl-pv", String(n));
+    const off = parseInt(store.get("sl-nudge-off"), 10) || 0;
+    if (Date.now() > off) {
+      const show = () => {
+        if (document.querySelector(".nudge")) return;
+        const card = document.createElement("aside");
+        card.className = "nudge";
+        card.innerHTML = `<div><b>Track your lines, free</b><span>Save any line to your board and we'll mark it ✓ or ✗ after the game. Takes 30 seconds.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
+        document.body.appendChild(card);
+        requestAnimationFrame(() => setTimeout(() => card.classList.add("on"), 60));
+        card.querySelector(".nudge-x").onclick = () => { card.remove(); store.set("sl-nudge-off", String(Date.now() + 3 * 864e5)); };
+      };
+      if (n >= 2) setTimeout(show, 1500); else setTimeout(show, 30000);
+    }
+  }
+
   /* ---- welcome strip for first-time visitors ---- */
   const hello = $("hello");
   if (hello && !store.get("sl-hello") && !signedIn()) {
@@ -471,20 +489,6 @@
     if (navigator.share) { try { await navigator.share({ title: "swishline", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(text + " " + url); flash("Link copied"); } catch (e) { prompt("Copy this link:", url); }
   };
-
-  /* ---- gentle join nudge after a few player pages ---- */
-  if (!signedIn()) {
-    const n = (parseInt(store.get("sl-pv"), 10) || 0) + 1; store.set("sl-pv", String(n));
-    const off = parseInt(store.get("sl-nudge-off"), 10) || 0;
-    if (n >= 3 && Date.now() > off) {
-      const card = document.createElement("aside");
-      card.className = "nudge";
-      card.innerHTML = `<div><b>Enjoying swishline?</b><span>Join free to save lines to your board and see if they hit, automatically.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
-      document.body.appendChild(card);
-      requestAnimationFrame(() => setTimeout(() => card.classList.add("on"), 1200));
-      card.querySelector(".nudge-x").onclick = () => { card.remove(); store.set("sl-nudge-off", String(Date.now() + 7 * 864e5)); };
-    }
-  }
 
   chips(); matrix(); render();
 })();
