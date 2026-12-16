@@ -564,7 +564,7 @@ def player_page(pl, model):
 # ------------------------------------------------------- hit-chance estimate
 # Settings chosen and tested by backtest (scripts/backtest: fitted on games before 20 Nov 2026,
 # tested on the 40,792 predictions after it): beats last-10 and season hit rates for every stat.
-EST = {"wm": 0.5, "ko": 80, "kd": 80, "c_min": 1.0, "cal_a": 0.88, "cal_b": -0.06,
+EST = {"wm": 0.5, "ko": 80, "kd": 80, "c_min": 1.0, "w_ret": 0.6, "gap": 14, "cal_a": 0.90, "cal_b": -0.09,
        "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4}}
 EST_STATS = ("pts", "reb", "ast", "fg3m", "pra")
 
@@ -731,7 +731,17 @@ def est_inputs(pl, model):
         return model["_est"][pl["id"]]
     smin = sum(e["min"] for e in log) / len(log)
     rmin = sum(e["min"] for e in log[:5]) / 5
-    pmin = EST["wm"] * rmin + (1 - EST["wm"]) * smin
+    wm = EST["wm"]
+    # Just back from a long absence (14+ days between games in his last 5): recent minutes come from
+    # the games since he returned, weighted more (tested Dec 16: clearly better for returning players).
+    from datetime import date as _date
+    for i in range(min(5, len(log) - 1)):
+        if (_date.fromisoformat(log[i]["d"]) - _date.fromisoformat(log[i + 1]["d"])).days > EST["gap"]:
+            post = log[:i + 1]
+            rmin = sum(e["min"] for e in post) / len(post)
+            wm = EST["w_ret"]
+            break
+    pmin = wm * rmin + (1 - wm) * smin
     gone = teammates_out(pl, model)
     # Extra minutes when regular teammates are out, in proportion to how far he is from a full workload:
     # bench players pick up most of them, a star already near 36-38 minutes only a little (tested Dec 15).
@@ -1265,7 +1275,7 @@ ABOUT = """
 <h2>Where the data comes from</h2>
 <p>Box scores, schedules, player details and injury reports come from <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>. Birth dates come from <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. "Near the line" lines are our own estimate (a player's recent median), not bookmaker prices.</p>
 <h2>How the estimate works</h2>
-<p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season, plus extra minutes when a regular teammate is listed as out), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
+<p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season, only the games since he came back if he just returned from an absence, plus extra minutes when a regular teammate is listed as out), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
 <p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
