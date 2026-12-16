@@ -1396,6 +1396,7 @@ def write_site(model, root: Path):
         import social
         social.streaks_image(model, color, root / "social")
         social.near_image(model, color, root / "social")
+        social.hot_image(model, color, root / "social")
     except ImportError:
         pass
     except Exception as e:

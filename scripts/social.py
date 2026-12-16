@@ -100,6 +100,62 @@ def near_image(model, color, out_dir):
     return out_dir / "near.png"
 
 
+def hot_image(model, color, out_dir):
+    """Heating up: players in tonight's games scoring furthest above their season average over the last 5."""
+    rows = []
+    for pl in model["players"].values():
+        nxt = model["next_game"].get(pl["team_id"])
+        log = [e for e in pl["log"] if e["min"] > 0]
+        if not nxt or len(log) < 10:
+            continue
+        if sum(e["min"] for e in log) / len(log) < 20:
+            continue
+        season = sum(e["pts"] for e in log) / len(log)
+        last5 = sum(e["pts"] for e in log[:5]) / 5
+        if last5 - season >= 3:
+            rows.append((last5 - season, last5, season, pl, nxt))
+    rows.sort(key=lambda r: -r[0])
+    rows = rows[:5]
+    if len(rows) < 3:
+        return None
+    img = _canvas()
+    d = ImageDraw.Draw(img)
+    x0 = 72
+    ys = font("YesevaOne.ttf", 64)
+    d.text((x0, 64), "swish", font=ys, fill=VIOLET_L)
+    d.text((x0 + d.textlength("swish", font=ys), 64), "line", font=ys, fill=WHITE)
+    slate = model.get("slate_date") or date.today().isoformat()
+    day = date.fromisoformat(slate).strftime("%A %B %-d").upper()
+    d.text((x0, 182), day, font=font("DMSans-800.ttf", 30), fill=VIOLET_L)
+    d.text((x0, 222), "Heating up 🔥".replace(" 🔥", ""), font=font("DMSans-800.ttf", 68), fill=WHITE)
+    y, rh, gap = 340, 150, 18
+    for diff, l5, sea, pl, nxt in rows:
+        d.rounded_rectangle((x0 - 16, y, W - x0 + 16, y + rh), radius=28, fill=CARD, outline=LINE, width=2)
+        tc = hex_rgb(color(pl["team"]))
+        cx, cy, r = x0 + 50, y + rh // 2, 44
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=tc)
+        num = str(pl.get("num") or "").strip()[:3] or "".join(w[0] for w in pl["name"].split()[:2]).upper()
+        d.text((cx, cy + 2), num, font=font("DMSans-800.ttf", 38 if len(num) < 3 else 30), fill=(14, 14, 20) if light(tc) else WHITE, anchor="mm")
+        tx, right = cx + r + 26, W - x0 - 190
+        d.text((tx, y + 22), pl["name"], font=fit(d, pl["name"], "DMSans-700.ttf", 42, right - tx), fill=WHITE)
+        line1 = f"{l5:.1f} PPG last 5"
+        d.text((tx, y + 76), line1, font=fit(d, line1, "DMSans-800.ttf", 28, right - tx), fill=VIOLET_L)
+        sub = f"{pl['team']} {'vs' if nxt['home'] else '@'} {nxt['opp']}  ·  {sea:.1f} season"
+        d.text((tx, y + 112), sub, font=fit(d, sub, "DMSans-700.ttf", 23, right - tx), fill=MUTED)
+        sx = W - x0 - 10
+        d.text((sx, y + 22), f"+{diff:.1f}", font=font("DMSans-800.ttf", 60), fill=GREEN, anchor="ra")
+        d.text((sx, y + 100), "VS SEASON", font=font("DMSans-800.ttf", 22), fill=MUTED, anchor="ra")
+        y += rh + gap
+    d.text((x0, H - 150), "Every player's game logs, free:", font=font("DMSans-700.ttf", 32), fill=MUTED)
+    d.text((x0, H - 106), "swishline.app", font=font("DMSans-800.ttf", 52), fill=WHITE)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    img.save(out_dir / "hot.png")
+    img.save(out_dir / f"{slate}-hot.png")
+    for old in sorted(out_dir.glob("20*-hot.png"))[:-14]:
+        old.unlink()
+    return out_dir / "hot.png"
+
+
 def streaks_image(model, color, out_dir):
     trends = sorted(model.get("trends", []), key=lambda t: t["streak"], reverse=True)
     rows, seen = [], set()
