@@ -152,10 +152,11 @@
       let pr, cdf = 0;
       if (v <= mu * 1.0001) { pr = Math.exp(-mu); for (let k = 0; k < t; k++) { cdf += pr; pr *= mu / (k + 1); } }
       else { const r = mu * mu / (v - mu), q = r / (r + mu); pr = Math.exp(r * Math.log(q)); for (let k = 0; k < t; k++) { cdf += pr; pr *= (k + r) / (k + 1) * (1 - q); } }
-      let over = Math.min(Math.max(1 - cdf, 0.01), 0.99);
+      let over = Math.min(Math.max(1 - cdf, 1e-6), 1 - 1e-6);
       const z = p.cal[0] * Math.log(over / (1 - over)) + p.cal[1];
       over = 100 / (1 + Math.exp(-z));
-      return Math.round(side === "u" ? 100 - over : over);
+      const pc = side === "u" ? 100 - over : over;
+      return pc < 0.5 ? "<1" : pc > 99.5 ? ">99" : String(Math.round(pc));
     }
     async function boardRows(rows) {
       const ps = await players([...new Set(rows.map(r => r.player_slug))]);

@@ -596,7 +596,7 @@ def nb_tail(mu, var, t):
 
 def calibrate(p):
     import math
-    p = min(max(p, 0.01), 0.99)
+    p = min(max(p, 1e-6), 1 - 1e-6)
     z = EST["cal_a"] * math.log(p / (1 - p)) + EST["cal_b"]
     return 1 / (1 + math.exp(-z))
 

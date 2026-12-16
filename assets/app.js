@@ -368,10 +368,11 @@
   function estimate(m, line) {
     if (!P.est || !P.est[m]) return null;
     const t = Math.floor(line) + 1;
-    let p = Math.min(Math.max(nbTail(P.est[m][0], P.est[m][1], t), 0.01), 0.99);
+    const p = Math.min(Math.max(nbTail(P.est[m][0], P.est[m][1], t), 1e-6), 1 - 1e-6);
     const z = P.cal[0] * Math.log(p / (1 - p)) + P.cal[1];
-    const over = Math.round(100 / (1 + Math.exp(-z)));
-    return under() ? { pct: 100 - over, t, under: true } : { pct: over, t };
+    const over = 100 / (1 + Math.exp(-z)), v = under() ? 100 - over : over;
+    const txt = v < 0.5 ? "<1%" : v > 99.5 ? ">99%" : Math.round(v) + "%";
+    return { pct: Math.round(v), txt, t, under: under() };
   }
 
   function chips() {
@@ -406,7 +407,7 @@
       estEl.hidden = !est;
       if (est) {
         const c = est.pct >= 70 ? "hi" : est.pct >= 55 ? "mid" : "lo";
-        estEl.innerHTML = `<div class="est-n ${c}">${est.pct}%</div><div><b>swishline estimate</b><span>Chance of ${est.under ? `${est.t - 1} or fewer` : `${est.t}+`} ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span>${P.est.out ? `<span class="est-out">Includes more minutes with ${P.est.out.map(esc).join(", ")} out</span>` : ""}</div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
+        estEl.innerHTML = `<div class="est-n ${c}">${est.txt}</div><div><b>swishline estimate</b><span>Chance of ${est.under ? `${est.t - 1} or fewer` : `${est.t}+`} ${MARKETS[market].toLowerCase()} tonight ${P.vs}</span>${P.est.out ? `<span class="est-out">Includes more minutes with ${P.est.out.map(esc).join(", ")} out</span>` : ""}</div><a href="${document.body.dataset.root}about/#estimate">How it works</a>`;
       }
     }
     $("rates").innerHTML = [["Last 5", 5], ["Last 10", 10], ["Last 20", 20], ["Season", 0]].map(([k, n]) => {
