@@ -439,16 +439,26 @@
     }
     const N = nChart(), games = P.log.slice(0, N).reverse(), gv = v.slice(0, N).reverse();
     const played = P.log.filter(g => g[C.min] > 0), avgMin = played.reduce((x, g) => x + g[C.min], 0) / (played.length || 1);
-    const max = Math.max(line * 1.25, ...gv, 1), h = 200 - 42;
+    const max = Math.max(line * 1.25, ...gv, 1);
     const root = document.body.dataset.root || "../../";
     $("chart").innerHTML = games.map((g, i) => {
       const tag = g[C.slug] ? "a" : "div", href = g[C.slug] ? ` href="${root}games/${esc(g[C.slug])}/"` : "";
       return `<${tag} class="col"${href} title="${esc(g[C.date])} ${g[C.home] ? "vs" : "@"} ${esc(g[C.opp])}: ${gv[i]}">
         <span class="v">${gv[i]}</span>
-        <div class="b ${clears(gv[i], line) ? "hit" : ""} ${g[C.min] < 0.7 * avgMin ? "low" : ""}" style="height:${(gv[i] / max) * h}px"></div>
+        <div class="b ${clears(gv[i], line) ? "hit" : ""} ${g[C.min] < 0.7 * avgMin ? "low" : ""}" data-v="${gv[i]}"></div>
         <span class="o"><i>${g[C.home] ? "vs" : "@"}</i>${esc(g[C.opp])}<em class="${g[C.min] < 0.7 * avgMin ? "lowm" : ""}">${Math.round(g[C.min])}m</em></span>
       </${tag}>`;
-    }).join("") + `<div class="lm" style="bottom:${24 + (line / max) * h}px"><span>${line}</span></div>`;
+    }).join("") + `<div class="lm"><span>${line}</span></div>`;
+    /* place the line from where the bars really start (measured), so it always matches the bar heights */
+    /* size bars and the line from the space the chart really has (room above for the value labels) */
+    const chartEl = $("chart"), cs = getComputedStyle(chartEl), lm = chartEl.querySelector(".lm");
+    const inner = (chartEl.clientHeight || 200) - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+    const h = Math.max(60, inner - 24);
+    chartEl.querySelectorAll(".col .b").forEach(b => { b.style.height = (Number(b.dataset.v) / max) * h + "px"; });
+    const bar = chartEl.querySelector(".col .b");
+    let base = parseFloat(cs.paddingBottom) || 0;
+    if (bar && chartEl.offsetHeight) base = chartEl.getBoundingClientRect().bottom - bar.getBoundingClientRect().bottom;
+    lm.style.bottom = (base + (line / max) * h) + "px";
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
     const sv = $("saveln");
     if (sv) sv.hidden = market in YESNO || !P.gd;
