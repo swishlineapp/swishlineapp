@@ -38,6 +38,68 @@ def light(rgb):
     return (0.299 * r + 0.587 * g + 0.114 * b) > 170
 
 
+def _canvas():
+    img = Image.new("RGB", (W, H), BG)
+    glow = Image.new("RGB", (W, H), BG)
+    gd = ImageDraw.Draw(glow)
+    for i in range(40, 0, -1):
+        a = i / 40
+        c = tuple(int(BG[k] + (VIOLET[k] - BG[k]) * (1 - a) * 0.55) for k in range(3))
+        gd.ellipse((W - 260 - i * 14, -260 - i * 14, W + 260 + i * 14, 260 + i * 14), fill=c)
+    return Image.blend(img, glow, 1.0)
+
+
+def near_image(model, color, out_dir):
+    """Tonight's 'right on the edge' players: a realistic mark at their recent median, cleared in most recent games."""
+    rows, seen = [], set()
+    for t in model.get("near", []):
+        if t["player_id"] in seen:
+            continue
+        seen.add(t["player_id"])
+        rows.append(t)
+        if len(rows) == 5:
+            break
+    if not rows:
+        return None
+    img = _canvas()
+    d = ImageDraw.Draw(img)
+    x0 = 72
+    ys = font("YesevaOne.ttf", 64)
+    d.text((x0, 64), "swish", font=ys, fill=VIOLET_L)
+    d.text((x0 + d.textlength("swish", font=ys), 64), "line", font=ys, fill=WHITE)
+    slate = model.get("slate_date") or date.today().isoformat()
+    day = date.fromisoformat(slate).strftime("%A %B %-d").upper()
+    d.text((x0, 182), day, font=font("DMSans-800.ttf", 30), fill=VIOLET_L)
+    d.text((x0, 222), "Right on the edge tonight", font=font("DMSans-800.ttf", 64), fill=WHITE)
+    y, rh, gap = 340, 150, 18
+    for t in rows:
+        d.rounded_rectangle((x0 - 16, y, W - x0 + 16, y + rh), radius=28, fill=CARD, outline=LINE, width=2)
+        tc = hex_rgb(color(t["team"]))
+        cx, cy, r = x0 + 50, y + rh // 2, 44
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=tc)
+        num = str(t.get("num") or "").strip()[:3] or "".join(w[0] for w in t["name"].split()[:2]).upper()
+        d.text((cx, cy + 2), num, font=font("DMSans-800.ttf", 38 if len(num) < 3 else 30), fill=(14, 14, 20) if light(tc) else WHITE, anchor="mm")
+        tx, right = cx + r + 26, W - x0 - 190
+        d.text((tx, y + 22), t["name"], font=fit(d, t["name"], "DMSans-700.ttf", 42, right - tx), fill=WHITE)
+        mark = f"{int(t['line'] + 0.5)}+ {t['label']}"
+        d.text((tx, y + 76), mark, font=fit(d, mark, "DMSans-800.ttf", 28, right - tx), fill=VIOLET_L)
+        sub = f"{t['team']} {'vs' if t['home'] else '@'} {t['opp']}  ·  avg {t['avg10']} last 10"
+        d.text((tx, y + 112), sub, font=fit(d, sub, "DMSans-700.ttf", 23, right - tx), fill=MUTED)
+        sx = W - x0 - 10
+        h, n = t["l10"]
+        d.text((sx, y + 22), f"{h}/{n}", font=font("DMSans-800.ttf", 64), fill=VIOLET_L, anchor="ra")
+        d.text((sx, y + 100), "LAST 10", font=font("DMSans-800.ttf", 22), fill=MUTED, anchor="ra")
+        y += rh + gap
+    d.text((x0, H - 150), "Every player's game logs, free:", font=font("DMSans-700.ttf", 32), fill=MUTED)
+    d.text((x0, H - 106), "swishline.app", font=font("DMSans-800.ttf", 52), fill=WHITE)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    img.save(out_dir / "near.png")
+    img.save(out_dir / f"{slate}-near.png")
+    for old in sorted(out_dir.glob("20*-near.png"))[:-14]:
+        old.unlink()
+    return out_dir / "near.png"
+
+
 def streaks_image(model, color, out_dir):
     trends = sorted(model.get("trends", []), key=lambda t: t["streak"], reverse=True)
     rows, seen = [], set()

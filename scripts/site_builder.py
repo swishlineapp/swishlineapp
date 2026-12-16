@@ -1380,6 +1380,7 @@ def write_site(model, root: Path):
     try:  # daily ready-to-post graphic; skipped quietly if Pillow isn't installed
         import social
         social.streaks_image(model, color, root / "social")
+        social.near_image(model, color, root / "social")
     except ImportError:
         pass
     except Exception as e:
