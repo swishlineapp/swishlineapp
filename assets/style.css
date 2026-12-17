@@ -705,3 +705,6 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .acc-perks li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .acc-perks li b{color:var(--ink)}
 .acc-perks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.psum{margin:6px 0 4px;color:var(--muted);font-size:15px;line-height:1.45;max-width:640px}
+.psum b{color:var(--ink);font-weight:700}
+@media (max-width:560px){.psum{font-size:14px}}

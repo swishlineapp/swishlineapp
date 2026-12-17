@@ -232,7 +232,7 @@ def ticker(model, depth):
     return f"""<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span>{chips or '<span class="muted small tk-none">No games tonight</span>'}{finals}</div></div></div>"""
 
 
-def page(title, body, description, model, depth=0, active="", root=None):
+def page(title, body, description, model, depth=0, active="", root=None, canonical=None, head_extra=""):
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
@@ -244,6 +244,7 @@ def page(title, body, description, model, depth=0, active="", root=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)}</title>
 <meta name="description" content="{E(description)}">
+{f'<link rel="canonical" href="https://www.swishline.app/{canonical}"><meta property="og:url" content="https://www.swishline.app/{canonical}">' if canonical is not None else ''}{head_extra}
 <script>try{{var t=localStorage.getItem("sl-theme");if(t)document.documentElement.dataset.theme=t;}}catch(e){{}}</script>
 <link rel="preload" href="{root}assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fonts/yeseva-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -413,13 +414,15 @@ def home_page(model):
 </section>
 """
     html_out = page("swishline · NBA player stats, hit rates & streaks tonight", body,
-                    "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today")
+                    "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today", canonical="")
     # Tells Google the site's name (lowercase) and its logo, for search results.
     site = json.dumps([
         {"@context": "https://schema.org", "@type": "WebSite", "name": "swishline",
          "alternateName": ["swishline.app"], "url": "https://www.swishline.app/"},
         {"@context": "https://schema.org", "@type": "Organization", "name": "swishline",
-         "url": "https://www.swishline.app/", "logo": "https://www.swishline.app/assets/brand/favicon-512.png"}])
+         "url": "https://www.swishline.app/", "logo": "https://www.swishline.app/assets/brand/favicon-512.png",
+         "sameAs": ["https://www.tiktok.com/@swishlineapp", "https://www.instagram.com/swishlineapp",
+                    "https://x.com/swishlineapp"]}])
     return html_out.replace("</head>", f'<script type="application/ld+json">{site}</script>\n</head>', 1)
 
 
@@ -447,6 +450,7 @@ def player_page(pl, model):
     log, team = pl["log"], pl["team"]
     nxt = model["next_game"].get(pl["team_id"])
     n = len(log)
+    gp = n
 
     def avg(key):
         vals = [e["pts"] + e["reb"] + e["ast"] for e in log] if key == "pra" else [e[key] for e in log]
@@ -472,6 +476,14 @@ def player_page(pl, model):
     rows = "".join(f"""{grow(e)}<td>{gdate(e)}</td><td>{'vs' if e['home'] else '@'} {badge(e['opp'])}</td>
         <td class="c">{e['min']}</td><td class="c"><b>{e['pts']}</b></td><td class="c">{e['reb']}</td>
         <td class="c">{e['ast']}</td><td class="c">{e['fg3m']}</td><td class="c">{e['pts'] + e['reb'] + e['ast']}</td></tr>""" for e in log)
+    if n:
+        _l10 = log[:10]
+        _l10p = round(sum(e["pts"] for e in _l10) / len(_l10), 1)
+        psum_html = (f'<p class="psum">{E(pl["name"])} is averaging <b>{avg("pts")}</b> points, <b>{avg("reb")}</b> rebounds and '
+                     f'<b>{avg("ast")}</b> assists in {n} game{"s" if n != 1 else ""} this season'
+                     f'{f", and <b>{_l10p}</b> points over his last {len(_l10)}" if n >= 10 else ""}.</p>')
+    else:
+        psum_html = ""
     links = model["links"]
     ww = pl.get("ww") or []
     def diff(a, b):
@@ -519,6 +531,7 @@ def player_page(pl, model):
   <div class="pinfo">
     <div class="eyebrow">{team_a(model, team, '../../')}{(' · ' + E(pl['pos'])) if pl.get('pos') else ''}</div>
     <h1>{E(pl['name'])}</h1>
+    {psum_html}
     <div class="injline"{'' if pl.get('inj') else ' hidden'}><span class="injslot" data-pid="{pl['id']}" data-long="1">{inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret'))}</span> <span class="muted small">on the latest injury report</span></div>
     {next_html}
     <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn" type="button" id="share">↗ Share</button><button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
@@ -557,8 +570,20 @@ def player_page(pl, model):
 </section>
 <script id="pdata" type="application/json">{safe_json(data)}</script>
 """
-    return page(f"{pl['name']} stats, hit rates & game log · swishline", body,
-                f"{pl['name']} ({team}) hit rates for points, rebounds, assists and threes, plus full game log.", model, 2)
+    slug = model["links"][pl["id"]]
+    l10 = log[:10]
+    l10p = round(sum(e["pts"] for e in l10) / len(l10), 1) if l10 else 0
+    nxt_txt = (f" Next game: {'vs' if nxt['home'] else '@'} {nxt['opp']}." if nxt else "")
+    desc = (f"{pl['name']} ({team}) stats this season: {avg('pts')} PTS, {avg('reb')} REB, {avg('ast')} AST in {gp} game{'s' if gp != 1 else ''}"
+            f"{f', {l10p} PTS over his last {len(l10)}' if gp >= 10 else ''}.{nxt_txt} Full game log, last 10 games and hit rates.") if gp else \
+           f"{pl['name']} ({team}) stats, game log and hit rates."
+    ld = safe_json({"@context": "https://schema.org", "@type": "ProfilePage",
+                    "url": f"https://www.swishline.app/players/{slug}/",
+                    "mainEntity": {"@type": "Person", "name": pl["name"],
+                                   **({"jobTitle": "Basketball player"}),
+                                   **({"affiliation": {"@type": "SportsTeam", "name": (model.get("team_info", {}).get(team) or {}).get("name", team)}} if team else {})}})
+    return page(f"{pl['name']} Stats: Game Log, Last 10 Games & Hit Rates · swishline", body, desc, model, 2,
+                canonical=f"players/{slug}/", head_extra=f'<script type="application/ld+json">{ld}</script>')
 
 
 # ------------------------------------------------------- hit-chance estimate
