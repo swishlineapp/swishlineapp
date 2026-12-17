@@ -941,8 +941,9 @@ def _game_page(g, model):
 <section class="two">{roster(g['away_id'], g['away'])}{roster(g['home_id'], g['home'])}</section>
 <section>{sec('Head to head this season')}<div class="box">{h2h_html}</div></section>
 """
-    return page(f"{g['away_name']} @ {g['home_name']}: player trends & stats · swishline", body,
-                f"Player hit rates, trends and head-to-head for {g['away_name']} at {g['home_name']}.", model, 2)
+    return page(f"{g['away_name']} vs {g['home_name']} Player Stats & Trends · swishline", body,
+                f"{g['away_name']} vs {g['home_name']} player stats: recent form, hit rates, injuries and head-to-head before tip-off.",
+                model, 2, canonical=f"games/{g['slug']}/")
 
 
 # ------------------------------------------------------------------ compare
@@ -1058,8 +1059,12 @@ def _final_page(x, model):
 </section>
 <section class="stack">{box(x['away'])}{box(x['home'])}</section>
 """
-    title = f"{model['team_names'].get(x['away'], x['away'])} {x['away_pts']}, {model['team_names'].get(x['home'], x['home'])} {x['home_pts']}"
-    return page(f"{title}: box score · swishline", body, f"Final score and full player box score: {title} ({x['date']}).", model, 2)
+    an, hn = model['team_names'].get(x['away'], x['away']), model['team_names'].get(x['home'], x['home'])
+    title = f"{an} {x['away_pts']}, {hn} {x['home_pts']}"
+    sd = date.fromisoformat(x["date"]).strftime("%b %-d, %Y")
+    return page(f"{an} vs {hn} Match Player Stats & Box Score ({sd}) · swishline", body,
+                f"{an} vs {hn} match player stats, {sd}. Final: {title}. Every player's points, rebounds, assists, threes and minutes.",
+                model, 2, canonical=f"games/{x['slug']}/")
 
 
 # --------------------------------------------------------------------- teams
