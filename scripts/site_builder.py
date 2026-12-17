@@ -373,7 +373,7 @@ def home_page(model):
   <div class="lead-main">
     <div class="eyebrow">Longest active streak tonight</div>
     <div class="lead-p">{avatar(lead['name'], lead['team'], 'lg', lead.get('num'))}
-      <div><h1><a href="players/{links[lead['player_id']]}/">{E(lead['name'])}</a></h1>
+      <div><h2 class="lead-name"><a href="players/{links[lead['player_id']]}/">{E(lead['name'])}</a></h2>
       <p class="lead-sub">{mark_text(lead)} in every one of his last <b>{lead['streak']}</b> games</p></div>
     </div>
     <div class="lead-boxes"><span class="muted small">Last 10 games</span>{boxes(lead.get('last10', []), lead['line'], lead['market'] in YESNO)}</div>
@@ -382,7 +382,7 @@ def home_page(model):
   <div class="lead-num"><b>{lead['streak']}</b><span>in a row</span></div>
 </article>"""
     else:
-        lead_html = '<article class="lead"><div class="lead-main"><h1>Tonight\'s trends appear after the daily update.</h1></div></article>'
+        lead_html = '<article class="lead"><div class="lead-main"><h2 class="lead-name">Tonight\'s trends appear after the daily update.</h2></div></article>'
 
     rail = "".join(f"""
       <a class="rrow" href="players/{links[t['player_id']]}/">{avatar(t['name'], t['team'], 'sm', t.get('num'))}
@@ -390,8 +390,10 @@ def home_page(model):
         <span class="stk big">{t['streak']}</span></a>""" for t in more) or '<div class="empty">No other long streaks.</div>'
 
     body = f"""
+<section class="sitehead"><h1>Free NBA stats lookup</h1>
+  <p>Every player's game log, last 10 games, hit rates and streaks, updated after every game. Free, no sign-up needed.</p></section>
 <section class="hello" id="hello" hidden>
-  <div class="hello-t"><b>Free NBA prop lookup.</b> Search any player, set a line and see how often he clears it. Join free to save lines to your board, and we mark them ✓ or ✗ after every game.</div>
+  <div class="hello-t"><b>New here?</b> Search any player, set a line and see how often he clears it. Join free to save lines to your board, and we mark them ✓ or ✗ after every game.</div>
   <div class="hello-acts"><button class="pbtn" type="button" id="hello-search">🔍 Search a player</button><a class="pbtn pri" href="account/">Join free</a></div>
   <button class="hello-x" type="button" id="hello-x" aria-label="Close">×</button>
 </section>
@@ -413,8 +415,8 @@ def home_page(model):
   <p class="note">Updated {tip(model['updated'], 'full')}. Lines are our estimate of a typical line, not bookmaker prices.</p>
 </section>
 """
-    html_out = page("swishline · NBA player stats, hit rates & streaks tonight", body,
-                    "Free NBA player hit rates, streaks and trends for tonight's games.", model, 0, "today", canonical="")
+    html_out = page("Free NBA Stats Lookup: Player Game Logs, Hit Rates & Streaks · swishline", body,
+                    "Free NBA stats lookup for every player: game logs, last 10 games, hit rates, streaks and tonight's matchups. Updated after every game, no sign-up needed.", model, 0, "today", canonical="")
     # Tells Google the site's name (lowercase) and its logo, for search results.
     site = json.dumps([
         {"@context": "https://schema.org", "@type": "WebSite", "name": "swishline",

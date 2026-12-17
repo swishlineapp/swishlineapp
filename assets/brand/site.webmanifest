@@ -1,7 +1,7 @@
 {
  "name": "swishline",
  "short_name": "swishline",
- "description": "Free NBA prop lookup: hit rates, trends and matchups.",
+ "description": "Free NBA stats lookup: game logs, hit rates, trends and matchups.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
