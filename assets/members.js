@@ -20,6 +20,7 @@
   const saveBtn = document.getElementById("saveln");
   const board = document.getElementById("board");
   const accBoard = document.getElementById("acc-board");
+  const accStart = document.getElementById("acc-start");
   if (!followBtn && !myp && !accFollows && !saveBtn && !board && !accBoard) return;
 
   /* Not signed in: the Follow button asks them to join, then brings them back. */
@@ -61,6 +62,7 @@
     if (!user) return;
     const { data: rows } = await sb.from("follows").select("player_slug, created_at").order("created_at", { ascending: false });
     const followed = new Set((rows || []).map(r => r.player_slug));
+    let repaintFollows = null, paintStart = null;
 
     /* ---- player page: Follow / Following ---- */
     if (followBtn) {
@@ -124,6 +126,11 @@
         saveBtn.textContent = on ? "★ Saved" : "☆ Save line";
       };
       window.addEventListener("sl-prop", paintSave); paintSave();
+      /* sent here by the welcome steps: point at the Save button */
+      if (/[?&]tip=save/.test(location.search) && !saveBtn.hidden) {
+        saveBtn.classList.add("pulse");
+        setTimeout(() => { saveBtn.scrollIntoView({ behavior: "smooth", block: "center" }); alertBox("Set a line with − and +, then tap ☆ Save line"); }, 700);
+      }
       saveBtn.addEventListener("click", async () => {
         const p = window.slProp; if (!p || !p.gd) return;
         saveBtn.disabled = true;
@@ -133,7 +140,7 @@
           if (!error) { saved = saved.filter(r => r !== hit); alertBox("Removed from your board"); }
         } else {
           const { data, error } = await sb.from("saved_props").insert({ player_slug: p.slug, market: p.m, line: p.l, side: p.s, game_date: p.gd }).select().single();
-          if (!error && data) { saved.unshift(data); alertBox("Saved to your board"); }
+          if (!error && data) { saved.unshift(data); saveBtn.classList.remove("pulse"); alertBox(saved.length === 1 ? "Saved! We'll mark it ✓ or ✗ after the game." : "Saved to your board"); }
           else if (error && /100/.test(error.message)) alertBox("You can save up to 100 lines.");
         }
         saveBtn.disabled = false; paintSave();
@@ -248,8 +255,8 @@
 
     /* ---- account page: players you follow ---- */
     if (accFollows) {
-      const list = [...followed];
-      const ps = list.length ? await players(list) : [];
+      let ps = followed.size ? await players([...followed]) : [];
+      repaintFollows = async () => { ps = followed.size ? await players([...followed]) : []; paint(); };
       const paint = () => {
         accFollows.innerHTML = `<div class="acc-fh">Players you follow <span class="muted">(${ps.length})</span></div>` + (ps.length
           ? ps.map(p => `<div class="acc-f"><a href="${root}players/${esc(p.s)}/">${esc(p.n)} <span class="muted">${esc(p.t)}</span></a><button type="button" data-s="${esc(p.s)}" aria-label="Unfollow ${esc(p.n)}">Unfollow</button></div>`).join("")
@@ -261,8 +268,43 @@
         const b = e.target.closest("button[data-s]"); if (!b) return;
         b.disabled = true;
         const { error } = await sb.from("follows").delete().eq("player_slug", b.dataset.s);
-        if (!error) { const i = ps.findIndex(p => p.s === b.dataset.s); if (i >= 0) ps.splice(i, 1); paint(); }
+        if (!error) { followed.delete(b.dataset.s); const i = ps.findIndex(p => p.s === b.dataset.s); if (i >= 0) ps.splice(i, 1); paint(); if (paintStart) paintStart(); }
         else b.disabled = false;
+      });
+    }
+
+    /* ---- account page: welcome steps for new members (follow 3 players, save a first line) ---- */
+    if (accStart) {
+      let pop = []; try { pop = JSON.parse(accStart.dataset.pop || "[]"); } catch (e) {}
+      const nameOf = s => (pop.find(p => p.s === s) || {}).n;
+      paintStart = () => {
+        const nf = followed.size, ns = saved.length;
+        if (nf >= 3 && ns >= 1 && !accStart.dataset.shown) { accStart.hidden = true; return; }
+        accStart.dataset.shown = "1";
+        const pick = [...followed].find(nameOf) || (pop[0] && pop[0].s);
+        const who = pick ? nameOf(pick) : null;
+        accStart.innerHTML = `<div class="st-h"><b>Get started</b><span class="muted">takes a minute</span></div>
+          <ol class="st">
+            <li class="${nf >= 3 ? "done" : ""}"><b>Follow 3 players</b> <span class="muted">${Math.min(nf, 3)}/3</span>
+              <span>They show up on your homepage with their next game and recent form.</span>
+              <div class="st-chips">${pop.map(p => `<button type="button" class="st-chip${followed.has(p.s) ? " on" : ""}" data-s="${esc(p.s)}" aria-pressed="${followed.has(p.s)}">${followed.has(p.s) ? "★" : "☆"} ${esc(p.n)} <small>${esc(p.t)}</small></button>`).join("")}<button type="button" class="st-chip st-find">🔍 Someone else</button></div></li>
+            <li class="${ns >= 1 ? "done" : ""}"><b>Save your first line</b>
+              <span>On a player's page, pick a stat, set the line with − and +, then tap <b>☆ Save line</b>.</span>
+              ${pick && ns < 1 ? `<a class="pbtn pri st-go" href="${root}players/${esc(pick)}/?tip=save">Try it with ${esc(who)} →</a>` : ""}</li>
+            <li><b>Check back after the games</b><span>We mark every saved line ✓ or ✗ and keep your record on your board.</span></li>
+          </ol>`;
+        accStart.hidden = false;
+      };
+      paintStart();
+      accStart.addEventListener("click", async e => {
+        if (e.target.closest(".st-find")) { const q = document.getElementById("q"); if (q) { window.scrollTo({ top: 0, behavior: "smooth" }); q.focus(); } return; }
+        const b = e.target.closest(".st-chip[data-s]"); if (!b) return;
+        b.disabled = true;
+        const s = b.dataset.s;
+        const { error } = followed.has(s) ? await sb.from("follows").delete().eq("player_slug", s) : await sb.from("follows").insert({ player_slug: s });
+        if (!error) { followed.has(s) ? followed.delete(s) : followed.add(s); }
+        paintStart();
+        if (repaintFollows) repaintFollows();
       });
     }
   }

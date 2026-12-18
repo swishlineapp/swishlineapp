@@ -391,7 +391,10 @@ def home_page(model):
 
     body = f"""
 <section class="sitehead"><h1>Free NBA stats lookup</h1>
-  <p>Every player's game log, last 10 games, hit rates and streaks, updated after every game. Free, no sign-up needed.</p></section>
+  <p>Every player's game log, last 10 games, hit rates and streaks, updated after every game. Free, no sign-up needed.</p>
+  <div class="bigsearch"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="q2" type="search" placeholder="Search any player, e.g. Cooper Flagg" autocomplete="off" aria-label="Search any NBA player">
+    <div class="results" id="results2"></div></div></section>
 <section class="hello" id="hello" hidden>
   <div class="hello-t"><b>New here?</b> Search any player, set a line and see how often he clears it. Join free to save lines to your board, and we mark them ✓ or ✗ after every game.</div>
   <div class="hello-acts"><button class="pbtn" type="button" id="hello-search">🔍 Search a player</button><a class="pbtn pri" href="account/">Join free</a></div>
@@ -1214,8 +1217,22 @@ def team_page(t, model):
 
 
 # ------------------------------------------------------------------ account
+def popular_players(model, n=8):
+    """Top scorers this season (10+ games, not listed Out), for the new-member welcome step."""
+    rows = []
+    for q in model["players"].values():
+        played = [e for e in q["log"] if e["min"] > 0]
+        if len(played) < 10 or ((q.get("inj") or {}).get("status") or "").lower().startswith("out") \
+                or not model["next_game"].get(q["team_id"]):
+            continue
+        rows.append((sum(e["pts"] for e in played) / len(played), q))
+    rows.sort(key=lambda r: r[0], reverse=True)
+    return [{"s": model["links"][q["id"]], "n": q["name"], "t": q["team"]} for _, q in rows[:n] if q["id"] in model["links"]]
+
+
 def account_page(model, cfg):
     conf = json.dumps({"url": cfg["supabase_url"], "key": cfg["supabase_anon_key"]})
+    pop = E(json.dumps(popular_players(model)))
     body = f"""<article class="tpage acc">
   <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join swishline</h1>
   <p id="acc-intro">Free, no password. Early members get a special offer if swishline ever launches paid features.</p></header>
@@ -1246,6 +1263,7 @@ def account_page(model, cfg):
       <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
     </div>
     <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
+    <div class="acc-start" id="acc-start" data-pop="{pop}" hidden></div>
     <div class="acc-board" id="acc-board" hidden></div>
     <div class="acc-follows" id="acc-follows" hidden></div>
     <div class="acc-age-ask" id="acc-age-ask" hidden>

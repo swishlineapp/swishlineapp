@@ -63,10 +63,8 @@
     try { localStorage.setItem("sl-theme", next); } catch (e) {}
   });
 
-  /* ---- search ---- */
-  const q = $("q"), box = $("results"), sbox = q && q.closest(".search");
-  let index = null, sel = -1;
-  const showBox = on => { box.style.display = on ? "block" : "none"; if (sbox) sbox.classList.toggle("open", on); };
+  /* ---- search (header box, and the big box on the homepage) ---- */
+  let index = null;
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   async function loadIndex() {
     if (index) return index;
@@ -74,6 +72,12 @@
     catch { index = []; }
     return index;
   }
+  const q = $("q");
+  [[q, $("results")], [$("q2"), $("results2")]].forEach(([q, box]) => { if (q && box) attachSearch(q, box); });
+  function attachSearch(q, box) {
+  const sbox = q.closest(".search, .bigsearch");
+  let sel = -1;
+  const showBox = on => { box.style.display = on ? "block" : "none"; if (sbox) sbox.classList.toggle("open", on); };
   async function search() {
     const term = norm(q.value.trim());
     if (term.length < 2) { showBox(false); return; }
@@ -97,7 +101,7 @@
       e.preventDefault();
       items.forEach((a, i) => a.classList.toggle("sel", i === sel));
     });
-    document.addEventListener("click", e => { if (!e.target.closest(".search")) showBox(false); });
+    document.addEventListener("click", e => { if (!sbox || !sbox.contains(e.target)) showBox(false); });
     /* Phones: a tap on a result must not first take focus from the box (that closes it under the finger),
        so keep focus where it is and go to the player when the finger lifts. */
     let down = null;
@@ -109,9 +113,10 @@
       down = null; location.href = link.href;
     });
     document.addEventListener("keydown", e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); }
+      if (q.id === "q" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); q.focus(); }
       if (e.key === "Escape") { showBox(false); q.blur(); }
     });
+  }
   }
 
   /* ---- sortable tables (box scores): tap a column header; tap again to flip ---- */
