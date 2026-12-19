@@ -341,11 +341,28 @@
   const P = JSON.parse(pdata.textContent);
   const nChart = () => (window.innerWidth < 360 ? 8 : window.innerWidth < 560 ? 10 : 20);
   const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9, slug: 10 };
-  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE" };
+  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE",
+                    pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", stl: "STEALS", blk: "BLOCKS", sb: "STL+BLK" };
+  const MAIN = ["pts", "reb", "ast", "fg3m", "pra", "dd", "td"];          // always shown; the rest sit behind "More"
+  const COMBO = { pra: [C.pts, C.reb, C.ast], pr: [C.pts, C.reb], pa: [C.pts, C.ast], ra: [C.reb, C.ast], sb: [C.stl, C.blk] };
+  const SAVEABLE = new Set(["pts", "reb", "ast", "fg3m", "pra"]);
+  let moreOpen = false;
   const YESNO = { dd: 1.5, td: 2.5 };   // value = stats in double figures; DD = 2+, TD = 3+
   let market = "pts";
   const tens = g => [C.pts, C.reb, C.ast, C.stl, C.blk].filter(i => (g[i] || 0) >= 10).length;
-  const vals = m => P.log.map(g => m in YESNO ? tens(g) : m === "pra" ? g[C.pts] + g[C.reb] + g[C.ast] : g[C[m]]);
+  const valsAll = m => P.log.map(g => m in YESNO ? tens(g) : COMBO[m] ? COMBO[m].reduce((s, i) => s + (g[i] || 0), 0) : (g[C[m]] || 0));
+  /* ---- filters: home/away, vs tonight's opponent, back-to-back / rested, 30+ minutes ---- */
+  const F = { loc: "", opp: false, rest: "", m30: false };
+  const nextOpp = (P.vs || "").split(" ").pop();
+  const dayGap = i => { const a = P.log[i], b = P.log[i + 1]; return b ? Math.round((new Date(a[C.date]) - new Date(b[C.date])) / 864e5) : 9; };
+  const keep = () => P.log.map((g, i) =>
+    (!F.loc || (F.loc === "home") === !!g[C.home]) &&
+    (!F.opp || g[C.opp] === nextOpp) &&
+    (!F.rest || (F.rest === "b2b" ? dayGap(i) === 1 : dayGap(i) >= 2)) &&
+    (!F.m30 || g[C.min] >= 30));
+  const vals = m => { const k = keep(); return valsAll(m).filter((_, i) => k[i]); };
+  const logF = () => { const k = keep(); return P.log.filter((_, i) => k[i]); };
+  const anyF = () => F.loc || F.opp || F.rest || F.m30;
   const defLine = m => { if (m in YESNO) return YESNO[m]; const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
   let side = "o";   /* "o" = over, "u" = under (not for double/triple-doubles) */
   const under = () => side === "u" && !(market in YESNO);
@@ -381,15 +398,18 @@
   }
 
   function chips() {
-    $("pchips").innerHTML = Object.entries(MARKETS).map(([k, v]) => `<button class="${k === market ? "on" : ""}" data-k="${k}">${v}</button>`).join("");
+    const show = Object.keys(MARKETS).filter(k => moreOpen || MAIN.includes(k) || k === market);
+    $("pchips").innerHTML = show.map(k => `<button class="${k === market ? "on" : ""}" data-k="${k}">${MARKETS[k]}</button>`).join("") +
+      `<button class="more" data-more="1">${moreOpen ? "Less ▴" : "More ▾"}</button>`;
   }
   $("pchips").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.more) { moreOpen = !moreOpen; chips(); return; }
     market = b.dataset.k; lineEl.value = defLine(market); chips(); render();
   });
 
   function matrix() {
-    $("matrix").innerHTML = Object.entries(MARKETS).map(([k, v]) => {
+    $("matrix").innerHTML = Object.entries(MARKETS).filter(([k]) => MAIN.includes(k) || k === market).map(([k, v]) => {
       const l = defLine(k), x = vals(k);
       const cells = [5, 10, 20, 0].map(n => { const hn = hits(x, l, n); return `<td class="c"><span class="rate ${cls(hn)}">${hn[0]}/${hn[1]}</span></td>`; }).join("");
       return `<tr data-k="${k}" class="${k === market ? "on" : ""}"><td><b>${v}</b></td><td class="mono c">${k in YESNO ? "YES" : "o" + l}</td>${cells}</tr>`;
@@ -405,8 +425,10 @@
     document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
     $("cnote").textContent = market in YESNO
       ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}. Tap a bar for the box score.`
-      : `Last ${nChart()} games, oldest on the left, with minutes played under each. Green = ${under() ? "stayed under" : "cleared"} the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
-    const line = parseFloat(lineEl.value) || 0, v = vals(market);
+      : `Last ${nChart()} ${anyF() ? "matching " : ""}games, oldest on the left, with minutes played under each. Green = ${under() ? "stayed under" : "cleared"} the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
+    const line = parseFloat(lineEl.value) || 0, v = vals(market), vAll = valsAll(market), LG = logF();
+    paintFilters(LG.length);
+    matrix();
     const est = market in YESNO ? null : estimate(market, line), estEl = $("est");
     if (estEl) {
       estEl.hidden = !est;
@@ -433,7 +455,7 @@
     const wo = $("wo");
     if (wo) {
       const rows = (P.wo || []).map(w => {
-        const ds = new Set(w.d), sub = v.filter((_, i) => ds.has(P.log[i][C.date]));
+        const ds = new Set(w.d), sub = vAll.filter((_, i) => ds.has(P.log[i][C.date]));
         if (!sub.length) return `<div class="wo-r"><span>Without <b>${esc(w.n)}</b></span><small class="muted">No games without him this season</small></div>`;
         const hn = hits(sub, line, 0), avg = (sub.reduce((x, y) => x + y, 0) / sub.length).toFixed(1);
         const what = market in YESNO ? MARKETS[market].toLowerCase() : `avg ${avg}`;
@@ -442,7 +464,7 @@
       wo.hidden = !rows.length;
       wo.innerHTML = rows.length ? `<div class="wo-h">This season without a teammate who is out tonight</div>${rows.join("")}` : "";
     }
-    const N = nChart(), games = P.log.slice(0, N).reverse(), gv = v.slice(0, N).reverse();
+    const N = nChart(), games = LG.slice(0, N).reverse(), gv = v.slice(0, N).reverse();
     const played = P.log.filter(g => g[C.min] > 0), avgMin = played.reduce((x, g) => x + g[C.min], 0) / (played.length || 1);
     const max = Math.max(line * 1.25, ...gv, 1);
     const root = document.body.dataset.root || "../../";
@@ -466,10 +488,27 @@
     lm.style.bottom = (base + (line / max) * h) + "px";
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
     const sv = $("saveln");
-    if (sv) sv.hidden = market in YESNO || !P.gd;
+    if (sv) sv.hidden = !SAVEABLE.has(market) || !P.gd;
     window.slProp = { slug: P.slug, m: market, l: line, s: under() ? "u" : "o", gd: P.gd, name: P.name, label: MARKETS[market] };
     window.dispatchEvent(new Event("sl-prop"));
   }
+  function paintFilters(n) {
+    const el = $("filt"); if (!el) return;
+    const chip = (key, val, label) => `<button type="button" class="${F[key] === val ? "on" : ""}" data-f="${key}" data-v="${val}">${label}</button>`;
+    const on = [F.loc && (F.loc === "home" ? "home" : "away"), F.opp && "vs " + nextOpp, F.rest && (F.rest === "b2b" ? "back-to-backs" : "2+ days rest"), F.m30 && "30+ min"].filter(Boolean);
+    el.innerHTML = `<div class="filt-c">${chip("loc", "home", "Home")}${chip("loc", "away", "Away")}${nextOpp ? chip("opp", true, "vs " + esc(nextOpp)) : ""}${chip("rest", "b2b", "Back-to-back")}${chip("rest", "rest", "Rested")}${chip("m30", true, "30+ min")}</div>` +
+      (anyF() ? `<div class="filt-n">Only ${on.join(" · ")}: <b>${n} game${n === 1 ? "" : "s"}</b> <button type="button" data-clear="1">Clear</button></div>` : "");
+  }
+  const filtEl = $("filt");
+  if (filtEl) filtEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.clear) { F.loc = ""; F.opp = false; F.rest = ""; F.m30 = false; }
+    else {
+      const k = b.dataset.f, val = b.dataset.v === "true" ? true : b.dataset.v;
+      F[k] = F[k] === val ? (typeof val === "boolean" ? false : "") : val;
+    }
+    render();
+  });
   lineEl.addEventListener("input", render);
   let lastN = nChart();
   addEventListener("resize", () => { if (nChart() !== lastN) { lastN = nChart(); render(); } });
@@ -498,7 +537,7 @@
   }, true));
   const shareBtn = $("share");
   if (shareBtn) shareBtn.onclick = async () => {
-    const line = parseFloat(lineEl.value) || 0, hn = hits(vals(market), market in YESNO ? YESNO[market] : line, 10);
+    const line = parseFloat(lineEl.value) || 0, hn = hits(valsAll(market), market in YESNO ? YESNO[market] : line, 10);
     const what = market in YESNO ? MARKETS[market].toLowerCase() : under() ? `under ${line} ${MARKETS[market].toLowerCase()}` : `${Math.floor(line) + 1}+ ${MARKETS[market].toLowerCase()}`;
     const text = `${P.name}, ${what}: ${hn[0]} of his last ${hn[1]} games`;
     const url = propUrl();

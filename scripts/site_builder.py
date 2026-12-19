@@ -550,7 +550,8 @@ def player_page(pl, model):
   <div class="box">
     <div class="controls">
       <div class="seg" id="pchips"></div>
-      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>{'<button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>' if accounts_cfg().get("enabled") else ''}
+      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+      <div class="filt" id="filt"></div>{'<button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>' if accounts_cfg().get("enabled") else ''}
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
