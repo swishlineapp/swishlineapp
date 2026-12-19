@@ -106,7 +106,8 @@
   <div class="box">
     <div class="controls">
       <div class="seg" id="pchips"></div>
-      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div><button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>
+      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+      <div class="filt" id="filt"></div><button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
@@ -167,7 +168,7 @@
         <td class="c">1</td><td class="c"><b>0</b></td><td class="c">0</td>
         <td class="c">0</td><td class="c">0</td><td class="c">0</td></tr></tbody></table></div>
 </section>
-<script id="pdata" type="application/json">{"use":[13.7,7.7],"est":{"pts":[0.867,2.901],"reb":[0.292,0.451],"ast":[0.438,0.542],"fg3m":[0.074,0.091],"pra":[1.595,5.148]},"cal":[0.9,-0.09],"wo":[],"mu":{"opp":"NYK","pos":"guards","n":30,"s":{"pts":[50.9,28],"reb":[14.7,20],"ast":[14.5,21],"fg3m":[7.6,18]},"pace":[97.4,29,30,100.1,99.6]},"vs":"vs NYK","gd":"2026-12-18","slug":"tre-mann","name":"Tre Mann","log":[["2026-12-14","BOS",0,3,0,1,1,0,0,0,"2026-12-14-was-at-bos"],["2026-12-03","MIA",0,2,0,0,0,0,0,0,"2026-12-03-was-at-mia"],["2026-11-30","CHA",0,0,0,0,0,0,0,0,"2026-11-30-was-at-cha"],["2026-11-28","ORL",1,9,2,2,0,0,1,0,"2026-11-28-orl-at-was"],["2026-11-24","BOS",1,1,0,0,1,0,0,0,"2026-11-24-bos-at-was"],["2026-11-22","ORL",1,3,0,0,0,0,0,0,"2026-11-22-orl-at-was"],["2026-11-16","MEM",1,2,2,0,1,0,1,0,"2026-11-16-mem-at-was"],["2026-11-15","HOU",1,11,4,1,1,1,0,0,"2026-11-15-hou-at-was"],["2026-11-09","DET",0,2,0,0,0,0,0,0,"2026-11-09-was-at-det"],["2026-11-07","OKC",0,18,2,0,2,0,2,2,"2026-11-07-was-at-okc"],["2026-11-04","ATL",1,3,2,0,0,0,1,0,"2026-11-04-atl-at-was"],["2026-10-30","CHA",1,1,0,0,0,0,0,0,"2026-10-30-cha-at-was"],["2026-10-23","TOR",1,1,0,0,0,0,0,0,"2026-10-23-tor-at-was"]]}</script>
+<script id="pdata" type="application/json">{"use":[13.7,7.7],"est":{"pts":[2.074,6.943],"reb":[0.7,1.08],"ast":[1.047,1.298],"fg3m":[0.177,0.217],"pra":[3.817,12.319],"out":["Anthony Davis"]},"cal":[0.9,-0.09],"wo":[{"n":"Anthony Davis","d":["2026-11-07","2026-11-28"],"u":14.5}],"mu":{"opp":"NYK","pos":"guards","n":30,"s":{"pts":[50.9,28],"reb":[14.7,20],"ast":[14.5,21],"fg3m":[7.6,18]},"pace":[97.4,29,30,100.1,99.6]},"vs":"vs NYK","gd":"2026-12-18","slug":"tre-mann","name":"Tre Mann","log":[["2026-12-14","BOS",0,3,0,1,1,0,0,0,"2026-12-14-was-at-bos"],["2026-12-03","MIA",0,2,0,0,0,0,0,0,"2026-12-03-was-at-mia"],["2026-11-30","CHA",0,0,0,0,0,0,0,0,"2026-11-30-was-at-cha"],["2026-11-28","ORL",1,9,2,2,0,0,1,0,"2026-11-28-orl-at-was"],["2026-11-24","BOS",1,1,0,0,1,0,0,0,"2026-11-24-bos-at-was"],["2026-11-22","ORL",1,3,0,0,0,0,0,0,"2026-11-22-orl-at-was"],["2026-11-16","MEM",1,2,2,0,1,0,1,0,"2026-11-16-mem-at-was"],["2026-11-15","HOU",1,11,4,1,1,1,0,0,"2026-11-15-hou-at-was"],["2026-11-09","DET",0,2,0,0,0,0,0,0,"2026-11-09-was-at-det"],["2026-11-07","OKC",0,18,2,0,2,0,2,2,"2026-11-07-was-at-okc"],["2026-11-04","ATL",1,3,2,0,0,0,1,0,"2026-11-04-atl-at-was"],["2026-10-30","CHA",1,1,0,0,0,0,0,0,"2026-10-30-cha-at-was"],["2026-10-23","TOR",1,1,0,0,0,0,0,0,"2026-10-23-tor-at-was"]]}</script>
 
 </main>
 <footer class="foot">

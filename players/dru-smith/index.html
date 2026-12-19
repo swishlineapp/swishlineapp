@@ -106,7 +106,8 @@
   <div class="box">
     <div class="controls">
       <div class="seg" id="pchips"></div>
-      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div><button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>
+      <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
+      <div class="filt" id="filt"></div><button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
@@ -165,7 +166,7 @@
         <td class="c">6</td><td class="c"><b>3</b></td><td class="c">0</td>
         <td class="c">1</td><td class="c">1</td><td class="c">4</td></tr></tbody></table></div>
 </section>
-<script id="pdata" type="application/json">{"use":[13.1,12.1],"est":{"pts":[2.994,10.35],"reb":[1.752,2.759],"ast":[2.34,3.27],"fg3m":[0.495,0.635],"pra":[7.099,25.022],"out":["Andrew Wiggins"]},"cal":[0.9,-0.09],"wo":[{"n":"Andrew Wiggins","d":[],"u":null}],"mu":{"opp":"LAC","pos":"guards","n":30,"s":{"pts":[59.0,4],"reb":[16.4,5],"ast":[15.3,14],"fg3m":[7.8,14]},"pace":[99.9,17,30,100.1,102.6]},"vs":"vs LAC","gd":"2026-12-18","slug":"dru-smith","name":"Dru Smith","log":[["2026-12-16","MEM",0,10,0,1,4,0,0,0,"2026-12-16-mia-at-mem"],["2026-12-14","CHI",0,13,3,2,0,1,0,0,"2026-12-14-mia-at-chi"],["2026-12-12","NYK",1,10,0,1,0,0,0,0,"2026-12-12-nyk-at-mia"],["2026-12-10","CLE",1,23,6,4,6,0,5,1,"2026-12-10-cle-at-mia"],["2026-12-07","IND",0,3,0,0,0,0,0,0,"2026-12-07-mia-at-ind"],["2026-11-13","CLE",1,6,0,0,1,0,0,0,"2026-11-13-cle-at-mia"],["2026-11-05","GSW",0,1,0,0,0,0,0,0,"2026-11-05-mia-at-gsw"],["2026-11-02","LAL",0,11,3,3,2,0,2,0,"2026-11-02-mia-at-lal"],["2026-10-30","IND",1,4,0,0,1,0,0,0,"2026-10-30-ind-at-mia"],["2026-10-28","ATL",0,14,3,1,3,0,0,0,"2026-10-28-mia-at-atl"],["2026-10-26","DAL",1,15,6,2,1,2,1,0,"2026-10-26-dal-at-mia"],["2026-10-23","DET",1,6,3,0,1,1,0,0,"2026-10-23-det-at-mia"]]}</script>
+<script id="pdata" type="application/json">{"use":[13.1,12.1],"est":{"pts":[4.019,13.892],"reb":[2.352,3.704],"ast":[3.141,4.389],"fg3m":[0.664,0.852],"pra":[9.529,33.586],"out":["Andrew Wiggins","Davion Mitchell"]},"cal":[0.9,-0.09],"wo":[{"n":"Andrew Wiggins","d":[],"u":null},{"n":"Davion Mitchell","d":[],"u":null}],"mu":{"opp":"LAC","pos":"guards","n":30,"s":{"pts":[59.0,4],"reb":[16.4,5],"ast":[15.3,14],"fg3m":[7.8,14]},"pace":[99.9,17,30,100.1,102.6]},"vs":"vs LAC","gd":"2026-12-18","slug":"dru-smith","name":"Dru Smith","log":[["2026-12-16","MEM",0,10,0,1,4,0,0,0,"2026-12-16-mia-at-mem"],["2026-12-14","CHI",0,13,3,2,0,1,0,0,"2026-12-14-mia-at-chi"],["2026-12-12","NYK",1,10,0,1,0,0,0,0,"2026-12-12-nyk-at-mia"],["2026-12-10","CLE",1,23,6,4,6,0,5,1,"2026-12-10-cle-at-mia"],["2026-12-07","IND",0,3,0,0,0,0,0,0,"2026-12-07-mia-at-ind"],["2026-11-13","CLE",1,6,0,0,1,0,0,0,"2026-11-13-cle-at-mia"],["2026-11-05","GSW",0,1,0,0,0,0,0,0,"2026-11-05-mia-at-gsw"],["2026-11-02","LAL",0,11,3,3,2,0,2,0,"2026-11-02-mia-at-lal"],["2026-10-30","IND",1,4,0,0,1,0,0,0,"2026-10-30-ind-at-mia"],["2026-10-28","ATL",0,14,3,1,3,0,0,0,"2026-10-28-mia-at-atl"],["2026-10-26","DAL",1,15,6,2,1,2,1,0,"2026-10-26-dal-at-mia"],["2026-10-23","DET",1,6,3,0,1,1,0,0,"2026-10-23-det-at-mia"]]}</script>
 
 </main>
 <footer class="foot">
