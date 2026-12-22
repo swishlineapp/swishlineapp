@@ -751,3 +751,11 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .filt-c button{flex:0 0 auto}
 .filt-c::before{content:"Filter";flex:0 0 auto;align-self:center;font:700 12px/1 inherit;font-family:inherit;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
 .filt{contain:inline-size;width:100%;max-width:100%}
+
+.foot-coffee{grid-column:1/-1;margin:0;font-size:14px;max-width:none!important}
+.foot-coffee a{color:#8B66FF;font-weight:600}
+.foot-coffee a:hover{color:#fff}
+.coffee-btn{display:inline-block;text-decoration:none!important;background:#6D3BFF;color:#fff!important;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.coffee-btn:hover{background:#5A2BE8}
+.acc-coffee{font-size:14px;color:var(--muted,#6b6b7b);margin:14px 0 0}
+.acc-coffee a{color:#6D3BFF;font-weight:600}

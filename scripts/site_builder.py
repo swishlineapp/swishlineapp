@@ -296,6 +296,7 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
       <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <p class="foot-coffee">swishline is free. <a href="https://buymeacoffee.com/swishlineapp" target="_blank" rel="noopener">☕ Help keep it that way</a></p>
   </div>
 </footer>
 <script src="{root}assets/app.js"></script>
@@ -1265,6 +1266,7 @@ def account_page(model, cfg):
     </div>
     <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
     <div class="acc-start" id="acc-start" data-pop="{pop}" hidden></div>
+    <p class="acc-coffee">Enjoying swishline? <a href="https://buymeacoffee.com/swishlineapp" target="_blank" rel="noopener">Help keep it free ☕</a></p>
     <div class="acc-board" id="acc-board" hidden></div>
     <div class="acc-follows" id="acc-follows" hidden></div>
     <div class="acc-age-ask" id="acc-age-ask" hidden>
@@ -1330,6 +1332,9 @@ ABOUT = """
 <p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
+<h2 id="support">Help swishline stay free</h2>
+<p>swishline has no ads and no paywall. The only cost is the live NBA data that updates every player after every game. If it's useful to you, you can buy us a coffee.</p>
+<p><a class="coffee-btn" href="https://buymeacoffee.com/swishlineapp" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
 <h2>Contact</h2>
 <p>Questions, corrections or ideas: <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a> or <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">@swishlineapp</a> on X.</p>
 """
