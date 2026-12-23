@@ -343,29 +343,30 @@
   if (!pdata) return;
   const P = JSON.parse(pdata.textContent);
   const nChart = () => (window.innerWidth < 360 ? 8 : window.innerWidth < 560 ? 10 : 20);
-  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9, slug: 10 };
-  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE",
-                    pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", stl: "STEALS", blk: "BLOCKS", sb: "STL+BLK" };
-  const MAIN = ["pts", "reb", "ast", "fg3m", "pra", "dd", "td"];          // always shown; the rest sit behind "More"
+  const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9, slug: 10, tov: 11, win: 12 };
+  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", stl: "STEALS", blk: "BLOCKS",
+                    dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE", pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", sb: "STL+BLK", tov: "TURNOVERS" };
+  const MAIN = ["pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "dd", "td"];   // always shown; the rest sit behind "More"
   const COMBO = { pra: [C.pts, C.reb, C.ast], pr: [C.pts, C.reb], pa: [C.pts, C.ast], ra: [C.reb, C.ast], sb: [C.stl, C.blk] };
-  const SAVEABLE = new Set(["pts", "reb", "ast", "fg3m", "pra"]);
+  const SAVEABLE = new Set(["pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "sb", "pr", "pa", "ra", "tov"]);
   let moreOpen = false;
   const YESNO = { dd: 1.5, td: 2.5 };   // value = stats in double figures; DD = 2+, TD = 3+
   let market = "pts";
   const tens = g => [C.pts, C.reb, C.ast, C.stl, C.blk].filter(i => (g[i] || 0) >= 10).length;
   const valsAll = m => P.log.map(g => m in YESNO ? tens(g) : COMBO[m] ? COMBO[m].reduce((s, i) => s + (g[i] || 0), 0) : (g[C[m]] || 0));
-  /* ---- filters: home/away, vs tonight's opponent, back-to-back / rested, 30+ minutes ---- */
-  const F = { loc: "", opp: false, rest: "", m30: false };
+  /* ---- filters: home/away, opponent, won/lost, back-to-back / rested, minutes played ---- */
+  const F = { loc: "", opp: "", res: "", rest: "", min: 0 };
   const nextOpp = (P.vs || "").split(" ").pop();
   const dayGap = i => { const a = P.log[i], b = P.log[i + 1]; return b ? Math.round((new Date(a[C.date]) - new Date(b[C.date])) / 864e5) : 9; };
   const keep = () => P.log.map((g, i) =>
     (!F.loc || (F.loc === "home") === !!g[C.home]) &&
-    (!F.opp || g[C.opp] === nextOpp) &&
+    (!F.opp || g[C.opp] === F.opp) &&
+    (!F.res || (F.res === "w" ? g[C.win] === 1 : g[C.win] === 0)) &&
     (!F.rest || (F.rest === "b2b" ? dayGap(i) === 1 : dayGap(i) >= 2)) &&
-    (!F.m30 || g[C.min] >= 30));
+    (!F.min || g[C.min] >= F.min));
   const vals = m => { const k = keep(); return valsAll(m).filter((_, i) => k[i]); };
   const logF = () => { const k = keep(); return P.log.filter((_, i) => k[i]); };
-  const anyF = () => F.loc || F.opp || F.rest || F.m30;
+  const anyF = () => !!(F.loc || F.opp || F.res || F.rest || F.min);
   const defLine = m => { if (m in YESNO) return YESNO[m]; const v = vals(m).slice(0, 10); const a = v.reduce((x, y) => x + y, 0) / Math.max(v.length, 1); return Math.max(0.5, Math.floor(a) + 0.5); };
   let side = "o";   /* "o" = over, "u" = under (not for double/triple-doubles) */
   const under = () => side === "u" && !(market in YESNO);
@@ -498,20 +499,34 @@
   function paintFilters(n) {
     const el = $("filt"); if (!el) return;
     const chip = (key, val, label) => `<button type="button" class="${F[key] === val ? "on" : ""}" data-f="${key}" data-v="${val}">${label}</button>`;
-    const on = [F.loc && (F.loc === "home" ? "home" : "away"), F.opp && "vs " + nextOpp, F.rest && (F.rest === "b2b" ? "back-to-backs" : "2+ days rest"), F.m30 && "30+ min"].filter(Boolean);
-    el.innerHTML = `<div class="filt-c">${chip("loc", "home", "Home")}${chip("loc", "away", "Away")}${nextOpp ? chip("opp", true, "vs " + esc(nextOpp)) : ""}${chip("rest", "b2b", "Back-to-back")}${chip("rest", "rest", "Rested")}${chip("m30", true, "30+ min")}</div>` +
-      (anyF() ? `<div class="filt-n">Only ${on.join(" · ")}: <b>${n} game${n === 1 ? "" : "s"}</b> <button type="button" data-clear="1">Clear</button></div>` : "");
+    const opps = [...new Set(P.log.map(g => g[C.opp]))].sort();
+    const hasRes = P.log.some(g => g[C.win] === 0 || g[C.win] === 1);
+    const oppSel = `<label class="filt-s${F.opp ? " on" : ""}"><span>Opponent</span><select data-sel="opp" aria-label="Opponent">` +
+      `<option value="">Any</option>${nextOpp && opps.includes(nextOpp) ? `<option value="${esc(nextOpp)}"${F.opp === nextOpp ? " selected" : ""}>${esc(nextOpp)} (next)</option>` : ""}` +
+      opps.filter(o => o !== nextOpp).map(o => `<option value="${esc(o)}"${F.opp === o ? " selected" : ""}>${esc(o)}</option>`).join("") + `</select></label>`;
+    const minSel = `<label class="filt-s${F.min ? " on" : ""}"><span>Minutes</span><select data-sel="min" aria-label="Minutes played">` +
+      [0, 20, 25, 30, 35].map(m => `<option value="${m}"${F.min === m ? " selected" : ""}>${m ? m + "+" : "Any"}</option>`).join("") + `</select></label>`;
+    const on = [F.loc && (F.loc === "home" ? "home" : "away"), F.opp && "vs " + F.opp, F.res && (F.res === "w" ? "wins" : "losses"),
+                F.rest && (F.rest === "b2b" ? "back-to-backs" : "2+ days rest"), F.min && F.min + "+ min"].filter(Boolean);
+    el.innerHTML = `<div class="filt-c">${chip("loc", "home", "Home")}${chip("loc", "away", "Away")}${oppSel}${minSel}` +
+      `${hasRes ? chip("res", "w", "Won") + chip("res", "l", "Lost") : ""}${chip("rest", "b2b", "Back-to-back")}${chip("rest", "rest", "Rested")}</div>` +
+      (anyF() ? `<div class="filt-n">Only ${on.map(esc).join(" · ")}: <b>${n} game${n === 1 ? "" : "s"}</b> <button type="button" data-clear="1">Clear</button></div>` : "");
   }
   const filtEl = $("filt");
-  if (filtEl) filtEl.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.clear) { F.loc = ""; F.opp = false; F.rest = ""; F.m30 = false; }
-    else {
-      const k = b.dataset.f, val = b.dataset.v === "true" ? true : b.dataset.v;
-      F[k] = F[k] === val ? (typeof val === "boolean" ? false : "") : val;
-    }
-    render();
-  });
+  if (filtEl) {
+    filtEl.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.clear) { F.loc = ""; F.opp = ""; F.res = ""; F.rest = ""; F.min = 0; }
+      else { const k = b.dataset.f, val = b.dataset.v; F[k] = F[k] === val ? "" : val; }
+      render();
+    });
+    filtEl.addEventListener("change", e => {
+      const sel = e.target.closest("select"); if (!sel) return;
+      if (sel.dataset.sel === "opp") F.opp = sel.value;
+      if (sel.dataset.sel === "min") F.min = parseInt(sel.value, 10) || 0;
+      render();
+    });
+  }
   lineEl.addEventListener("input", render);
   let lastN = nChart();
   addEventListener("resize", () => { if (nChart() !== lastN) { lastN = nChart(); render(); } });

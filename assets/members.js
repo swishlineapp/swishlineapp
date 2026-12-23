@@ -104,9 +104,10 @@
     };
 
     /* ---- saved lines: player-page button, board on the homepage and account page ---- */
-    const COL = { pts: [4], reb: [5], ast: [6], fg3m: [7], pra: [4, 5, 6] };
-    const LABEL = { pts: "PTS", reb: "REB", ast: "AST", fg3m: "3PM", pra: "PRA" };
-    const statOf = (row, m) => COL[m].reduce((s, i) => s + row[i], 0);
+    // columns in data/p/<slug>.json log rows: 4 pts, 5 reb, 6 ast, 7 3pm, 8 stl, 9 blk, 10 tov
+    const COL = { pts: [4], reb: [5], ast: [6], fg3m: [7], pra: [4, 5, 6], stl: [8], blk: [9], sb: [8, 9], pr: [4, 5], pa: [4, 6], ra: [5, 6], tov: [10] };
+    const LABEL = { pts: "PTS", reb: "REB", ast: "AST", fg3m: "3PM", pra: "PRA", stl: "STL", blk: "BLK", sb: "STL+BLK", pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", tov: "TOV" };
+    const statOf = (row, m) => (COL[m] || []).reduce((s, i) => s + (row[i] || 0), 0);
     const clears = (v, line, side) => side === "u" ? v < line : v > line;
     const usToday = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     const dayBefore = d => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); };

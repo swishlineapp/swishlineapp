@@ -784,3 +784,12 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
   .bio div{flex:none;padding:5px 11px;font-size:13px}
   .bio dt{font-size:11.5px}
 }
+
+/* filter dropdowns (opponent, minutes) styled like the chips */
+.filt-s{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;height:27px;padding:0 2px 0 11px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:600 13px/1 inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.filt-s span{white-space:nowrap}
+.filt-s select{appearance:none;-webkit-appearance:none;border:0;background-color:transparent;font:700 13px/1 inherit;font-family:inherit;color:var(--ink);padding:0 20px 0 2px;height:25px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 10px) 52%,calc(100% - 6px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+.filt-s select:focus-visible{outline:2px solid var(--violet);outline-offset:2px;border-radius:6px}
+.filt-s.on{border-color:var(--violet);background:var(--violet)}
+.filt-s.on span,.filt-s.on select{color:#fff}
+.filt-s select option{color:#0e0e14;background:#fff}

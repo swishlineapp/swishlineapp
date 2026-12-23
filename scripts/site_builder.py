@@ -548,7 +548,7 @@ def player_page(pl, model):
     data = {"use": [usage_of(_played, model), usage_of(_played[:5], model)],
             "est": _ei, "cal": [EST["cal_a"], EST["cal_b"]], "wo": without_splits(pl, model), "mu": matchup_info(pl, model),
             "vs": (("vs " if _nx["home"] else "@ ") + _nx["opp"]) if _nx else "", "gd": _nx["slug"][:10] if _nx else "",
-            "slug": model["links"][pl["id"]], "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], "")] for e in log]}
+            "slug": model["links"][pl["id"]], "name": pl["name"], "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), model["_gslug"].get(e["gid"], ""), e.get("tov", 0), won(model, e)] for e in log]}
     def _ord(n):
         return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
     _bits = []
@@ -782,6 +782,16 @@ def matchup_info(pl, model):
     return {"opp": nxt["opp"], "pos": POS_NAMES[b].lower(), "n": n,
             "s": {k: [d[b][k], d[b].get(k + "_rank")] for k, _ in DEF_STATS},
             "pace": ([op[0], op[1], pu["n"], pu["league"], mine[0] if mine else None] if op else None)}
+
+
+def won(model, e):
+    """1 if the player's team won that game, 0 if it lost, -1 if the score isn't known."""
+    if "_res" not in model:
+        model["_res"] = {x["gid"]: (x["home_pts"], x["away_pts"]) for x in model.get("results", []) if x.get("gid") is not None}
+    r = model["_res"].get(e.get("gid"))
+    if not r or r[0] == r[1]:
+        return -1
+    return 1 if (r[0] > r[1]) == bool(e["home"]) else 0
 
 
 def est_inputs(pl, model):
@@ -1505,7 +1515,7 @@ def write_site(model, root: Path):
             "inj": (pl.get("inj") or {}).get("status") or "",
             "nx": {"opp": nxt["opp"], "home": nxt["home"], "time": nxt["time"], "slug": nxt["slug"]} if nxt else None,
             "est": est_inputs(pl, model), "cal": [EST["cal_a"], EST["cal_b"]],
-            "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"]] for e in pl["log"]],
+            "log": [[e["d"], e["opp"], 1 if e["home"] else 0, e["min"], e["pts"], e["reb"], e["ast"], e["fg3m"], e.get("stl", 0), e.get("blk", 0), e.get("tov", 0)] for e in pl["log"]],
         }, separators=(",", ":")))
     w(root / "compare" / "index.html", compare_page(model))
     try:  # daily ready-to-post graphic; skipped quietly if Pillow isn't installed
