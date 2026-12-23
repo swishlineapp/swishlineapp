@@ -59,7 +59,7 @@ jobs:
           if not urls:
               print("nothing changed"); raise SystemExit(0)
           body = json.dumps({"host": "www.swishline.app", "key": KEY, "keyLocation": f"https://www.swishline.app/{KEY}.txt", "urlList": urls[:10000]}).encode()
-          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          req = urllib.request.Request("https://www.bing.com/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
           try:
               with urllib.request.urlopen(req, timeout=30) as r:
                   print("IndexNow:", r.status, len(urls), "URLs")
