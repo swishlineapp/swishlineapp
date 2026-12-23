@@ -45,3 +45,24 @@ jobs:
           fi
           git commit -m "Update NBA data $(date -u +'%Y-%m-%d %H:%M') UTC"
           git push
+
+      - name: Tell Bing and other search engines which pages changed (IndexNow)
+        # once a day, after last night's games (and when run by hand); never fails the build
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '7 9 * * *' }}
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, urllib.request
+          KEY = "69d710e3611883f7777ea1c69b667191"
+          files = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+          urls = ["https://www.swishline.app/" + f[:-len("index.html")] for f in files if f.endswith("index.html") and not f.startswith(("account/", "api/"))]
+          if not urls:
+              print("nothing changed"); raise SystemExit(0)
+          body = json.dumps({"host": "www.swishline.app", "key": KEY, "keyLocation": f"https://www.swishline.app/{KEY}.txt", "urlList": urls[:10000]}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("IndexNow:", r.status, len(urls), "URLs")
+          except Exception as e:
+              print("IndexNow failed (ignored):", e)
+          PY

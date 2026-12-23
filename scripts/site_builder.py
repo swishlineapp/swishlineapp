@@ -260,7 +260,7 @@ def ticker(model, depth):
     return f"""<div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span>{chips or '<span class="muted small tk-none">No games tonight</span>'}{finals}</div></div></div>"""
 
 
-def page(title, body, description, model, depth=0, active="", root=None, canonical=None, head_extra=""):
+def page(title, body, description, model, depth=0, active="", root=None, canonical=None, head_extra="", og_image=None):
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
@@ -286,7 +286,9 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
 <meta property="og:site_name" content="swishline">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(description)}">
-<meta property="og:image" content="https://www.swishline.app/assets/brand/og-image.png">
+<meta property="og:image" content="{E(og_image or "https://www.swishline.app/assets/brand/og-image.png")}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@swishlineapp">
 </head>
@@ -620,7 +622,8 @@ def player_page(pl, model):
                                    **({"jobTitle": "Basketball player"}),
                                    **({"affiliation": {"@type": "SportsTeam", "name": (model.get("team_info", {}).get(team) or {}).get("name", team)}} if team else {})}})
     return page(f"{pl['name']} Stats: Game Log, Last 10 Games & Hit Rates · swishline", body, desc, model, 2,
-                canonical=f"players/{slug}/", head_extra=f'<script type="application/ld+json">{ld}</script>')
+                canonical=f"players/{slug}/", head_extra=f'<script type="application/ld+json">{ld}</script>',
+                og_image=f"https://www.swishline.app/api/og?p={slug}&v={model['updated'][:10]}")
 
 
 # ------------------------------------------------------- hit-chance estimate

@@ -1,0 +1,8 @@
+{
+  "name": "swishline",
+  "private": true,
+  "description": "swishline.app: static site plus small Vercel functions in api/",
+  "dependencies": {
+    "@vercel/og": "0.6.8"
+  }
+}
