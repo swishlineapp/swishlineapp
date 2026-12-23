@@ -48,7 +48,7 @@ def inj_pill(status, ret=""):
         return ""
     label = INJ_SHORT.get(st.lower(), st.upper())
     cls = "out" if label == "OUT" else "q"
-    extra = f" · back {E(ret)}" if ret and label == "OUT" else ""
+    extra = f" · back {E(short_day(ret))}" if ret and label == "OUT" else ""
     return f'<span class="inj {cls}" title="Injury report: {E(st)}">{E(label)}{extra}</span>'
 E = html.escape
 
@@ -191,8 +191,36 @@ def bio_html(bio):
     return '<dl class="bio">' + "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in facts) + "</dl>"
 
 
+def et_text(t, fmt="short"):
+    """'2026-12-24T03:00:00.000Z' -> 'Wed, Dec 23, 10:00 PM ET' (shown until the page script swaps in local time)."""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        d = datetime.fromisoformat(str(t).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+        return d.strftime("%-I:%M %p ET") if fmt == "time" else d.strftime("%a, %b %-d, %-I:%M %p ET")
+    except (ValueError, TypeError):
+        return str(t or "")
+
+
+def et_date(t):
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.fromisoformat(str(t).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date()
+    except (ValueError, TypeError):
+        return None
+
+
+def short_day(ret):
+    """'2026-12-26' -> 'Dec 26'; anything else unchanged."""
+    try:
+        return date.fromisoformat(str(ret)[:10]).strftime("%b %-d") if re.match(r"^\d{4}-\d{2}-\d{2}", str(ret)) else str(ret)
+    except ValueError:
+        return str(ret)
+
+
 def tip(t, fmt="short"):
-    return f'<time data-t="{E(t)}" data-fmt="{fmt}">{E(t)}</time>'
+    return f'<time datetime="{E(t)}" data-t="{E(t)}" data-fmt="{fmt}">{E(et_text(t, fmt))}</time>'
 
 
 def safe_json(obj):
@@ -487,7 +515,9 @@ def player_page(pl, model):
         _l10p = round(sum(e["pts"] for e in _l10) / len(_l10), 1)
         psum_html = (f'<p class="psum">{E(pl["name"])} is averaging <b>{avg("pts")}</b> points, <b>{avg("reb")}</b> rebounds and '
                      f'<b>{avg("ast")}</b> assists in {n} game{"s" if n != 1 else ""} this season'
-                     f'{f", and <b>{_l10p}</b> points over his last {len(_l10)}" if n >= 10 else ""}.</p>')
+                     f'{f", and <b>{_l10p}</b> points over his last {len(_l10)}" if n >= 10 else ""}.'
+                     + (f' His next game is {"at home against" if nxt["home"] else "away at"} the {E(model["team_names"].get(nxt["opp"], nxt["opp"]))} on {et_date(nxt["time"]).strftime("%A %-d %B")}.'
+                        if nxt and et_date(nxt.get("time")) else "") + '</p>')
     else:
         psum_html = ""
     links = model["links"]
@@ -1057,21 +1087,46 @@ def _final_page(x, model):
           <tbody>{body or '<tr><td colspan="9" class="muted">No box score available.</td></tr>'}</tbody></table></div></div>"""
 
     nice = E(nice_date(x["date"]))
+    an, hn = model['team_names'].get(x['away'], x['away']), model['team_names'].get(x['home'], x['home'])
+    rows_all = [(p, e) for p in model["players"].values() for e in p["log"] if e["gid"] == x["gid"]]
+    def leader(team, k):
+        r = [pe for pe in rows_all if (pe[1].get("home") == (team == x["home"]))]
+        return max(r, key=lambda pe: pe[1][k], default=None)
+    win_n, lose_n = (an, hn) if aw else (hn, an)
+    hi, lo = max(x["away_pts"], x["home_pts"]), min(x["away_pts"], x["home_pts"])
+    bits = []
+    for team, tn in ((x["away"], an), (x["home"], hn)):
+        t = leader(team, "pts")
+        if t:
+            bits.append(f'<a href="../../players/{links[t[0]["id"]]}/">{E(t[0]["name"])}</a> led the {E(tn.split(" ")[-1])} with {t[1]["pts"]} points')
+    reb, ast = max(rows_all, key=lambda pe: pe[1]["reb"], default=None), max(rows_all, key=lambda pe: pe[1]["ast"], default=None)
+    extra = ""
+    if reb and ast:
+        extra = (f' {E(reb[0]["name"])} had the most rebounds ({reb[1]["reb"]})'
+                 + (f' and assists ({ast[1]["ast"]})' if ast[0]["id"] == reb[0]["id"] else f', {E(ast[0]["name"])} the most assists ({ast[1]["ast"]})') + '.')
+    summary = (f'<p class="gsum">The {E(win_n)} beat the {E(lose_n)} {hi}–{lo} on {nice}.'
+               + (f' {"; ".join(bits)}.' if bits else "") + extra + '</p>') if rows_all else ""
     body = f"""
 <div class="crumbs"><a href="../../">Tonight</a> / {E(x['away'])} @ {E(x['home'])}, {nice}</div>
+<h1 class="gh1">{E(an)} vs {E(hn)} player stats</h1>
 <section class="mhead final">
   <div class="mteam" style="--tc:{color(x['away'])}">{badge(x['away'], 'xl')}<b>{team_a(model, x['away'], '../../')}</b><span class="score {'win' if aw else ''}">{x['away_pts']}</span></div>
   <div class="mmid"><span class="at">Final</span><span>{nice}</span></div>
   <div class="mteam" style="--tc:{color(x['home'])}">{badge(x['home'], 'xl')}<b>{team_a(model, x['home'], '../../')}</b><span class="score {'' if aw else 'win'}">{x['home_pts']}</span></div>
 </section>
+{summary}
 <section class="stack">{box(x['away'])}{box(x['home'])}</section>
 """
-    an, hn = model['team_names'].get(x['away'], x['away']), model['team_names'].get(x['home'], x['home'])
     title = f"{an} {x['away_pts']}, {hn} {x['home_pts']}"
+    ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{an} vs {hn}", "sport": "Basketball",
+          "startDate": x["date"], "eventStatus": "https://schema.org/EventScheduled",
+          "awayTeam": {"@type": "SportsTeam", "name": an}, "homeTeam": {"@type": "SportsTeam", "name": hn},
+          "url": f"https://www.swishline.app/games/{x['slug']}/"}
     sd = date.fromisoformat(x["date"]).strftime("%b %-d, %Y")
     return page(f"{an} vs {hn} Match Player Stats & Box Score ({sd}) · swishline", body,
                 f"{an} vs {hn} match player stats, {sd}. Final: {title}. Every player's points, rebounds, assists, threes and minutes.",
-                model, 2, canonical=f"games/{x['slug']}/")
+                model, 2, canonical=f"games/{x['slug']}/",
+                head_extra=f'<script type="application/ld+json">{safe_json(ld)}</script>')
 
 
 # --------------------------------------------------------------------- teams
@@ -1410,18 +1465,20 @@ def write_site(model, root: Path):
     w(root / "games" / "index.html", games_index(model))
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
-    w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is and where its data comes from.", ABOUT))
+    w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is: a free NBA stats site with every player's game logs, last 10 games, hit rates and streaks. Where the data comes from and how the estimate works.", ABOUT))
     acfg = accounts_cfg()
-    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How swishline handles data.", privacy_html(acfg)))
+    w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How swishline handles your data: no cookie tracking, privacy-friendly visitor counts, and what we store if you make a free account.", privacy_html(acfg)))
     if acfg.get("enabled"):
         w(root / "account" / "index.html", account_page(model, acfg))
-    w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "Responsible gambling and where to find help.", RESPONSIBLE))
+    w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "swishline is a stats site and takes no bets. If you do bet elsewhere, here is how to keep it safe and where to find help in Belgium and beyond.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"
     urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
+    lastmod = {f"games/{x['slug']}/": (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() for x in model["results"]
+               if x.get("date") and (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() < model["updated"][:10]}
     w(root / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"  <url><loc>{base}{u}</loc><lastmod>{model['updated'][:10]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+      "".join(f"  <url><loc>{base}{u}</loc><lastmod>{lastmod.get(u, model['updated'][:10])}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     w(root / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     for pid, pl in model["players"].items():
         w(root / "players" / model["links"][pid] / "index.html", player_page(pl, model))

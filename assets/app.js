@@ -299,7 +299,8 @@
     function pill(st, ret, long) {
       if (!st) return "";
       const label = SHORT[st.toLowerCase()] || st.toUpperCase();
-      const extra = long && ret && label === "OUT" ? " · back " + esc(ret) : "";
+      const day = /^\d{4}-\d{2}-\d{2}/.test(ret || "") ? new Date(ret.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : ret;
+      const extra = long && ret && label === "OUT" ? " · back " + esc(day) : "";
       return `<span class="inj ${label === "OUT" ? "out" : "q"}" title="Injury report: ${esc(st)}">${esc(label)}${extra}</span>`;
     }
     async function refresh() {

@@ -759,3 +759,8 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .coffee-btn:hover{background:#5A2BE8}
 .acc-coffee{font-size:14px;color:var(--muted,#6b6b7b);margin:14px 0 0}
 .acc-coffee a{color:#6D3BFF;font-weight:600}
+
+.gh1{font-size:22px;line-height:1.25;margin:6px 0 6px;letter-spacing:-.01em}
+.gsum{margin:16px 0 4px;color:var(--muted,#5b5a6b);font-size:15px;line-height:1.5;max-width:760px}
+.gsum a{color:inherit;font-weight:600}
+@media (max-width:640px){.gh1{font-size:19px}.gsum{font-size:14px}}
