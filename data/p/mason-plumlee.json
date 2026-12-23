@@ -1,1 +1,1 @@
-{"n":"Mason Plumlee","s":"mason-plumlee","t":"SAC","c":"#5A2D81","num":"45","pos":"F-C","inj":"","nx":null,"est":null,"cal":[0.9,-0.09],"log":[["2026-11-18","PHX",1,4,0,2,1,0],["2026-11-15","OKC",1,5,2,0,0,0]]}
+{"n":"Mason Plumlee","s":"mason-plumlee","t":"SAC","c":"#5A2D81","num":"45","pos":"F-C","inj":"","nx":{"opp":"DAL","home":true,"time":"2026-12-24T03:00:00.000Z","slug":"2026-12-23-dal-at-sac"},"est":null,"cal":[0.9,-0.09],"log":[["2026-11-18","PHX",1,4,0,2,1,0],["2026-11-15","OKC",1,5,2,0,0,0]]}
