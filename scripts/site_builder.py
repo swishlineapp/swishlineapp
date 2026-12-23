@@ -573,8 +573,8 @@ def player_page(pl, model):
     <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn" type="button" id="share">↗ Share</button><button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
   </div>
 </section>
-{bio_html(pl.get('bio'))}
 <div class="tiles">{tiles}</div>
+{bio_html(pl.get('bio'))}
 
 <section>
   {sec('Hit rates')}
