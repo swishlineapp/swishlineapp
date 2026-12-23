@@ -233,7 +233,9 @@
     const label = (g) => {
       if (g.state === "final") return "Final" + (g.period > 4 ? (g.period === 5 ? "/OT" : "/" + (g.period - 4) + "OT") : "");
       if (/half/i.test(g.status)) return "Half";
-      return qtr(g.period) + (g.clock ? " " + g.clock : "");
+      // balldontlie's clock often already starts with the quarter ("Q1 5:32"), so drop it before adding ours
+      const c = String(g.clock || "").replace(/^\s*(Q\d|\d*\s*OT\d*|\d(st|nd|rd|th)\s*(Qtr|Quarter)?)\s*/i, "").trim();
+      return qtr(g.period) + (/^\d{1,2}:\d{2}(\.\d)?$/.test(c) ? " " + c : "");
     };
     let timer = null;
     async function tick() {
