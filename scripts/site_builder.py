@@ -1324,7 +1324,8 @@ def account_page(model, cfg):
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
-      <label class="acc-chk"><input type="checkbox" id="acc-pub"> <span>Make my profile public: show my username, picture, saved lines and record on the <a href="../community/">Community</a> page. Optional, you can change it any time. Your email is never shown.</span></label>
+      <p class="acc-fine acc-pubnote">Every member gets a public profile page with a username (you can change it). Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
+      <label class="acc-chk"><input type="checkbox" id="acc-hide"> <span>Hide my saved lines, record and followed players. You can change this any time.</span></label>
       <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
       <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
       <div class="acc-or"><span>or</span></div>
@@ -1365,8 +1366,8 @@ def account_page(model, cfg):
         <div class="prof-acts"><button class="acc-btn" type="submit" id="prof-save">Save profile</button><button class="acc-btn ghost" type="button" id="prof-cancel">Cancel</button></div>
       </form>
       <p class="acc-msg prof-msg" id="prof-msg" role="status"></p>
-      <label class="acc-chk prof-pub"><input type="checkbox" id="prof-public"> <span><b>Public profile.</b> Show my username, picture, saved lines, record and followed players on the <a href="../community/">Community</a> page and on my own profile page. My email always stays private. I can turn this off any time.</span></label>
-      <a class="prof-link" id="prof-link" href="#" hidden>View my public profile →</a>
+      <label class="acc-chk prof-pub"><input type="checkbox" id="prof-public"> <span><b>Show my lines publicly.</b> My saved lines, record and followed players appear on my profile page and the <a href="../community/">Community</a> page. My username, name and picture are always on my profile page. My email always stays private.</span></label>
+      <a class="prof-link" id="prof-link" href="#" hidden>View my profile →</a>
     </section>
     <div class="acc-card">
       <div class="acc-no">Member <b id="acc-no">#…</b></div>
@@ -1408,7 +1409,7 @@ def privacy_html(cfg):
 <p>An account is optional. If you create one, we store your email address, the date you joined, your member number, that you confirmed your age and whether you want emails about paid features. If you use Google sign-in, Google shares your name and email with us. We use this only to run your account and, if you opted in, to email you about paid features and your early-member offer.</p>
 <p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>
 <h2>Profiles and the community</h2>
-<p>Every account gets a username (like user4821), which you can change, plus an optional display name and profile picture. Your saved lines and followed players are private by default. If you turn on <b>public profile</b>, your username, display name, picture, saved lines, their results and your followed players are shown on the Community page and on your profile page, where anyone can see them. Your email is never shown. You can turn it off at any time, and your profile disappears from the site straight away. Player pages also show how many members follow a player or saved a line, as totals only, without saying who. Pictures you upload are cropped and shrunk on your device, then stored with Supabase. Please only upload pictures you have the right to share.</p>"""
+<p>Every account has a public profile page with a username (like user4821, which you can change), the date you joined, your founding badge if you have one, and the display name and picture you choose to add. Your email is never shown. Members who join from 24 December 2026 also show their saved lines, results and followed players on their profile and the Community page, unless they tick <b>hide</b> when joining or switch it off later on their account page. Members who joined before that keep their lines hidden until they choose to show them. You can hide your lines at any time, and they disappear from the site straight away. Player pages also show how many members follow a player or saved a line, as totals only, without saying who. Pictures you upload are cropped and shrunk on your device, then stored with Supabase. Please only upload pictures you have the right to share.</p>"""
     out = PRIVACY.replace("You can use it without an account, and we don't ask for your name, email address or any other personal details.",
                           "You can use it without an account. Accounts are optional and only store what's listed below.")
     out = out.replace("<h2>What we don't do</h2>\n<p>No accounts, no advertising trackers, no selling or sharing of personal data.</p>",

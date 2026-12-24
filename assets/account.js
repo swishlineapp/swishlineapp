@@ -48,15 +48,14 @@
     paint();
     // public profile switch
     const pub = $("prof-public"), link = $("prof-link");
-    const paintPub = () => { pub.checked = !!prof.is_public; link.hidden = !(prof.is_public && prof.handle); if (prof.handle) link.href = "/u/" + encodeURIComponent(prof.handle); };
+    const paintPub = () => { pub.checked = !!prof.is_public; link.hidden = !prof.handle; if (prof.handle) link.href = "/u/" + encodeURIComponent(prof.handle); };
     paintPub();
     pub.onchange = async () => {
       const on = pub.checked, m = $("prof-msg");
-      if (on && !prof.handle) { pub.checked = false; return say(m, "Pick a handle first (Edit profile), then turn this on.", true); }
       const { error } = await sb.from("profiles").update({ is_public: on, public_at: on ? new Date().toISOString() : null }).eq("id", user.id);
       if (error) { pub.checked = !on; return say(m, "Couldn't save that, please try again.", true); }
       prof.is_public = on; paintPub();
-      say(m, on ? "You're public now: your profile and lines show on the Community page." : "Your profile is private again.");
+      say(m, on ? "Your lines now show on your profile and the Community page." : "Your lines are hidden. Your profile page shows only your name and picture.");
     };
     const open = on => { $("prof-form").hidden = !on; $("prof-edit").hidden = on; if (on) {
       $("prof-dn").value = prof.display_name || ""; $("prof-h").value = prof.handle || "";
@@ -174,7 +173,7 @@
     if (needAge()) return;
     const btn = $("acc-send"); btn.disabled = true; say(msg, "Sending…");
     const mkt = $("acc-mkt").checked;
-    store.set({ age_ok: true, marketing_opt_in: mkt, public: $("acc-pub").checked });
+    store.set({ age_ok: true, marketing_opt_in: mkt, hide: $("acc-hide").checked });
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: here, data: { age_ok: true, marketing_opt_in: mkt } } });
     btn.disabled = false;
     if (error) { say(msg, /rate/i.test(error.message) ? "Too many tries, please wait a minute and try again." : "Couldn't send the email: " + error.message, true); return; }
@@ -182,7 +181,7 @@
   });
   $("acc-google").addEventListener("click", async () => {
     if (needAge()) return;
-    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked, public: $("acc-pub").checked });
+    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked, hide: $("acc-hide").checked });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
     if (error) say(msg, "Google sign-in isn't available right now.", true);
   });
@@ -205,7 +204,7 @@
       const upd = {};
       if (pending.age_ok && !prof.age_confirmed) upd.age_confirmed = true;
       if (pending.marketing_opt_in && !prof.marketing_opt_in) { upd.marketing_opt_in = true; upd.marketing_opt_in_at = new Date().toISOString(); }
-      if (pending.public && !prof.is_public) { upd.is_public = true; upd.public_at = new Date().toISOString(); }
+      if (pending.hide && prof.is_public) { upd.is_public = false; upd.public_at = null; }
       if (Object.keys(upd).length) { await sb.from("profiles").update(upd).eq("id", user.id); Object.assign(prof, upd); }
     }
     store.clear();

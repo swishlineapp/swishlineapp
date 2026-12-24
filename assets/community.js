@@ -140,7 +140,7 @@
     let m = null, me = null;
     try { [m, me] = await Promise.all([rpc("public_profile", { p_handle: h }), myProfile(), loadNames()]); } catch (e) {}
     const mine = !!(me && me.handle === h);
-    if (!m && mine) m = await ownData(me);            // private profiles are still visible to their owner
+    if (mine && m && m.priv) m = Object.assign(await ownData(me), { priv: true });   // owners always see their own lines
     if (!m) { up.innerHTML = notFound(); return; }
     document.title = `${m.dn || "@" + m.h} (@${m.h}) · swishline`;
     const lines = m.lines || [];
@@ -151,13 +151,14 @@
     const rowHtml = async x => (await lineRow(Object.assign({}, x.r), false));
     const ownBar = !mine ? "" : (me.is_public
       ? `<div class="up-own"><span>This is your public profile. Anyone with the link can see it.</span><a class="pbtn" href="${ROOT}account/">Edit profile &amp; settings</a></div>`
-      : `<div class="up-own priv"><span><b>Private:</b> only you can see this page. Go public to show your lines and record on the Community page.</span><button class="pbtn pri" type="button" id="up-go">Make my profile public</button><a class="pbtn" href="${ROOT}account/">Edit profile &amp; settings</a></div>`);
+      : `<div class="up-own priv"><span><b>Your lines are hidden.</b> Visitors see your name and picture, but not your saved lines, record or players. Only you see them below.</span><button class="pbtn pri" type="button" id="up-go">Show my lines</button><a class="pbtn" href="${ROOT}account/">Edit profile &amp; settings</a></div>`);
     up.innerHTML = ownBar + `
 <section class="up-head">${avatar(m, "lg")}<div class="up-id"><h1>${esc(m.dn || "@" + m.h)}</h1><span class="muted">${m.dn ? "@" + esc(m.h) + " · " : ""}member since ${esc(new Date(m.since + "T12:00:00Z").toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" }))}</span>${badge(m)}</div>
-  <div class="up-rec"><b>${w}–${l}</b><span>${w + l ? Math.round(100 * w / (w + l)) + "% of saved lines came true" : "No results yet"}</span></div></section>
+  ${m.priv && !mine ? "" : `<div class="up-rec"><b>${w}–${l}</b><span>${w + l ? Math.round(100 * w / (w + l)) + "% of saved lines came true" : "No results yet"}</span></div>`}</section>
+${m.priv && !mine ? `<p class="muted up-priv">This member keeps their saved lines and record private.</p>` : ""}
 ${favs ? `<section class="cm-sec"><div class="sec-h"><h2>Favourite players</h2></div><div class="cm-chips">${favs}</div></section>` : ""}
-<section class="cm-sec"><div class="sec-h"><h2>Lines for the next games</h2></div>${next.length ? `<div class="cm-list">${(await Promise.all(next.map(rowHtml))).join("")}</div>` : '<p class="muted">Nothing saved for the next games.</p>'}</section>
-${past.length ? `<section class="cm-sec"><div class="sec-h"><h2>Results</h2></div><div class="cm-list">${(await Promise.all(past.map(rowHtml))).join("")}</div></section>` : ""}
+${m.priv && !mine ? "" : `<section class="cm-sec"><div class="sec-h"><h2>Lines for the next games</h2></div>${next.length ? `<div class="cm-list">${(await Promise.all(next.map(rowHtml))).join("")}</div>` : '<p class="muted">Nothing saved for the next games.</p>'}</section>
+${past.length ? `<section class="cm-sec"><div class="sec-h"><h2>Results</h2></div><div class="cm-list">${(await Promise.all(past.map(rowHtml))).join("")}</div></section>` : ""}`}
 <p class="muted small tc-foot"><a href="${ROOT}community/">← Back to the community</a></p>`;
   }
   /* the signed-in member's own profile row (null when signed out) */
@@ -183,13 +184,13 @@ ${past.length ? `<section class="cm-sec"><div class="sec-h"><h2>Results</h2></di
   }
   box.addEventListener("click", async e => {
     if (!e.target.closest("#up-go")) return;
-    const b = e.target.closest("#up-go"); b.disabled = true; b.textContent = "Making it public…";
+    const b = e.target.closest("#up-go"); b.disabled = true; b.textContent = "Saving…";
     const me = await myProfile();
     const { error } = me ? await sbc.from("profiles").update({ is_public: true, public_at: new Date().toISOString() }).eq("id", me.uid) : { error: true };
     if (error) { b.disabled = false; b.textContent = "Couldn't do that, try again"; return; }
     location.reload();
   });
-  const notFound = () => `<div class="cm-empty"><b>This profile is private or doesn't exist.</b><span>Members choose whether their profile is public.</span><a class="pbtn" href="${ROOT}community/">See the community</a></div>`;
+  const notFound = () => `<div class="cm-empty"><b>No member with that username.</b><span>Check the spelling, or browse the community.</span><a class="pbtn" href="${ROOT}community/">See the community</a></div>`;
 
   (cm ? community() : profile());
 })();
