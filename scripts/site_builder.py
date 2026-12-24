@@ -264,7 +264,7 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
-        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams"), ("compare", "compare/", "Compare"), ("calls", "top-calls/", "Top calls")))
+        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams"), ("compare", "compare/", "Compare"), ("calls", "top-calls/", "Top calls"), ("community", "community/", "Community")))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -1358,6 +1358,8 @@ def account_page(model, cfg):
         <div class="prof-acts"><button class="acc-btn" type="submit" id="prof-save">Save profile</button><button class="acc-btn ghost" type="button" id="prof-cancel">Cancel</button></div>
       </form>
       <p class="acc-msg prof-msg" id="prof-msg" role="status"></p>
+      <label class="acc-chk prof-pub"><input type="checkbox" id="prof-public"> <span><b>Public profile.</b> Show my username, picture, saved lines, record and followed players on the <a href="../community/">Community</a> page and on my own profile page. My email always stays private. I can turn this off any time.</span></label>
+      <a class="prof-link" id="prof-link" href="#" hidden>View my public profile →</a>
     </section>
     <div class="acc-card">
       <div class="acc-no">Member <b id="acc-no">#…</b></div>
@@ -1397,7 +1399,9 @@ def privacy_html(cfg):
 <p>{f'swishline is run by {who}, who is responsible for your data (the "controller" under the GDPR).' if who else 'swishline is responsible for your account data.'} Contact: <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>Accounts</h2>
 <p>An account is optional. If you create one, we store your email address, the date you joined, your member number, that you confirmed your age and whether you want emails about paid features. If you use Google sign-in, Google shares your name and email with us. We use this only to run your account and, if you opted in, to email you about paid features and your early-member offer.</p>
-<p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>"""
+<p>Account data is stored with Supabase (our database and sign-in provider) in the EU, and sign-in emails are sent through our email provider. You can turn emails off, or delete your account and all its data, at any time on your account page.</p>
+<h2>Profiles and the community</h2>
+<p>Every account gets a username (like user4821), which you can change, plus an optional display name and profile picture. Your saved lines and followed players are private by default. If you turn on <b>public profile</b>, your username, display name, picture, saved lines, their results and your followed players are shown on the Community page and on your profile page, where anyone can see them. Your email is never shown. You can turn it off at any time, and your profile disappears from the site straight away. Player pages also show how many members follow a player or saved a line, as totals only, without saying who. Pictures you upload are cropped and shrunk on your device, then stored with Supabase. Please only upload pictures you have the right to share.</p>"""
     out = PRIVACY.replace("You can use it without an account, and we don't ask for your name, email address or any other personal details.",
                           "You can use it without an account. Accounts are optional and only store what's listed below.")
     out = out.replace("<h2>What we don't do</h2>\n<p>No accounts, no advertising trackers, no selling or sharing of personal data.</p>",
@@ -1532,6 +1536,34 @@ def accuracy_page(model, sm):
 SHORT_LABEL = {"pts": "PTS", "reb": "REB", "ast": "AST", "fg3m": "3PM", "pra": "PRA"}
 
 
+# --------------------------------------------------------------- community
+def _teams_json(model):
+    return E(json.dumps({t: color(t) for t in sorted({pl["team"] for pl in model["players"].values() if pl.get("team")})}))
+
+
+def community_page(model):
+    body = f"""
+<section class="pagehead"><div class="eyebrow">swishline members</div><h1>Community</h1>
+<p class="muted">Lines saved by members who made their profile public. Tap a line to see the player's numbers, or add it to your own board. Results are filled in after every game.</p></section>
+<div class="cm" id="cm" data-teams="{_teams_json(model)}">
+  <p class="muted cm-load">Loading…</p>
+</div>
+<p class="muted small tc-foot">Want to show up here? Turn on <b>public profile</b> on <a href="../account/">your account page</a>. Only members who choose it appear, and only with their username.</p>
+<script src="../assets/community.js" defer></script>"""
+    return page("Community: Lines Saved by swishline Members · swishline", body,
+                "See which NBA player lines swishline members saved for tonight's games, their records, and add any line to your own board. Free.",
+                model, 1, active="community", canonical="community/")
+
+
+def profile_page(model):
+    body = f"""
+<div class="cm" id="up" data-teams="{_teams_json(model)}"><p class="muted cm-load">Loading…</p></div>
+<script src="/assets/community.js" defer></script>"""
+    html = page("Member profile · swishline", body, "A swishline member's public profile: saved lines, record and favourite players.",
+                model, 1, active="community", root="/")
+    return html.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+
+
 def text_page(model, slug, title, description, inner):
     """Same layout for every text page: a centred heading and intro, then one card per section."""
     head, *parts = re.split(r"\s*<h2>", inner.strip())
@@ -1619,7 +1651,7 @@ def write_site(model, root: Path):
     for t in model.get("trends", []) + model.get("near", []):
         pl = model["players"].get(t["player_id"])
         t["est"] = est_pct(pl, model, t["market"], math.ceil(t["line"])) if pl and t["market"] not in YESNO else None
-    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account", "accuracy", "top-calls"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account", "accuracy", "top-calls", "community", "u"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -1638,6 +1670,8 @@ def write_site(model, root: Path):
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
     w(root / "top-calls" / "index.html", top_calls_page(model, sm))
+    w(root / "community" / "index.html", community_page(model))
+    w(root / "u" / "index.html", profile_page(model))
     w(root / "accuracy" / "index.html", accuracy_page(model, sm))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is: a free NBA stats site with every player's game logs, last 10 games, hit rates and streaks. Where the data comes from and how the estimate works.", ABOUT))
     acfg = accounts_cfg()
@@ -1647,7 +1681,7 @@ def write_site(model, root: Path):
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "swishline is a stats site and takes no bets. If you do bet elsewhere, here is how to keep it safe and where to find help in Belgium and beyond.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"
-    urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["top-calls/", "accuracy/", "about/", "privacy/", "responsible-gambling/"] + \
+    urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["top-calls/", "accuracy/", "community/", "about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     lastmod = {f"games/{x['slug']}/": (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() for x in model["results"]
                if x.get("date") and (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() < model["updated"][:10]}

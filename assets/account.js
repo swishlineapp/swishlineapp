@@ -46,6 +46,18 @@
       $("prof-badge").innerHTML = prof.member_no <= FOUNDING ? '<span class="fm-badge">★ Founding member</span>' : "";
     };
     paint();
+    // public profile switch
+    const pub = $("prof-public"), link = $("prof-link");
+    const paintPub = () => { pub.checked = !!prof.is_public; link.hidden = !(prof.is_public && prof.handle); if (prof.handle) link.href = "/u/" + encodeURIComponent(prof.handle); };
+    paintPub();
+    pub.onchange = async () => {
+      const on = pub.checked, m = $("prof-msg");
+      if (on && !prof.handle) { pub.checked = false; return say(m, "Pick a handle first (Edit profile), then turn this on.", true); }
+      const { error } = await sb.from("profiles").update({ is_public: on, public_at: on ? new Date().toISOString() : null }).eq("id", user.id);
+      if (error) { pub.checked = !on; return say(m, "Couldn't save that, please try again.", true); }
+      prof.is_public = on; paintPub();
+      say(m, on ? "You're public now: your profile and lines show on the Community page." : "Your profile is private again.");
+    };
     const open = on => { $("prof-form").hidden = !on; $("prof-edit").hidden = on; if (on) {
       $("prof-dn").value = prof.display_name || ""; $("prof-h").value = prof.handle || "";
       $("prof-num").value = prof.avatar_num || ""; sel.value = prof.avatar_team || ""; $("prof-dn").focus(); } };
@@ -145,7 +157,7 @@
     $("acc-title").textContent = "You're in.";
     $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
-    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in, display_name, handle, avatar_num, avatar_team, avatar_url").eq("id", user.id).maybeSingle();
+    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in, display_name, handle, avatar_num, avatar_team, avatar_url, is_public").eq("id", user.id).maybeSingle();
     // Choices made before a Google sign-in (or a link opened elsewhere) are saved now.
     const pending = store.get();
     if (prof && pending) {
