@@ -434,8 +434,8 @@
   function render() {
     document.querySelector(".linebox").style.visibility = market in YESNO ? "hidden" : "";
     $("cnote").textContent = market in YESNO
-      ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}. Tap a bar for the box score.`
-      : `Last ${nChart()} ${anyF() ? "matching " : ""}games, oldest on the left, with minutes played under each. Green = ${under() ? "stayed under" : "cleared"} the line. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
+      ? `Last ${nChart()} games, oldest on the left. Bars = how many of PTS, REB, AST, STL, BLK reached 10+. Green = ${MARKETS[market].toLowerCase()}, red = no. Tap a bar for the box score.`
+      : `Last ${nChart()} ${anyF() ? "matching " : ""}games, oldest on the left, with minutes played under each. Green = ${under() ? "stayed under" : "cleared"} the line, red = ${under() ? "went over" : "fell short"}. Striped = far fewer minutes than usual. Tap a bar for the box score.`;
     const line = parseFloat(lineEl.value) || 0, v = vals(market), vAll = valsAll(market), LG = logF();
     paintFilters(LG.length);
     matrix();
@@ -506,10 +506,18 @@
     const inner = (chartEl.clientHeight || 200) - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
     const h = Math.max(60, inner - 24);
     chartEl.querySelectorAll(".col .b").forEach(b => { b.style.height = (Number(b.dataset.v) / max) * h + "px"; });
-    const bar = chartEl.querySelector(".col .b");
-    let base = parseFloat(cs.paddingBottom) || 0;
-    if (bar && chartEl.offsetHeight) base = chartEl.getBoundingClientRect().bottom - bar.getBoundingClientRect().bottom;
-    lm.style.bottom = (base + (line / max) * h) + "px";
+    // place the line using the tallest bar as a ruler (its real drawn height), so a 16 is always visibly above 15.5
+    // and a 15 visibly below it. The dashed border is 2px, so its middle is 1px above the element's bottom edge.
+    const bars = [...chartEl.querySelectorAll(".col .b")];
+    const ruler = bars.reduce((a, b) => (Number(b.dataset.v) > Number(a ? a.dataset.v : -1) ? b : a), null);
+    const cr = chartEl.getBoundingClientRect();
+    if (ruler && Number(ruler.dataset.v) > 0 && chartEl.offsetHeight) {
+      const rr = ruler.getBoundingClientRect(), perUnit = rr.height / Number(ruler.dataset.v);
+      const inBottom = cr.bottom - (parseFloat(cs.borderBottomWidth) || 0);   // "bottom:" is measured inside the chart's border
+      lm.style.bottom = (inBottom - rr.bottom + line * perUnit - 1) + "px";
+    } else {
+      lm.style.bottom = ((parseFloat(cs.paddingBottom) || 0) + (line / max) * h - 1) + "px";
+    }
     document.querySelectorAll("#matrix tr").forEach(tr => tr.classList.toggle("on", tr.dataset.k === market));
     const sv = $("saveln");
     if (sv) sv.hidden = !SAVEABLE.has(market) || !P.gd;
