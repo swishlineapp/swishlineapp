@@ -264,7 +264,7 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
     root = root if root is not None else "../" * depth
     nav = "".join(
         f'<a href="{root}{href}" class="{"on" if key == active else ""}">{label}</a>'
-        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams"), ("compare", "compare/", "Compare")))
+        for key, href, label in (("today", "", "Tonight"), ("games", "games/", "Games"), ("trends", "trends/", "Trends"), ("teams", "teams/", "Teams"), ("compare", "compare/", "Compare"), ("calls", "top-calls/", "Top calls")))
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -320,6 +320,7 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
     <p>NBA player stats and hit rates. Data: balldontlie, birth dates from Wikidata. Stats and research only, not betting advice. swishline does not take bets. Past results don't predict future ones. <span class="age">21+</span></p>
     <div class="foot-links">
       <a href="{root}about/">About</a>
+      <a href="{root}accuracy/">Accuracy</a>
       <a href="{root}privacy/">Privacy</a>
       <a href="{root}responsible-gambling/">Play responsibly</a>
       <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
@@ -1375,6 +1376,102 @@ def privacy_html(cfg):
     return out.replace("<h2>Changes</h2>", extra.strip() + "\n<h2>Changes</h2>")
 
 
+# ------------------------------------------------------------ track record
+def call_text(c):
+    """'30+ points' or '23 or fewer points'."""
+    from track import LABEL
+    n = int(c["l"] + 0.5) if c["side"] == "o" else int(c["l"] - 0.5)
+    return f'{n}+ {LABEL[c["k"]]}' if c["side"] == "o" else f'{n} or fewer {LABEL[c["k"]]}'
+
+
+def call_link(c):
+    return f'players/{c["s"]}/?m={c["k"]}&l={c["l"]}' + ("&s=u" if c["side"] == "u" else "")
+
+
+def _l10(model, c):
+    """How often the call would have come true in his last 10 games."""
+    from track import _value
+    pl = model["players"].get(c["id"])
+    if not pl:
+        return ""
+    log = [e for e in pl["log"] if e["min"] > 0][:10]
+    h = sum(1 for e in log if (_value(e, c["k"]) > c["l"]) == (c["side"] == "o"))
+    return f"{h} of {len(log)} last 10"
+
+
+def _pct(x):
+    return f"{round(x)}%"
+
+
+def top_calls_page(model, sm):
+    nights = sm["nights"]
+    today = next((d for d in nights if d["date"] == model.get("slate_date")), None)
+    top = sorted([c for c in (today or {}).get("calls", []) if c.get("top")], key=lambda c: c["top"])
+    rows = ""
+    for c in top:
+        pl = model["players"].get(c["id"]) or {}
+        res = {"hit": '<span class="tc-r hit">✓</span>', "miss": '<span class="tc-r miss">✗</span>'}.get(c["r"], "")
+        val = f'<small>{c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}</small>' if c["v"] is not None else ""
+        rows += (f'<a class="tc-row" href="../{call_link(c)}"><span class="tc-k">{c["top"]}</span>{avatar(c["n"], c["t"], "sm", pl.get("num"))}'
+                 f'<span class="tc-main"><b>{E(c["n"])}</b><span>{E(call_text(c))}</span><small>{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {E(_l10(model, c))}</small></span>'
+                 f'<span class="tc-p">{c["c"]}%</span>{res}{val}</a>')
+    if not rows:
+        rows = ('<p class="muted tc-empty">Tonight\'s top calls appear here once the next slate is set, and stay fixed from the first tip-off.</p>'
+                if not today else '<p class="muted tc-empty">No calls were recorded for tonight before the first game started.</p>')
+    # past nights
+    past = ""
+    for d in [d for d in nights if d["date"] != model.get("slate_date")][:7]:
+        t = sorted([c for c in d["calls"] if c.get("top")], key=lambda c: c["top"])
+        g = [c for c in t if c["r"] in ("hit", "miss")]
+        if not t:
+            continue
+        marks = "".join(f'<span class="tc-dot {c["r"] or "wait"}" title="{E(c["n"])}: {E(call_text(c))}{(" · " + str(c["v"])) if c["v"] is not None else ""}"></span>' for c in t)
+        past += (f'<div class="tc-past"><b>{E(date.fromisoformat(d["date"]).strftime("%a %-d %b"))}</b><span class="tc-dots">{marks}</span>'
+                 f'<span class="tc-n">{sum(c["r"] == "hit" for c in g)} of {len(g)}</span></div>')
+    rec = (f'<div class="tc-rec"><b>{sm["top_hits"]} of {sm["top_n"]}</b><span>top calls came true{f" ({_pct(100 * sm["top_hits"] / sm["top_n"])})" if sm["top_n"] else ""}'
+           f'{f" since {E(nice_date(sm["since"]))}" if sm["since"] else ""}</span></div>') if sm["top_n"] else \
+          '<div class="tc-rec"><b>New</b><span>The record starts with the first night\'s results.</span></div>'
+    body = f"""
+<section class="pagehead"><div class="eyebrow">{E(nice_date(model.get('slate_date')))}</div><h1>Top calls tonight</h1>
+<p class="muted">The 10 outcomes the swishline estimate is most sure about in tonight's games, one per player. They're chosen automatically from the stats, locked when the first game tips off, and graded after the games. No odds and no bookmakers: just what the numbers say.</p></section>
+{rec}
+<div class="tc-list">{rows}</div>
+{f'<section class="tc-hist">{sec("Earlier nights")}{past}</section>' if past else ''}
+<p class="muted small tc-foot">How sure the estimate is comes from each player's minutes, recent form, tonight's opponent and who's out. See <a href="../accuracy/">how accurate it has been</a> and <a href="../about/#estimate">how it works</a>. For fun and information only.</p>
+"""
+    return page("Top Calls Tonight: The NBA Stats Most Likely to Happen · swishline", body,
+                "The 10 player stats the swishline estimate is most sure about in tonight's NBA games, with a public record of how often they came true.",
+                model, 1, active="calls", canonical="top-calls/")
+
+
+def accuracy_page(model, sm):
+    if sm["n"]:
+        lead = (f'<div class="acc-big"><div><b>{sm["n"]:,}</b><span>calls graded</span></div>'
+                f'<div><b>{_pct(sm["said"])}</b><span>average confidence</span></div>'
+                f'<div><b>{_pct(100 * sm["hits"] / sm["n"])}</b><span>came true</span></div></div>')
+        brow = "".join(f'<tr><td>{b["label"]}</td><td class="c">{b["n"]:,}</td><td class="c">{_pct(b["said"])}</td><td class="c"><b>{_pct(b["hit"])}</b></td></tr>' for b in sm["buckets"])
+        srow = "".join(f'<tr><td>{E(SHORT_LABEL.get(b["k"], b["k"]))}</td><td class="c">{b["n"]:,}</td><td class="c">{_pct(b["said"])}</td><td class="c"><b>{_pct(b["hit"])}</b></td></tr>' for b in sm["by_stat"])
+        tables = (f'<section class="acc-t">{sec("By how sure we were")}<div class="tablewrap"><table class="tbl"><thead><tr><th>Estimate</th><th class="c">Calls</th><th class="c">Average</th><th class="c">Came true</th></tr></thead><tbody>{brow}</tbody></table></div>'
+                  f'<p class="muted small">If the estimate is honest, the two right columns should be close: when it says about 70%, it should come true about 7 times in 10.</p></section>'
+                  f'<section class="acc-t">{sec("By stat")}<div class="tablewrap"><table class="tbl"><thead><tr><th>Stat</th><th class="c">Calls</th><th class="c">Average</th><th class="c">Came true</th></tr></thead><tbody>{srow}</tbody></table></div></section>')
+    else:
+        lead = '<div class="acc-big"><div><b>Day 1</b><span>The first results come in after tonight\'s games.</span></div></div>'
+        tables = ""
+    body = f"""
+<section class="pagehead"><div class="eyebrow">Updated after every game</div><h1>How accurate is the swishline estimate?</h1>
+<p class="muted">Every night, before the first tip-off, we write down the estimate for every rotation player in that night's games: points, rebounds, assists, threes and PTS+REB+AST, each just above or below his last-10 average. After the games we check every one against the box score. Nothing is removed or changed afterwards{f", and the record runs from {E(nice_date(sm['since']))}" if sm["since"] else ""}.</p></section>
+{lead}
+{tables}
+<p class="muted small tc-foot">Players who didn't play are left out. <a href="../top-calls/">See tonight's top calls</a> or <a href="../about/#estimate">how the estimate works</a>.</p>
+"""
+    return page("swishline Estimate Accuracy: Public Track Record · swishline", body,
+                "How often the swishline NBA stat estimate comes true: every call recorded before tip-off and graded after the game, grouped by confidence and by stat.",
+                model, 1, active="calls", canonical="accuracy/")
+
+
+SHORT_LABEL = {"pts": "PTS", "reb": "REB", "ast": "AST", "fg3m": "3PM", "pra": "PRA"}
+
+
 def text_page(model, slug, title, description, inner):
     """Same layout for every text page: a centred heading and intro, then one card per section."""
     head, *parts = re.split(r"\s*<h2>", inner.strip())
@@ -1462,7 +1559,7 @@ def write_site(model, root: Path):
     for t in model.get("trends", []) + model.get("near", []):
         pl = model["players"].get(t["player_id"])
         t["est"] = est_pct(pl, model, t["market"], math.ceil(t["line"])) if pl and t["market"] not in YESNO else None
-    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account", "accuracy", "top-calls"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -1478,6 +1575,10 @@ def write_site(model, root: Path):
     w(root / "games" / "index.html", games_index(model))
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
+    import track
+    sm = track.summary(track.update(model, root, est_pct))
+    w(root / "top-calls" / "index.html", top_calls_page(model, sm))
+    w(root / "accuracy" / "index.html", accuracy_page(model, sm))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is: a free NBA stats site with every player's game logs, last 10 games, hit rates and streaks. Where the data comes from and how the estimate works.", ABOUT))
     acfg = accounts_cfg()
     w(root / "privacy" / "index.html", text_page(model, "privacy", "Privacy policy", "How swishline handles your data: no cookie tracking, privacy-friendly visitor counts, and what we store if you make a free account.", privacy_html(acfg)))
@@ -1486,7 +1587,7 @@ def write_site(model, root: Path):
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "swishline is a stats site and takes no bets. If you do bet elsewhere, here is how to keep it safe and where to find help in Belgium and beyond.", RESPONSIBLE))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"
-    urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["about/", "privacy/", "responsible-gambling/"] + \
+    urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["top-calls/", "accuracy/", "about/", "privacy/", "responsible-gambling/"] + \
            [f"players/{model['links'][pid]}/" for pid in model["players"]] + sorted({f"games/{g['slug']}/" for g in model["games"]} | {f"games/{x['slug']}/" for x in model["results"]})
     lastmod = {f"games/{x['slug']}/": (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() for x in model["results"]
                if x.get("date") and (date.fromisoformat(x["date"]) + timedelta(days=1)).isoformat() < model["updated"][:10]}
