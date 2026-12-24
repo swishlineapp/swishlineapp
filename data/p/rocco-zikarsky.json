@@ -1,1 +1,1 @@
-{"n":"Rocco Zikarsky","s":"rocco-zikarsky","t":"MIN","c":"#0C2340","num":"44","pos":"C","inj":"","nx":{"opp":"MIL","home":false,"time":"2026-12-24T01:00:00.000Z","slug":"2026-12-23-min-at-mil"},"est":null,"cal":[0.9,-0.09],"log":[["2026-11-08","UTA",1,2,0,1,0,0,0,0,1]]}
+{"n":"Rocco Zikarsky","s":"rocco-zikarsky","t":"MIN","c":"#0C2340","num":"44","pos":"C","inj":"","nx":{"opp":"OKC","home":true,"time":"2026-12-26T01:00:00.000Z","slug":"2026-12-25-okc-at-min"},"est":null,"cal":[0.9,-0.09],"log":[["2026-12-23","MIL",0,3,0,0,0,0,0,0,0],["2026-11-08","UTA",1,2,0,1,0,0,0,0,1]]}
