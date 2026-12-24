@@ -133,6 +133,10 @@
         <label class="acc-lbl" for="prof-h">Handle</label>
         <div class="prof-at"><span>@</span><input class="acc-in" id="prof-h" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="e.g. hooper23"></div>
         <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _.</p>
+        <label class="acc-lbl">Profile picture</label>
+        <div class="prof-pic"><button class="acc-btn ghost" type="button" id="prof-up">Upload a photo</button><button class="acc-btn ghost" type="button" id="prof-rm" hidden>Remove photo</button>
+          <input type="file" id="prof-file" accept="image/jpeg,image/png,image/webp" hidden></div>
+        <p class="acc-fine">Or skip it and use a jersey number. Photos are cropped square and shrunk. Please only use a picture you have the right to share: no other people without their OK, no logos, nothing offensive.</p>
         <div class="prof-row">
           <div><label class="acc-lbl" for="prof-num">Jersey number</label><input class="acc-in" id="prof-num" inputmode="numeric" maxlength="2" placeholder="23"></div>
           <div><label class="acc-lbl" for="prof-team">Colour</label><select class="acc-in" id="prof-team"></select></div>
