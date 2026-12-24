@@ -110,7 +110,8 @@
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
-      <label class="acc-chk"><input type="checkbox" id="acc-pub"> <span>Make my profile public: show my username, picture, saved lines and record on the <a href="../community/">Community</a> page. Optional, you can change it any time. Your email is never shown.</span></label>
+      <p class="acc-fine acc-pubnote">Every member gets a public profile page with a username (you can change it). Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
+      <label class="acc-chk"><input type="checkbox" id="acc-hide"> <span>Hide my saved lines, record and followed players. You can change this any time.</span></label>
       <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
       <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
       <div class="acc-or"><span>or</span></div>
@@ -151,8 +152,8 @@
         <div class="prof-acts"><button class="acc-btn" type="submit" id="prof-save">Save profile</button><button class="acc-btn ghost" type="button" id="prof-cancel">Cancel</button></div>
       </form>
       <p class="acc-msg prof-msg" id="prof-msg" role="status"></p>
-      <label class="acc-chk prof-pub"><input type="checkbox" id="prof-public"> <span><b>Public profile.</b> Show my username, picture, saved lines, record and followed players on the <a href="../community/">Community</a> page and on my own profile page. My email always stays private. I can turn this off any time.</span></label>
-      <a class="prof-link" id="prof-link" href="#" hidden>View my public profile →</a>
+      <label class="acc-chk prof-pub"><input type="checkbox" id="prof-public"> <span><b>Show my lines publicly.</b> My saved lines, record and followed players appear on my profile page and the <a href="../community/">Community</a> page. My username, name and picture are always on my profile page. My email always stays private.</span></label>
+      <a class="prof-link" id="prof-link" href="#" hidden>View my profile →</a>
     </section>
     <div class="acc-card">
       <div class="acc-no">Member <b id="acc-no">#…</b></div>
