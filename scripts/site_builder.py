@@ -1350,6 +1350,12 @@ def account_page(model, cfg):
         <label class="acc-lbl">Profile picture</label>
         <div class="prof-pic"><button class="acc-btn ghost" type="button" id="prof-up">Upload a photo</button><button class="acc-btn ghost" type="button" id="prof-rm" hidden>Remove photo</button>
           <input type="file" id="prof-file" accept="image/jpeg,image/png,image/webp" hidden></div>
+        <div class="prof-crop" id="prof-crop" hidden>
+          <canvas id="prof-cv" width="440" height="440" aria-label="Drag to move your photo"></canvas>
+          <div class="prof-zoom"><span aria-hidden="true">−</span><input type="range" id="prof-z" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+          <p class="acc-fine">Drag the photo to move it, use the slider to zoom.</p>
+          <div class="prof-acts"><button class="acc-btn" type="button" id="prof-crop-ok">Save photo</button><button class="acc-btn ghost" type="button" id="prof-crop-x">Cancel</button></div>
+        </div>
         <p class="acc-fine">Or skip it and use a jersey number. Photos are cropped square and shrunk. Please only use a picture you have the right to share: no other people without their OK, no logos, nothing offensive.</p>
         <div class="prof-row">
           <div><label class="acc-lbl" for="prof-num">Jersey number</label><input class="acc-in" id="prof-num" inputmode="numeric" maxlength="2" placeholder="23"></div>

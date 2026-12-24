@@ -67,29 +67,69 @@
     const preview = () => { const av = $("prof-av"); av.style.setProperty("--tc", teams[sel.value] || "#6D3BFF");
       if (!prof.avatar_url) av.textContent = $("prof-num").value.replace(/\D/g, "") || ($("prof-dn").value.trim().slice(0, 1).toUpperCase() || "?"); };
     // photo: cropped to a square, shrunk to 256 px and saved as WebP (or JPEG) before upload
+    // photo: pick a file, then move and zoom it in a round preview, then save a 256 px square
+    const crop = { img: null, z: 1, x: 0, y: 0, base: 1 };
+    const cv = $("prof-cv"), cx = cv.getContext("2d"), C = cv.width;
+    const clamp = () => {
+      const w = crop.img.naturalWidth * crop.base * crop.z, h = crop.img.naturalHeight * crop.base * crop.z;
+      crop.x = Math.min(0, Math.max(C - w, crop.x)); crop.y = Math.min(0, Math.max(C - h, crop.y));
+    };
+    const draw = () => {
+      if (!crop.img) return;
+      clamp();
+      const s = crop.base * crop.z;
+      cx.clearRect(0, 0, C, C);
+      cx.drawImage(crop.img, crop.x, crop.y, crop.img.naturalWidth * s, crop.img.naturalHeight * s);
+    };
+    const zoomTo = z => {  // zoom around the middle of the preview
+      const s0 = crop.base * crop.z, s1 = crop.base * z, mid = C / 2;
+      crop.x = mid - (mid - crop.x) * s1 / s0; crop.y = mid - (mid - crop.y) * s1 / s0; crop.z = z; draw();
+    };
+    $("prof-z").oninput = () => zoomTo(parseFloat($("prof-z").value) || 1);
+    let drag = null;
+    cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => {
+      if (!drag) return;
+      const k = C / cv.getBoundingClientRect().width;     // screen pixels -> canvas pixels
+      crop.x += (e.clientX - drag.x) * k; crop.y += (e.clientY - drag.y) * k; drag = { x: e.clientX, y: e.clientY }; draw();
+    });
+    ["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => { drag = null; }));
+    cv.addEventListener("wheel", e => { e.preventDefault(); const z = Math.min(4, Math.max(1, crop.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08))); $("prof-z").value = z; zoomTo(z); }, { passive: false });
+    const closeCrop = () => { $("prof-crop").hidden = true; if (crop.img) URL.revokeObjectURL(crop.img.src); crop.img = null; };
+    $("prof-crop-x").onclick = () => { closeCrop(); say($("prof-msg"), ""); };
     $("prof-up").onclick = () => $("prof-file").click();
     $("prof-file").onchange = async () => {
       const f = $("prof-file").files[0], m = $("prof-msg"); $("prof-file").value = "";
       if (!f) return;
       if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return say(m, "Please pick a JPG, PNG or WebP picture.", true);
       if (f.size > 15 * 1024 * 1024) return say(m, "That picture is too big (15 MB max).", true);
-      say(m, "Uploading…");
       try {
         const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(f); });
-        const side = Math.min(img.naturalWidth, img.naturalHeight), S = 256;
-        const cv = document.createElement("canvas"); cv.width = cv.height = S;
-        cv.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S, S);
-        URL.revokeObjectURL(img.src);
-        let blob = await new Promise(ok => cv.toBlob(ok, "image/webp", 0.85)), type = "image/webp", ext = "webp";
-        if (!blob || blob.type !== "image/webp") { blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.85)); type = "image/jpeg"; ext = "jpg"; }
+        crop.img = img; crop.z = 1; $("prof-z").value = 1;
+        crop.base = C / Math.min(img.naturalWidth, img.naturalHeight);           // fill the circle at zoom 1
+        crop.x = (C - img.naturalWidth * crop.base) / 2; crop.y = (C - img.naturalHeight * crop.base) / 2;
+        $("prof-crop").hidden = false; say(m, ""); draw();
+        $("prof-crop").scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (e) { say(m, "Couldn't open that picture, please try another one.", true); }
+    };
+    $("prof-crop-ok").onclick = async () => {
+      const m = $("prof-msg"); if (!crop.img) return;
+      $("prof-crop-ok").disabled = true; say(m, "Uploading…");
+      try {
+        const S = 256, out = document.createElement("canvas"); out.width = out.height = S;
+        const k = S / C, s = crop.base * crop.z * k;
+        out.getContext("2d").drawImage(crop.img, crop.x * k, crop.y * k, crop.img.naturalWidth * s, crop.img.naturalHeight * s);
+        let blob = await new Promise(ok => out.toBlob(ok, "image/webp", 0.85)), type = "image/webp", ext = "webp";
+        if (!blob || blob.type !== "image/webp") { blob = await new Promise(ok => out.toBlob(ok, "image/jpeg", 0.85)); type = "image/jpeg"; ext = "jpg"; }
         const path = `${user.id}/avatar.${ext}`;
         const up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: type, cacheControl: "3600" });
         if (up.error) throw up.error;
         const url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now();
         const { error } = await sb.from("profiles").update({ avatar_url: url }).eq("id", user.id);
         if (error) throw error;
-        prof.avatar_url = url; paint(); say(m, "Photo saved ✓");
+        prof.avatar_url = url; closeCrop(); paint(); say(m, "Photo saved ✓");
       } catch (e) { say(m, "Couldn't upload that picture, please try another one.", true); }
+      $("prof-crop-ok").disabled = false;
     };
     $("prof-rm").onclick = async () => {
       const m = $("prof-msg");
