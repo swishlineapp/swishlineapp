@@ -282,7 +282,13 @@
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) { (a.querySelector("span") || a).textContent = "Account"; a.setAttribute("aria-label", "Account"); a.classList.add("in"); break; }
+        if (/^sb-.*-auth-token$/.test(k) && localStorage.getItem(k)) {
+          (a.querySelector("span") || a).textContent = "Profile"; a.setAttribute("aria-label", "My profile"); a.classList.add("in");
+          // signed in: the button opens the member's own profile page (settings are one tap away from there)
+          const h = localStorage.getItem("sl-handle");
+          if (h && /^[a-z0-9_]{3,20}$/.test(h)) a.href = (document.body.dataset.root || "/") + "u/" + h;
+          break;
+        }
       }
     } catch (e) {}
   })();

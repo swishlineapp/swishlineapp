@@ -137,8 +137,10 @@
   async function profile() {
     const h = (decodeURIComponent(location.pathname.split("/u/")[1] || "").split("/")[0] || new URLSearchParams(location.search).get("h") || "").toLowerCase();
     if (!/^[a-z0-9_]{3,20}$/.test(h)) { up.innerHTML = notFound(); return; }
-    let m = null;
-    try { [m] = await Promise.all([rpc("public_profile", { p_handle: h }), loadNames()]); } catch (e) {}
+    let m = null, me = null;
+    try { [m, me] = await Promise.all([rpc("public_profile", { p_handle: h }), myProfile(), loadNames()]); } catch (e) {}
+    const mine = !!(me && me.handle === h);
+    if (!m && mine) m = await ownData(me);            // private profiles are still visible to their owner
     if (!m) { up.innerHTML = notFound(); return; }
     document.title = `${m.dn || "@" + m.h} (@${m.h}) · swishline`;
     const lines = m.lines || [];
@@ -147,14 +149,46 @@
     const next = graded.filter(x => x.g.st === "wait" && x.r.d >= today), past = graded.filter(x => x.r.d < today).slice(0, 40);
     const favs = (m.follows || []).map(s => `<a class="cm-chip" href="${ROOT}players/${encodeURIComponent(s)}/">${esc(pname(s))}</a>`).join("");
     const rowHtml = async x => (await lineRow(Object.assign({}, x.r), false));
-    up.innerHTML = `
-<section class="up-head">${avatar(m, "lg")}<div class="up-id"><h1>${esc(m.dn || "@" + m.h)}</h1><span class="muted">@${esc(m.h)} · member since ${esc(new Date(m.since + "T12:00:00Z").toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" }))}</span>${badge(m)}</div>
+    const ownBar = !mine ? "" : (me.is_public
+      ? `<div class="up-own"><span>This is your public profile. Anyone with the link can see it.</span><a class="pbtn" href="${ROOT}account/">Edit profile &amp; settings</a></div>`
+      : `<div class="up-own priv"><span><b>Private:</b> only you can see this page. Go public to show your lines and record on the Community page.</span><button class="pbtn pri" type="button" id="up-go">Make my profile public</button><a class="pbtn" href="${ROOT}account/">Edit profile &amp; settings</a></div>`);
+    up.innerHTML = ownBar + `
+<section class="up-head">${avatar(m, "lg")}<div class="up-id"><h1>${esc(m.dn || "@" + m.h)}</h1><span class="muted">${m.dn ? "@" + esc(m.h) + " · " : ""}member since ${esc(new Date(m.since + "T12:00:00Z").toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" }))}</span>${badge(m)}</div>
   <div class="up-rec"><b>${w}–${l}</b><span>${w + l ? Math.round(100 * w / (w + l)) + "% of saved lines came true" : "No results yet"}</span></div></section>
 ${favs ? `<section class="cm-sec"><div class="sec-h"><h2>Favourite players</h2></div><div class="cm-chips">${favs}</div></section>` : ""}
 <section class="cm-sec"><div class="sec-h"><h2>Lines for the next games</h2></div>${next.length ? `<div class="cm-list">${(await Promise.all(next.map(rowHtml))).join("")}</div>` : '<p class="muted">Nothing saved for the next games.</p>'}</section>
 ${past.length ? `<section class="cm-sec"><div class="sec-h"><h2>Results</h2></div><div class="cm-list">${(await Promise.all(past.map(rowHtml))).join("")}</div></section>` : ""}
 <p class="muted small tc-foot"><a href="${ROOT}community/">← Back to the community</a></p>`;
   }
+  /* the signed-in member's own profile row (null when signed out) */
+  async function myProfile() {
+    if (!signedIn()) return null;
+    try {
+      await loadLib();
+      sbc = sbc || window.supabase.createClient(cfg[0], cfg[1], { auth: { persistSession: true, flowType: "pkce" } });
+      const { data: ses } = await sbc.auth.getSession();
+      const u = ses && ses.session && ses.session.user; if (!u) return null;
+      const { data } = await sbc.from("profiles").select("handle, display_name, avatar_url, avatar_num, avatar_team, member_no, created_at, is_public").eq("id", u.id).maybeSingle();
+      if (data) { data.uid = u.id; try { localStorage.setItem("sl-handle", data.handle || ""); } catch (e) {} }
+      return data;
+    } catch (e) { return null; }
+  }
+  async function ownData(me) {
+    const [{ data: lines }, { data: fol }] = await Promise.all([
+      sbc.from("saved_props").select("player_slug, market, line, side, game_date").order("game_date", { ascending: false }).limit(200),
+      sbc.from("follows").select("player_slug")]);
+    return { h: me.handle, dn: me.display_name, au: me.avatar_url, an: me.avatar_num, at: me.avatar_team, fm: me.member_no <= 100,
+             since: String(me.created_at).slice(0, 10), follows: (fol || []).map(f => f.player_slug),
+             lines: (lines || []).map(r => ({ p: r.player_slug, m: r.market, l: r.line, s: r.side, d: r.game_date })) };
+  }
+  box.addEventListener("click", async e => {
+    if (!e.target.closest("#up-go")) return;
+    const b = e.target.closest("#up-go"); b.disabled = true; b.textContent = "Making it public…";
+    const me = await myProfile();
+    const { error } = me ? await sbc.from("profiles").update({ is_public: true, public_at: new Date().toISOString() }).eq("id", me.uid) : { error: true };
+    if (error) { b.disabled = false; b.textContent = "Couldn't do that, try again"; return; }
+    location.reload();
+  });
   const notFound = () => `<div class="cm-empty"><b>This profile is private or doesn't exist.</b><span>Members choose whether their profile is public.</span><a class="pbtn" href="${ROOT}community/">See the community</a></div>`;
 
   (cm ? community() : profile());

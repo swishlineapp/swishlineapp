@@ -155,6 +155,7 @@
       $("prof-save").disabled = false;
       if (error) return say(m, /duplicate|unique|23505/i.test(error.message + error.code) ? "That handle is taken, try another." : "Couldn't save that, please try again.", true);
       Object.assign(prof, upd); paint(); open(false); say(m, "Profile saved ✓");
+      try { localStorage.setItem("sl-handle", prof.handle || ""); } catch (e) {}
     };
   }
 
@@ -173,7 +174,7 @@
     if (needAge()) return;
     const btn = $("acc-send"); btn.disabled = true; say(msg, "Sending…");
     const mkt = $("acc-mkt").checked;
-    store.set({ age_ok: true, marketing_opt_in: mkt });
+    store.set({ age_ok: true, marketing_opt_in: mkt, public: $("acc-pub").checked });
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: here, data: { age_ok: true, marketing_opt_in: mkt } } });
     btn.disabled = false;
     if (error) { say(msg, /rate/i.test(error.message) ? "Too many tries, please wait a minute and try again." : "Couldn't send the email: " + error.message, true); return; }
@@ -181,7 +182,7 @@
   });
   $("acc-google").addEventListener("click", async () => {
     if (needAge()) return;
-    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked });
+    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked, public: $("acc-pub").checked });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
     if (error) say(msg, "Google sign-in isn't available right now.", true);
   });
@@ -193,7 +194,7 @@
     if (shownFor === user.id) return;   // sign-in events can fire more than once
     shownFor = user.id;
     $("acc-out").hidden = true; $("acc-in").hidden = false;
-    const hb = $("acct"); if (hb) { (hb.querySelector("span") || hb).textContent = "Account"; hb.setAttribute("aria-label", "Account"); hb.classList.add("in"); }
+    const hb = $("acct"); if (hb) { (hb.querySelector("span") || hb).textContent = "Profile"; hb.setAttribute("aria-label", "My profile"); hb.classList.add("in"); }
     $("acc-title").textContent = "You're in.";
     $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
@@ -204,6 +205,7 @@
       const upd = {};
       if (pending.age_ok && !prof.age_confirmed) upd.age_confirmed = true;
       if (pending.marketing_opt_in && !prof.marketing_opt_in) { upd.marketing_opt_in = true; upd.marketing_opt_in_at = new Date().toISOString(); }
+      if (pending.public && !prof.is_public) { upd.is_public = true; upd.public_at = new Date().toISOString(); }
       if (Object.keys(upd).length) { await sb.from("profiles").update(upd).eq("id", user.id); Object.assign(prof, upd); }
     }
     store.clear();
@@ -221,6 +223,8 @@
       $("acc-no").closest(".acc-card").prepend(b);
       $("acc-intro").textContent = "Thanks for joining early. You're a founding member, and you'll keep your early-member status if swishline launches paid features.";
     }
+    try { localStorage.setItem("sl-handle", prof.handle || ""); } catch (e) {}
+    if (hb && prof.handle) hb.href = "/u/" + encodeURIComponent(prof.handle);
     profile(user, prof);
     $("acc-since").textContent = new Date(prof.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
     $("acc-mkt2").checked = !!prof.marketing_opt_in;
@@ -236,7 +240,7 @@
       if (!error) $("acc-age-ask").hidden = true;
     };
   }
-  $("acc-out-btn").addEventListener("click", async () => { await sb.auth.signOut(); location.replace(here); });
+  $("acc-out-btn").addEventListener("click", async () => { try { localStorage.removeItem("sl-handle"); } catch (e) {} await sb.auth.signOut(); location.replace(here); });
   let armed = false;
   $("acc-del").addEventListener("click", async () => {
     const b = $("acc-del");
@@ -244,6 +248,7 @@
     b.disabled = true;
     const { error } = await sb.rpc("delete_my_account");
     if (error) { b.disabled = false; say(msg2, "Couldn't delete the account. Email swishlineapp@gmail.com and we'll do it.", true); return; }
+    try { localStorage.removeItem("sl-handle"); } catch (e) {}
     await sb.auth.signOut();
     say(msg2, "Your account and its data have been deleted.");
     setTimeout(() => location.replace(here), 1500);
