@@ -455,6 +455,8 @@ def home_page(model):
     # Tells Google the site's name (lowercase) and its logo, for search results.
     site = json.dumps([
         {"@context": "https://schema.org", "@type": "WebSite", "name": "swishline",
+         "description": "Free NBA stats lookup: every player's game logs, last 10 games, hit rates and streaks. No sign-up, no paywall.",
+         "image": "https://www.swishline.app/assets/brand/og-image.png",
          "alternateName": ["swishline.app"], "url": "https://www.swishline.app/"},
         {"@context": "https://schema.org", "@type": "Organization", "name": "swishline",
          "url": "https://www.swishline.app/", "logo": "https://www.swishline.app/assets/brand/favicon-512.png",
