@@ -30,10 +30,17 @@
     const teams = JSON.parse(box.dataset.teams || "{}");
     const sel = $("prof-team");
     sel.innerHTML = `<option value="">swishline violet</option>` + Object.keys(teams).map(t => `<option value="${t}">${t}</option>`).join("");
+    const setPic = (av, url) => {
+      av.classList.toggle("pic", !!url);
+      av.style.backgroundImage = url ? `url("${url.replace(/"/g, "")}")` : "";
+      if (url) av.textContent = "";
+    };
     const paint = () => {
       const av = $("prof-av"), num = prof.avatar_num, col = (prof.avatar_team && teams[prof.avatar_team]) || "#6D3BFF";
       av.style.setProperty("--tc", col);
       av.textContent = num || (prof.display_name || "?").trim().slice(0, 1).toUpperCase() || "?";
+      setPic(av, prof.avatar_url);
+      $("prof-rm").hidden = !prof.avatar_url;
       $("prof-name").textContent = prof.display_name || "Member #" + prof.member_no;
       $("prof-handle").textContent = prof.handle ? "@" + prof.handle : "Add a handle so friends can find you";
       $("prof-badge").innerHTML = prof.member_no <= FOUNDING ? '<span class="fm-badge">★ Founding member</span>' : "";
@@ -46,7 +53,39 @@
     $("prof-cancel").onclick = () => { open(false); say($("prof-msg"), ""); };
     // live preview while editing
     const preview = () => { const av = $("prof-av"); av.style.setProperty("--tc", teams[sel.value] || "#6D3BFF");
-      av.textContent = $("prof-num").value.replace(/\D/g, "") || ($("prof-dn").value.trim().slice(0, 1).toUpperCase() || "?"); };
+      if (!prof.avatar_url) av.textContent = $("prof-num").value.replace(/\D/g, "") || ($("prof-dn").value.trim().slice(0, 1).toUpperCase() || "?"); };
+    // photo: cropped to a square, shrunk to 256 px and saved as WebP (or JPEG) before upload
+    $("prof-up").onclick = () => $("prof-file").click();
+    $("prof-file").onchange = async () => {
+      const f = $("prof-file").files[0], m = $("prof-msg"); $("prof-file").value = "";
+      if (!f) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return say(m, "Please pick a JPG, PNG or WebP picture.", true);
+      if (f.size > 15 * 1024 * 1024) return say(m, "That picture is too big (15 MB max).", true);
+      say(m, "Uploading…");
+      try {
+        const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(f); });
+        const side = Math.min(img.naturalWidth, img.naturalHeight), S = 256;
+        const cv = document.createElement("canvas"); cv.width = cv.height = S;
+        cv.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, S, S);
+        URL.revokeObjectURL(img.src);
+        let blob = await new Promise(ok => cv.toBlob(ok, "image/webp", 0.85)), type = "image/webp", ext = "webp";
+        if (!blob || blob.type !== "image/webp") { blob = await new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.85)); type = "image/jpeg"; ext = "jpg"; }
+        const path = `${user.id}/avatar.${ext}`;
+        const up = await sb.storage.from("avatars").upload(path, blob, { upsert: true, contentType: type, cacheControl: "3600" });
+        if (up.error) throw up.error;
+        const url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now();
+        const { error } = await sb.from("profiles").update({ avatar_url: url }).eq("id", user.id);
+        if (error) throw error;
+        prof.avatar_url = url; paint(); say(m, "Photo saved ✓");
+      } catch (e) { say(m, "Couldn't upload that picture, please try another one.", true); }
+    };
+    $("prof-rm").onclick = async () => {
+      const m = $("prof-msg");
+      const { error } = await sb.from("profiles").update({ avatar_url: null }).eq("id", user.id);
+      if (error) return say(m, "Couldn't remove it, please try again.", true);
+      await sb.storage.from("avatars").remove([`${user.id}/avatar.webp`, `${user.id}/avatar.jpg`]);
+      prof.avatar_url = null; paint(); say(m, "Photo removed.");
+    };
     ["prof-num", "prof-dn"].forEach(id => $(id).oninput = preview); sel.onchange = preview;
     $("prof-h").oninput = () => { $("prof-h").value = $("prof-h").value.toLowerCase().replace(/[^a-z0-9_]/g, ""); };
     $("prof-form").onsubmit = async e => {
@@ -97,13 +136,16 @@
 
   /* ---- signed in ---- */
   const msg2 = $("acc-msg2");
+  let shownFor = null;
   async function showMember(user) {
+    if (shownFor === user.id) return;   // sign-in events can fire more than once
+    shownFor = user.id;
     $("acc-out").hidden = true; $("acc-in").hidden = false;
     const hb = $("acct"); if (hb) { (hb.querySelector("span") || hb).textContent = "Account"; hb.setAttribute("aria-label", "Account"); hb.classList.add("in"); }
     $("acc-title").textContent = "You're in.";
     $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
-    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in, display_name, handle, avatar_num, avatar_team").eq("id", user.id).maybeSingle();
+    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in, display_name, handle, avatar_num, avatar_team, avatar_url").eq("id", user.id).maybeSingle();
     // Choices made before a Google sign-in (or a link opened elsewhere) are saved now.
     const pending = store.get();
     if (prof && pending) {
@@ -120,7 +162,7 @@
     window.dispatchEvent(new Event("sl-member"));
     $("acc-no").textContent = "#" + prof.member_no;
     document.querySelectorAll(".acc-spots").forEach(x => x.remove());
-    if (prof.member_no <= FOUNDING && !document.querySelector(".acc-card .fm-badge")) {
+    if (prof.member_no <= FOUNDING && !document.querySelector(".acc-fm")) {
       const b = document.createElement("div");
       b.className = "acc-fm";
       b.innerHTML = `<span>★ You're one of the first ${FOUNDING} people to join swishline. Your founding member badge stays on your account for good.</span>`;

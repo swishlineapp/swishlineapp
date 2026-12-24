@@ -578,6 +578,7 @@ def player_page(pl, model):
     <div class="injline"{'' if pl.get('inj') else ' hidden'}><span class="injslot" data-pid="{pl['id']}" data-long="1">{inj_pill((pl.get('inj') or {}).get('status'), (pl.get('inj') or {}).get('ret'))}</span> <span class="muted small">on the latest injury report</span></div>
     {next_html}
     <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn" type="button" id="share">↗ Share</button><button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
+    {'<p class="soc" id="soc-f" hidden></p>' if accounts_cfg().get("enabled") else ''}
   </div>
 </section>
 <div class="tiles">{tiles}</div>
@@ -589,7 +590,7 @@ def player_page(pl, model):
     <div class="controls">
       <div class="seg" id="pchips"></div>
       <div class="linebox"><button id="side" class="side" type="button" aria-label="Switch over or under" title="Tap to switch Over / Under">Over</button><button id="minus" aria-label="Lower">−</button><input id="line" type="number" step="0.5" min="0"><button id="plus" aria-label="Raise">+</button></div>
-      <div class="filt" id="filt"></div>{'<button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button>' if accounts_cfg().get("enabled") else ''}
+      <div class="filt" id="filt"></div>{'<button class="pbtn sv" type="button" id="saveln" hidden>☆ Save line</button><p class="soc" id="soc-l" hidden></p>' if accounts_cfg().get("enabled") else ''}
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
@@ -1346,6 +1347,10 @@ def account_page(model, cfg):
         <label class="acc-lbl" for="prof-h">Handle</label>
         <div class="prof-at"><span>@</span><input class="acc-in" id="prof-h" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="e.g. hooper23"></div>
         <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _.</p>
+        <label class="acc-lbl">Profile picture</label>
+        <div class="prof-pic"><button class="acc-btn ghost" type="button" id="prof-up">Upload a photo</button><button class="acc-btn ghost" type="button" id="prof-rm" hidden>Remove photo</button>
+          <input type="file" id="prof-file" accept="image/jpeg,image/png,image/webp" hidden></div>
+        <p class="acc-fine">Or skip it and use a jersey number. Photos are cropped square and shrunk. Please only use a picture you have the right to share: no other people without their OK, no logos, nothing offensive.</p>
         <div class="prof-row">
           <div><label class="acc-lbl" for="prof-num">Jersey number</label><input class="acc-in" id="prof-num" inputmode="numeric" maxlength="2" placeholder="23"></div>
           <div><label class="acc-lbl" for="prof-team">Colour</label><select class="acc-in" id="prof-team"></select></div>

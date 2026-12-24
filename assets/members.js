@@ -22,6 +22,7 @@
   const accBoard = document.getElementById("acc-board");
   const accStart = document.getElementById("acc-start");
   if (!followBtn && !myp && !accFollows && !saveBtn && !board && !accBoard) return;
+  socialCounts();   // everyone sees the counts, signed in or not
 
   /* Not signed in: the Follow button asks them to join, then brings them back. */
   if (!signedIn && accFollows) {
@@ -308,5 +309,44 @@
         if (repaintFollows) repaintFollows();
       });
     }
+  }
+
+  /* ---- live counts on player pages: how many members follow him / saved this exact line (totals only, never who) ---- */
+  function socialCounts() {
+    const fEl = document.getElementById("soc-f"), lEl = document.getElementById("soc-l");
+    if (!fEl || !cfg[0] || !cfg[1] || !followBtn) return;
+    const slug = followBtn.dataset.slug;
+    let data = null, inFlight = false;
+    const plural = (n, one, many) => n === 1 ? one : many;
+    function paint() {
+      if (!data) return;
+      const f = data.follows || 0;
+      fEl.hidden = false;
+      fEl.innerHTML = f ? `<b>${f}</b> ${plural(f, "member follows", "members follow")} him` : `No one follows him yet. <b>Be the first.</b>`;
+      const p = window.slProp;
+      if (!lEl || !p || !p.gd || !lEl.previousElementSibling || lEl.previousElementSibling.hidden) { if (lEl) lEl.hidden = true; return; }
+      const row = (data.lines || []).find(x => x.m === p.m && Number(x.l) === Number(p.l) && x.s === p.s);
+      const n = row ? row.n : 0;
+      lEl.hidden = false;
+      lEl.innerHTML = n ? `<b>${n}</b> ${plural(n, "member", "members")} saved this line for the next game` : `No one has saved this line yet. <b>Be the first.</b>`;
+    }
+    async function load() {
+      if (inFlight || document.hidden) return;
+      inFlight = true;
+      try {
+        const gd = (window.slProp && window.slProp.gd) || null;
+        const r = await fetch(cfg[0] + "/rest/v1/rpc/player_social", {
+          method: "POST", headers: { apikey: cfg[1], Authorization: "Bearer " + cfg[1], "Content-Type": "application/json" },
+          body: JSON.stringify({ p_slug: slug, p_date: gd }) });
+        if (r.ok) { data = await r.json(); paint(); }
+      } catch (e) { /* counts are a nice-to-have */ }
+      inFlight = false;
+    }
+    window.addEventListener("sl-prop", paint);
+    // refresh after the visitor follows or saves, and every minute while the page is open
+    document.addEventListener("click", e => { if (e.target.closest(".pbtn.fol, #saveln")) setTimeout(load, 1500); });
+    setInterval(load, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    load();
   }
 })();
