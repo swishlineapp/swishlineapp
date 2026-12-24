@@ -23,6 +23,50 @@
     $("acc-intro").after(p);
   });
 
+  /* ---- profile: display name, @handle, jersey-style avatar ---- */
+  const BLOCK = /(fuck|shit|bitch|cunt|nigg|fag|whore|slut|dick|pussy|rape|nazi|hitler|porn|sex|kill)/i;
+  function profile(user, prof) {
+    const box = $("prof"); if (!box) return;
+    const teams = JSON.parse(box.dataset.teams || "{}");
+    const sel = $("prof-team");
+    sel.innerHTML = `<option value="">swishline violet</option>` + Object.keys(teams).map(t => `<option value="${t}">${t}</option>`).join("");
+    const paint = () => {
+      const av = $("prof-av"), num = prof.avatar_num, col = (prof.avatar_team && teams[prof.avatar_team]) || "#6D3BFF";
+      av.style.setProperty("--tc", col);
+      av.textContent = num || (prof.display_name || "?").trim().slice(0, 1).toUpperCase() || "?";
+      $("prof-name").textContent = prof.display_name || "Member #" + prof.member_no;
+      $("prof-handle").textContent = prof.handle ? "@" + prof.handle : "Add a handle so friends can find you";
+      $("prof-badge").innerHTML = prof.member_no <= FOUNDING ? '<span class="fm-badge">★ Founding member</span>' : "";
+    };
+    paint();
+    const open = on => { $("prof-form").hidden = !on; $("prof-edit").hidden = on; if (on) {
+      $("prof-dn").value = prof.display_name || ""; $("prof-h").value = prof.handle || "";
+      $("prof-num").value = prof.avatar_num || ""; sel.value = prof.avatar_team || ""; $("prof-dn").focus(); } };
+    $("prof-edit").onclick = () => open(true);
+    $("prof-cancel").onclick = () => { open(false); say($("prof-msg"), ""); };
+    // live preview while editing
+    const preview = () => { const av = $("prof-av"); av.style.setProperty("--tc", teams[sel.value] || "#6D3BFF");
+      av.textContent = $("prof-num").value.replace(/\D/g, "") || ($("prof-dn").value.trim().slice(0, 1).toUpperCase() || "?"); };
+    ["prof-num", "prof-dn"].forEach(id => $(id).oninput = preview); sel.onchange = preview;
+    $("prof-h").oninput = () => { $("prof-h").value = $("prof-h").value.toLowerCase().replace(/[^a-z0-9_]/g, ""); };
+    $("prof-form").onsubmit = async e => {
+      e.preventDefault();
+      const m = $("prof-msg");
+      const dn = $("prof-dn").value.trim().replace(/\s+/g, " "), h = $("prof-h").value.trim(), num = $("prof-num").value.trim(), team = sel.value;
+      if (dn.length > 30) return say(m, "Display name: 30 characters at most.", true);
+      if (h && !/^[a-z0-9_]{3,20}$/.test(h)) return say(m, "Handle: 3 to 20 lowercase letters, numbers or _.", true);
+      if (h && /(swishline|admin|support|official|moderator|staff|nba)/.test(h)) return say(m, "That handle is reserved, please pick another.", true);
+      if (BLOCK.test(dn) || BLOCK.test(h)) return say(m, "Please keep your name and handle friendly.", true);
+      if (num && !/^\d{1,2}$/.test(num)) return say(m, "Jersey number: 0 to 99.", true);
+      const upd = { display_name: dn || null, handle: h || null, avatar_num: num || null, avatar_team: team || null };
+      $("prof-save").disabled = true; say(m, "Saving…");
+      const { error } = await sb.from("profiles").update(upd).eq("id", user.id);
+      $("prof-save").disabled = false;
+      if (error) return say(m, /duplicate|unique|23505/i.test(error.message + error.code) ? "That handle is taken, try another." : "Couldn't save that, please try again.", true);
+      Object.assign(prof, upd); paint(); open(false); say(m, "Profile saved ✓");
+    };
+  }
+
   /* ---- signed out ---- */
   const msg = $("acc-msg");
   function needAge() {
@@ -59,7 +103,7 @@
     $("acc-title").textContent = "You're in.";
     $("acc-intro").textContent = "Thanks for joining early. You'll keep your early-member status if swishline launches paid features.";
     $("acc-mail").textContent = user.email || "";
-    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in").eq("id", user.id).maybeSingle();
+    let { data: prof } = await sb.from("profiles").select("member_no, created_at, age_confirmed, marketing_opt_in, display_name, handle, avatar_num, avatar_team").eq("id", user.id).maybeSingle();
     // Choices made before a Google sign-in (or a link opened elsewhere) are saved now.
     const pending = store.get();
     if (prof && pending) {
@@ -79,10 +123,11 @@
     if (prof.member_no <= FOUNDING && !document.querySelector(".acc-card .fm-badge")) {
       const b = document.createElement("div");
       b.className = "acc-fm";
-      b.innerHTML = `<span class="fm-badge">★ Founding member</span><span>One of the first ${FOUNDING} people to join swishline. This badge stays on your account for good.</span>`;
+      b.innerHTML = `<span>★ You're one of the first ${FOUNDING} people to join swishline. Your founding member badge stays on your account for good.</span>`;
       $("acc-no").closest(".acc-card").prepend(b);
       $("acc-intro").textContent = "Thanks for joining early. You're a founding member, and you'll keep your early-member status if swishline launches paid features.";
     }
+    profile(user, prof);
     $("acc-since").textContent = new Date(prof.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
     $("acc-mkt2").checked = !!prof.marketing_opt_in;
     $("acc-age-ask").hidden = !!prof.age_confirmed;

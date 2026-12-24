@@ -861,3 +861,22 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .h2h i{font-style:normal;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--ink);font-size:13px}
 .h2h i.y{background:#dcfce7;color:#166534}.h2h i.n{background:#fee2e2;color:#991b1b}
 [data-theme="dark"] .h2h i.y{background:#14532d;color:#bbf7d0}[data-theme="dark"] .h2h i.n{background:#7f1d1d;color:#fecaca}
+
+/* member profile */
+.prof{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.prof-top{display:flex;align-items:center;gap:14px}
+.prof-av{flex:none}
+.prof-id{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.prof-id b{font-size:19px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof-id .muted{font-size:14px}
+.prof-id .fm-badge{align-self:flex-start;margin-top:2px}
+.prof-edit{width:auto!important;flex:none;padding:0 14px!important;height:38px!important;font-size:14px!important}
+.prof-form{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.prof-at{display:flex;align-items:center;gap:6px}
+.prof-at span{font-weight:800;color:var(--muted)}
+.prof-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prof-acts{display:flex;gap:8px;margin-top:12px}
+.prof-acts .acc-btn{flex:1}
+@media (max-width:480px){.prof-top{flex-wrap:wrap}.prof-edit{width:100%!important;order:3}}
+.prof-edit[hidden],.prof-form[hidden]{display:none!important}
+.prof-msg:empty{display:none}.prof-msg{margin:10px 0 0}

@@ -1309,6 +1309,7 @@ def popular_players(model, n=8):
 def account_page(model, cfg):
     conf = json.dumps({"url": cfg["supabase_url"], "key": cfg["supabase_anon_key"]})
     pop = E(json.dumps(popular_players(model)))
+    teams = E(json.dumps({t: color(t) for t in sorted({pl["team"] for pl in model["players"].values() if pl.get("team")})}))
     body = f"""<article class="tpage acc">
   <header class="thead"><div class="eyebrow">Your account</div><h1 id="acc-title">Join swishline</h1>
   <p id="acc-intro">Free, no password. Early members get a special offer if swishline ever launches paid features.</p></header>
@@ -1333,9 +1334,29 @@ def account_page(model, cfg):
     </form>
   </div>
   <div class="acc-box" id="acc-in" hidden>
+    <section class="prof" id="prof" data-teams="{teams}">
+      <div class="prof-top">
+        <span class="av av-lg jn prof-av" id="prof-av" style="--tc:#6D3BFF">?</span>
+        <div class="prof-id"><b id="prof-name">Your profile</b><span id="prof-handle" class="muted"></span><span id="prof-badge"></span></div>
+        <button class="acc-btn ghost prof-edit" type="button" id="prof-edit">Edit profile</button>
+      </div>
+      <form class="prof-form" id="prof-form" hidden novalidate>
+        <label class="acc-lbl" for="prof-dn">Display name</label>
+        <input class="acc-in" id="prof-dn" maxlength="30" autocomplete="nickname" placeholder="e.g. Arthur">
+        <label class="acc-lbl" for="prof-h">Handle</label>
+        <div class="prof-at"><span>@</span><input class="acc-in" id="prof-h" maxlength="20" autocapitalize="off" spellcheck="false" placeholder="e.g. hooper23"></div>
+        <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _.</p>
+        <div class="prof-row">
+          <div><label class="acc-lbl" for="prof-num">Jersey number</label><input class="acc-in" id="prof-num" inputmode="numeric" maxlength="2" placeholder="23"></div>
+          <div><label class="acc-lbl" for="prof-team">Colour</label><select class="acc-in" id="prof-team"></select></div>
+        </div>
+        <div class="prof-acts"><button class="acc-btn" type="submit" id="prof-save">Save profile</button><button class="acc-btn ghost" type="button" id="prof-cancel">Cancel</button></div>
+      </form>
+      <p class="acc-msg prof-msg" id="prof-msg" role="status"></p>
+    </section>
     <div class="acc-card">
       <div class="acc-no">Member <b id="acc-no">#…</b></div>
-      <div class="acc-row"><span>Email</span><b id="acc-mail"></b></div>
+      <div class="acc-row"><span>Email <small class="muted">(only you see this)</small></span><b id="acc-mail"></b></div>
       <div class="acc-row"><span>Member since</span><b id="acc-since"></b></div>
     </div>
     <label class="acc-chk"><input type="checkbox" id="acc-mkt2"> <span>Email me when swishline launches paid features, with my early-member offer.</span></label>
