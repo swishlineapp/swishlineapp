@@ -841,3 +841,9 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
   .mnav a{flex:none;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
   .mnav a.on{color:var(--violet-ink);background:var(--violet-soft)}
 }
+
+/* founding member badge */
+.fm-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#6D3BFF,#9B7BFF);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.01em;white-space:nowrap}
+.acc-fm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.acc-spots{margin:10px auto 0;font-size:14.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.acc-spots b{color:var(--ink)}

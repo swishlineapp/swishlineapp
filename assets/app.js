@@ -19,7 +19,7 @@
         if (document.querySelector(".nudge")) return;
         const card = document.createElement("aside");
         card.className = "nudge";
-        card.innerHTML = `<div><b>Track your lines, free</b><span>Save any line to your board and we'll mark it ✓ or ✗ after the game. Takes 30 seconds.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
+        card.innerHTML = `<div><b>Track your lines, free</b><span>Save any line to your board and we'll mark it ✓ or ✗ after the game. The first 100 members get a founding badge.</span></div><a class="pbtn pri" href="${document.body.dataset.root}account/">Join free</a><button type="button" class="nudge-x" aria-label="Not now">×</button>`;
         document.body.appendChild(card);
         requestAnimationFrame(() => setTimeout(() => card.classList.add("on"), 60));
         card.querySelector(".nudge-x").onclick = () => { card.remove(); store.set("sl-nudge-off", String(Date.now() + 3 * 864e5)); };

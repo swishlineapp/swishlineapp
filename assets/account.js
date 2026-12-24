@@ -13,6 +13,16 @@
   };
   const say = (el, text, bad) => { el.textContent = text; el.classList.toggle("bad", !!bad); };
 
+  /* ---- founding members: the first 100 accounts keep a badge for good ---- */
+  const FOUNDING = 100;
+  sb.rpc("founding_spots_left").then(({ data, error }) => {
+    if (error || typeof data !== "number" || data <= 0 || !$("acc-in").hidden) return;
+    const p = document.createElement("p");
+    p.className = "acc-spots";
+    p.innerHTML = `<span class="fm-badge">★ Founding member</span> The first ${FOUNDING} members keep this badge for good. <b>${data} of ${FOUNDING} spots left.</b>`;
+    $("acc-intro").after(p);
+  });
+
   /* ---- signed out ---- */
   const msg = $("acc-msg");
   function needAge() {
@@ -65,6 +75,14 @@
     if (back && /^\/[a-z0-9\-\/]*$/.test(back)) { location.replace(back); return; }
     window.dispatchEvent(new Event("sl-member"));
     $("acc-no").textContent = "#" + prof.member_no;
+    document.querySelectorAll(".acc-spots").forEach(x => x.remove());
+    if (prof.member_no <= FOUNDING && !document.querySelector(".acc-card .fm-badge")) {
+      const b = document.createElement("div");
+      b.className = "acc-fm";
+      b.innerHTML = `<span class="fm-badge">★ Founding member</span><span>One of the first ${FOUNDING} people to join swishline. This badge stays on your account for good.</span>`;
+      $("acc-no").closest(".acc-card").prepend(b);
+      $("acc-intro").textContent = "Thanks for joining early. You're a founding member, and you'll keep your early-member status if swishline launches paid features.";
+    }
     $("acc-since").textContent = new Date(prof.created_at).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
     $("acc-mkt2").checked = !!prof.marketing_opt_in;
     $("acc-age-ask").hidden = !!prof.age_confirmed;
