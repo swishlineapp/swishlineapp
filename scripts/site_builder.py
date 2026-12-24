@@ -392,7 +392,7 @@ def form_html(model, team):
 
 
 # -------------------------------------------------------------------- pages
-def home_page(model):
+def home_page(model, sm=None):
     trends, links = model["trends"], model["links"]
     by_streak = sorted(trends, key=lambda t: t["streak"], reverse=True)
     lead = by_streak[0] if by_streak else None
@@ -439,6 +439,7 @@ def home_page(model):
   {lead_html}
   <aside class="box rail">{sec('More streaks', '<a class="link" href="trends/">All</a>')}{rail}</aside>
 </section>
+{home_calls(model, sm)}
 <section>
   {sec('Top trends tonight', '<a class="link" href="trends/">See all trends</a>')}
   <p class="intro muted">Players who cleared the same mark in at least 8 of their last 10 games.</p>
@@ -592,6 +593,7 @@ def player_page(pl, model):
     </div>
     <div class="est" id="est" hidden></div>
     <div class="mup" id="mup" hidden></div>
+    <div class="h2h" id="h2h" hidden></div>
     {ctx_html}
     <div class="rates" id="rates"></div>
     <div class="wo" id="wo" hidden></div>
@@ -1406,18 +1408,46 @@ def _pct(x):
     return f"{round(x)}%"
 
 
+def tc_row(model, c, pre="../", rank=True):
+    pl = model["players"].get(c["id"]) or {}
+    res = {"hit": '<span class="tc-r hit">✓</span>', "miss": '<span class="tc-r miss">✗</span>', "void": '<span class="tc-r void">–</span>'}.get(c["r"], "")
+    val = f'<small>{c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}</small>' if c["v"] is not None else ""
+    return (f'<a class="tc-row" href="{pre}{call_link(c)}">{f"""<span class="tc-k">{c["top"]}</span>""" if rank and c.get("top") else ""}{avatar(c["n"], c["t"], "sm", pl.get("num"))}'
+            f'<span class="tc-main"><b>{E(c["n"])}</b><span>{E(call_text(c))}</span><small>{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {E(_l10(model, c))}</small></span>'
+            f'<span class="tc-p">{c["c"]}%</span>{res}{val}</a>')
+
+
+def home_calls(model, sm):
+    """Homepage strip: tonight's 3 strongest calls and the running record."""
+    if not sm:
+        return ""
+    today, top = tonight_calls(model, sm)
+    if not top:
+        return ""
+    rec = (f'<span class="muted small">Record: <b>{sm["top_hits"]} of {sm["top_n"]}</b> came true</span>' if sm["top_n"] else '<span class="muted small">Tracked publicly from tonight</span>')
+    return (f'<section class="home-calls">{sec("Top calls tonight", f"""<a class="link" href="top-calls/">All 10</a>""")}'
+            f'<div class="hc-rec">{rec} · <a href="accuracy/">accuracy</a></div>'
+            f'<div class="tc-list">{"".join(tc_row(model, c, pre="") for c in top[:3])}</div></section>')
+
+
+def tonight_calls(model, sm):
+    today = next((d for d in sm["nights"] if d["date"] == model.get("slate_date")), None)
+    return today, sorted([c for c in (today or {}).get("calls", []) if c.get("top")], key=lambda c: c["top"])
+
+
 def top_calls_page(model, sm):
     nights = sm["nights"]
-    today = next((d for d in nights if d["date"] == model.get("slate_date")), None)
-    top = sorted([c for c in (today or {}).get("calls", []) if c.get("top")], key=lambda c: c["top"])
-    rows = ""
-    for c in top:
-        pl = model["players"].get(c["id"]) or {}
-        res = {"hit": '<span class="tc-r hit">✓</span>', "miss": '<span class="tc-r miss">✗</span>'}.get(c["r"], "")
-        val = f'<small>{c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}</small>' if c["v"] is not None else ""
-        rows += (f'<a class="tc-row" href="../{call_link(c)}"><span class="tc-k">{c["top"]}</span>{avatar(c["n"], c["t"], "sm", pl.get("num"))}'
-                 f'<span class="tc-main"><b>{E(c["n"])}</b><span>{E(call_text(c))}</span><small>{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {E(_l10(model, c))}</small></span>'
-                 f'<span class="tc-p">{c["c"]}%</span>{res}{val}</a>')
+    today, top = tonight_calls(model, sm)
+    rows = "".join(tc_row(model, c) for c in top)
+    # the 5 strongest calls for each stat (all of them count on the accuracy page)
+    from track import STATS, LABEL
+    bystat = ""
+    if today:
+        for k in STATS:
+            xs = sorted([c for c in today["calls"] if c["k"] == k], key=lambda c: (-c["c"], c["n"]))[:5]
+            if xs:
+                bystat += f'<div class="tc-stat"><h3>{E(LABEL[k].capitalize() if k != "pra" else "PTS+REB+AST")}</h3><div class="tc-list">{"".join(tc_row(model, c, rank=False) for c in xs)}</div></div>'
+
     if not rows:
         rows = ('<p class="muted tc-empty">Tonight\'s top calls appear here once the next slate is set, and stay fixed from the first tip-off.</p>'
                 if not today else '<p class="muted tc-empty">No calls were recorded for tonight before the first game started.</p>')
@@ -1439,6 +1469,7 @@ def top_calls_page(model, sm):
 <p class="muted">The 10 outcomes the swishline estimate is most sure about in tonight's games, one per player. They're chosen automatically from the stats, locked when the first game tips off, and graded after the games. No odds and no bookmakers: just what the numbers say.</p></section>
 {rec}
 <div class="tc-list">{rows}</div>
+{f'<section class="tc-bystat">{sec("Strongest calls by stat")}<p class="muted small">The 5 calls the estimate is most sure about for each stat. These aren\'t part of the top-10 record, but every one of them counts on the <a href="../accuracy/">accuracy page</a>.</p><div class="tc-stats">{bystat}</div></section>' if bystat else ''}
 {f'<section class="tc-hist">{sec("Earlier nights")}{past}</section>' if past else ''}
 <p class="muted small tc-foot">How sure the estimate is comes from each player's minutes, recent form, tonight's opponent and who's out. See <a href="../accuracy/">how accurate it has been</a> and <a href="../about/#estimate">how it works</a>. For fun and information only.</p>
 """
@@ -1572,14 +1603,14 @@ def write_site(model, root: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
-    w(root / "index.html", home_page(model))
+    import track
+    sm = track.summary(track.update(model, root, est_pct))
+    w(root / "index.html", home_page(model, sm))
     w(root / "trends" / "index.html", trends_page(model))
     w(root / "teams" / "index.html", teams_page(model))
     w(root / "games" / "index.html", games_index(model))
     for t in model.get("team_info", {}).values():
         w(root / "teams" / t["slug"] / "index.html", team_page(t, model))
-    import track
-    sm = track.summary(track.update(model, root, est_pct))
     w(root / "top-calls" / "index.html", top_calls_page(model, sm))
     w(root / "accuracy" / "index.html", accuracy_page(model, sm))
     w(root / "about" / "index.html", text_page(model, "about", "About", "What swishline is: a free NBA stats site with every player's game logs, last 10 games, hit rates and streaks. Where the data comes from and how the estimate works.", ABOUT))

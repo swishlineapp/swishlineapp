@@ -455,6 +455,20 @@
         mup.innerHTML = `<span class="rk ${tag}">${rk}</span><span><b>Matchup:</b> ${esc(P.mu.opp)} gives up the ${word} ${MARKETS[market].toLowerCase()} to ${esc(P.mu.pos)} <small>(${val} a game, all ${esc(P.mu.pos)} combined)</small></span>`;
       }
     }
+    /* head-to-head: every game against tonight's opponent this season, for the chosen stat */
+    const h2 = $("h2h");
+    if (h2) {
+      const idx = P.log.map((g, i) => i).filter(i => nextOpp && P.log[i][C.opp] === nextOpp && P.log[i][C.min] > 0);
+      h2.hidden = !idx.length;
+      if (idx.length) {
+        const cells = idx.slice(0, 6).map(i => {
+          const x = vAll[i], ok = market in YESNO ? x >= YESNO[market] : clears(x, line);
+          return `<i class="${ok ? "y" : "n"}" title="${esc(P.log[i][C.date])}">${market in YESNO ? (ok ? "✓" : "✗") : x}</i>`;
+        }).join("");
+        const hitN = idx.filter(i => market in YESNO ? vAll[i] >= YESNO[market] : clears(vAll[i], line)).length;
+        h2.innerHTML = `<span><b>vs ${esc(nextOpp)} this season:</b> ${hitN} of ${idx.length}</span><span class="h2h-c">${cells}</span>`;
+      }
+    }
     /* without-teammate splits: games this season when tonight's absent teammate didn't play */
     const wo = $("wo");
     if (wo) {
