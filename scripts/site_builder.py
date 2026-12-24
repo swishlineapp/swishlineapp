@@ -637,12 +637,17 @@ def player_page(pl, model):
 # Settings chosen and tested by backtest (scripts/backtest: fitted on games before 20 Nov 2026,
 # tested on the 40,792 predictions after it): beats last-10 and season hit rates for every stat.
 EST = {"wm": 0.5, "ko": 80, "kd": 80, "c_min": 1.0, "w_ret": 0.6, "gap": 14, "cal_a": 0.90, "cal_b": -0.09,
-       "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4}}
-EST_STATS = ("pts", "reb", "ast", "fg3m", "pra")
+       "disp": {"pts": 3.6, "reb": 1.6, "ast": 1.3, "fg3m": 1.3, "pra": 3.4,
+                # added Dec 24, backtested on December games with earlier games only: each beats the last-10
+                # hit rate and the shared calibration fits them (stl .533 vs .552, blk .412 vs .430,
+                # tov .566 vs .587, sb .573 vs .597, pr .687 vs .706, pa .680 vs .700, ra .656 vs .682 log loss)
+                "stl": 1.3, "blk": 1.2, "tov": 1.3, "sb": 1.3, "pr": 3.5, "pa": 3.5, "ra": 1.6}}
+EST_STATS = ("pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "tov", "pr", "pa", "ra", "sb")
+EST_PARTS = {"pra": ("pts", "reb", "ast"), "pr": ("pts", "reb"), "pa": ("pts", "ast"), "ra": ("reb", "ast"), "sb": ("stl", "blk")}
 
 
 def _stat(e, k):
-    return e["pts"] + e["reb"] + e["ast"] if k == "pra" else e[k]
+    return sum(e.get(x) or 0 for x in EST_PARTS[k]) if k in EST_PARTS else (e.get(k) or 0)
 
 
 def nb_tail(mu, var, t):
@@ -838,8 +843,9 @@ def est_inputs(pl, model):
     for k in EST_STATS:
         vals = [_stat(e, k) for e in log]
         mu = sum(vals) / tot_min * pmin
-        if b and b in opp and teams:
-            parts = ("pts", "reb", "ast") if k == "pra" else (k,)
+        parts = EST_PARTS.get(k, (k,))
+        # opponent adjustment only for stats the defence table tracks (not steals, blocks, turnovers)
+        if b and b in opp and teams and all(x in opp[b] for x in parts):
             o = sum(opp[b][x] for x in parts)
             lg = sum(sum(t[b][x] for x in parts) for t in teams) / len(teams)
             n = opp.get("_n", 0)
@@ -1595,6 +1601,7 @@ ABOUT = """
 <h2>How the estimate works</h2>
 <p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season, only the games since he came back if he just returned from an absence, plus extra minutes when a regular teammate is listed as out), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
 <p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
+<p>Steals, blocks, turnovers and the two-stat combos (PTS+REB, PTS+AST, REB+AST, STL+BLK) were added in December and tested the same way on December's games: each one beat the last-10 hit rate. For steals, blocks and turnovers the estimate doesn't adjust for the opponent.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
 <h2 id="support">Help swishline stay free</h2>
