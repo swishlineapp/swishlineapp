@@ -8,7 +8,9 @@ For each player in data/p it:
      CC0, public domain, CC BY or CC BY-SA,
   4. saves a 256x256 WebP crop to assets/ph/<slug>.webp and the credit to data/photos.json.
 Visitors' browsers load the copy from swishline.app, so nothing is requested from Wikimedia when someone visits.
-Players listed in data/photos_block.json (wrong person, old team, bad shot ...) are skipped and their files removed.
+Players listed in data/photos_block.json (wrong person, old team, bad shot ...) are skipped and their files removed
+(entries with "crop": "top" are kept but cropped from the top instead of around the detected face).
+The site only shows photos listed in data/photos_ok.json: every photo is checked by eye before it goes live.
 Usage: python scripts/fetch_photos.py [--all]   (--all re-checks players already done)
 """
 import html
@@ -156,12 +158,14 @@ def main():
     found = 0
     for slug, name in players:
         path = os.path.join(OUT_DIR, slug + ".webp")
-        if slug in block:
+        top_only = (block.get(slug) or {}).get("crop") == "top"   # reviewed: the face detector misses, a top crop is fine
+        if slug in block and not top_only:
             db.pop(slug, None)
             if os.path.exists(path):
                 os.remove(path)
             continue
-        if slug in db and not redo and (db[slug].get("file") is None or os.path.exists(path)):
+        crop_changed = top_only != (db.get(slug, {}).get("crop") == "top")
+        if slug in db and not redo and not crop_changed and (db[slug].get("file") is None or os.path.exists(path)):
             continue
         title, fname = find_page(name)
         rec = {"name": name, "checked": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "file": None}
@@ -172,7 +176,7 @@ def main():
             if ii and OK_LICENCE.match(lic):
                 data = get(ii.get("thumburl") or ii["url"], raw=True)
                 img = Image.open(io.BytesIO(data)).convert("RGB") if data else None
-                crop = face_crop(img) if img else None
+                crop = (square_crop(img) if top_only else face_crop(img)) if img else None
                 if crop is None:
                     rec["skipped"] = "no clear face" if img else "download failed"
                     if os.path.exists(path):
@@ -186,6 +190,8 @@ def main():
                         "licence": lic, "licence_url": strip_html(meta.get("LicenseUrl", {}).get("value")),
                         "taken": strip_html(meta.get("DateTimeOriginal", {}).get("value"))[:10],
                     })
+                    if top_only:
+                        rec["crop"] = "top"
                     found += 1
             else:
                 rec["skipped"] = f"licence '{lic}'" if ii else "no file info"
