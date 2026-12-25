@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install image library
-        run: pip install --quiet "pillow>=11,<13"
+        run: pip install --quiet "pillow>=11,<13" numpy opencv-python-headless
 
       - name: Find and save photos
         run: python scripts/fetch_photos.py ${{ inputs.all && '--all' || '' }}

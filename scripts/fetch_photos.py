@@ -23,7 +23,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+import numpy as np
 from PIL import Image
+
+try:
+    import cv2
+    FACES = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+except Exception:  # no OpenCV: fall back to a plain top crop
+    cv2 = FACES = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "assets", "ph")
@@ -82,13 +89,33 @@ def find_page(name):
 def file_info(fname):
     d = get("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "titles": "File:" + fname, "prop": "imageinfo",
-        "iiprop": "url|extmetadata|size", "iiurlwidth": 400})
+        "iiprop": "url|extmetadata|size", "iiurlwidth": 1400})
     pages = ((d or {}).get("query") or {}).get("pages", {})
     for p in pages.values():
         ii = (p.get("imageinfo") or [None])[0]
         if ii:
             return ii
     return None
+
+
+def face_crop(img):
+    """Square crop around the biggest clear face (head and shoulders). None if there is no clear face,
+    or if the face is so small that the crop would be blurry."""
+    if FACES is None:
+        return square_crop(img)
+    w, h = img.size
+    gray = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)
+    faces = FACES.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=7, minSize=(max(40, w // 25),) * 2)
+    if len(faces) == 0:
+        return None
+    fx, fy, fw, fh = max(faces, key=lambda f: f[2] * f[3])
+    side = min(int(fw * 2.6), w, h)
+    if side < 170:                       # the face is tiny in the photo: the crop would be blurry
+        return None
+    cx, cy = fx + fw / 2, fy + fh * 0.7  # a little below the face centre, so the chin and shoulders show
+    left = int(min(max(cx - side / 2, 0), w - side))
+    top = int(min(max(cy - side / 2, 0), h - side))
+    return img.crop((left, top, left + side, top + side))
 
 
 def square_crop(img):
@@ -130,9 +157,14 @@ def main():
             lic = strip_html(meta.get("LicenseShortName", {}).get("value"))
             if ii and OK_LICENCE.match(lic):
                 data = get(ii.get("thumburl") or ii["url"], raw=True)
-                if data:
-                    img = Image.open(io.BytesIO(data)).convert("RGB")
-                    square_crop(img).resize((256, 256), Image.LANCZOS).save(path, "WEBP", quality=82, method=6)
+                img = Image.open(io.BytesIO(data)).convert("RGB") if data else None
+                crop = face_crop(img) if img else None
+                if crop is None:
+                    rec["skipped"] = "no clear face" if img else "download failed"
+                    if os.path.exists(path):
+                        os.remove(path)
+                else:
+                    crop.resize((256, 256), Image.LANCZOS).save(path, "WEBP", quality=82, method=6)
                     rec.update({
                         "file": fname, "page": title,
                         "src": ii.get("descriptionurl") or "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(fname),
