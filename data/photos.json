@@ -117,10 +117,16 @@
   "taken": "2022-10-21"
  },
  "alex-karaban": {
+  "author": "The White House",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Alex_Karaban_White_House_(cropped).jpg",
+  "licence": "Public domain",
+  "licence_url": "",
   "name": "Alex Karaban",
-  "skipped": "no clear face"
+  "page": "Alex Karaban",
+  "src": "https://commons.wikimedia.org/wiki/File:Alex_Karaban_White_House_(cropped).jpg",
+  "taken": "2023-05-26"
  },
  "alex-morales": {
   "checked": "2026-12-25",
@@ -166,10 +172,16 @@
   "taken": "23 August "
  },
  "amen-thompson": {
+  "author": "Pikraken",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Amen_Thompson_2026.jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "name": "Amen Thompson",
-  "skipped": "no clear face"
+  "page": "Amen Thompson",
+  "src": "https://commons.wikimedia.org/wiki/File:Amen_Thompson_2026.jpg",
+  "taken": "2026-01-23"
  },
  "andre-drummond": {
   "author": "Chensiyuan",
@@ -216,10 +228,16 @@
   "taken": "2019-12-04"
  },
  "anthony-black": {
+  "author": "Gamecock Central",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Anthony_Black.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Anthony Black",
-  "skipped": "no clear face"
+  "page": "Anthony Black (basketball)",
+  "src": "https://commons.wikimedia.org/wiki/File:Anthony_Black.jpg",
+  "taken": "2023-02-04"
  },
  "anthony-davis": {
   "author": "All-Pro Reels",
@@ -282,29 +300,29 @@
   "src": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_drives.jpg",
   "taken": "2023-11-25"
  },
- "ayo-dosunmu": {
-  "author": "All-Pro Reels",
+ "baba-miller": {
+  "author": "TigerNet.com",
   "checked": "2026-12-25",
   "crop": "top",
-  "file": "Ayo_Dosunmu_with_the_Chicago_Bulls_in_January_1,_2022.jpg",
+  "file": "Baba_Miller_2024.jpg",
   "licence": "CC BY-SA 2.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Ayo Dosunmu",
-  "page": "Ayo Dosunmu",
-  "src": "https://commons.wikimedia.org/wiki/File:Ayo_Dosunmu_with_the_Chicago_Bulls_in_January_1,_2022.jpg",
-  "taken": "2022-01-01"
- },
- "baba-miller": {
-  "checked": "2026-12-25",
-  "file": null,
   "name": "Baba Miller",
-  "skipped": "no clear face"
+  "page": "Baba Miller",
+  "src": "https://commons.wikimedia.org/wiki/File:Baba_Miller_2024.jpg",
+  "taken": "2024-02-26"
  },
  "bam-adebayo": {
+  "author": "File:Bam Adebayo.jpg: Joe Glorioso\nderivative work: Shakeydeal33",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Bam_Adebayo_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Bam Adebayo",
-  "skipped": "no clear face"
+  "page": "Bam Adebayo",
+  "src": "https://commons.wikimedia.org/wiki/File:Bam_Adebayo_(cropped).jpg",
+  "taken": "2020-03-08"
  },
  "ben-saraf": {
   "author": "Sandro Halank, Wikimedia Commons",
@@ -482,10 +500,16 @@
   "skipped": "no clear face"
  },
  "buddy-hield": {
+  "author": "Jmnutt",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Buddy_Playing_for_the_Bahamas_2023_(cropped).jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "name": "Buddy Hield",
-  "skipped": "no clear face"
+  "page": "Buddy Hield",
+  "src": "https://commons.wikimedia.org/wiki/File:Buddy_Playing_for_the_Bahamas_2023_(cropped).jpg",
+  "taken": "2023-08-23"
  },
  "cade-cunningham": {
   "author": "Chensiyuan",
@@ -531,16 +555,28 @@
   "name": "Cam Christie"
  },
  "cam-spencer": {
+  "author": "The White House",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "SpencerWH.jpg",
+  "licence": "Public domain",
+  "licence_url": "",
   "name": "Cam Spencer",
-  "skipped": "no clear face"
+  "page": "Cam Spencer",
+  "src": "https://commons.wikimedia.org/wiki/File:SpencerWH.jpg",
+  "taken": "2024-09-10"
  },
  "cam-thomas": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Cameron_Thomas_(51874870188)_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Cam Thomas",
-  "skipped": "no clear face"
+  "page": "Cam Thomas",
+  "src": "https://commons.wikimedia.org/wiki/File:Cameron_Thomas_(51874870188)_(cropped).jpg",
+  "taken": "2022-02-10"
  },
  "cam-whitmore": {
   "author": "All-Pro Reels",
@@ -713,10 +749,16 @@
   "taken": "2019-10-30"
  },
  "coby-white": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "White_with_the_Chicago_Bulls_on_January_2022.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Coby White",
-  "skipped": "no clear face"
+  "page": "Coby White",
+  "src": "https://commons.wikimedia.org/wiki/File:White_with_the_Chicago_Bulls_on_January_2022.jpg",
+  "taken": "2022-01-01"
  },
  "cody-williams": {
   "checked": "2026-12-25",
@@ -840,10 +882,16 @@
   "taken": "2021-10-12"
  },
  "daniss-jenkins": {
+  "author": "Pikraken",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Daniss_Jenkins_01072026_(cropped).jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "name": "Daniss Jenkins",
-  "skipped": "no clear face"
+  "page": "Daniss Jenkins",
+  "src": "https://commons.wikimedia.org/wiki/File:Daniss_Jenkins_01072026_(cropped).jpg",
+  "taken": "2026-01-07"
  },
  "darius-acuff-jr": {
   "author": "Inside Arkansas",
@@ -857,10 +905,16 @@
   "taken": "2025-11-06"
  },
  "darius-garland": {
+  "author": "DeAndre Patrick",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Darius_Garland_2021-2022.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "name": "Darius Garland",
-  "skipped": "no clear face"
+  "page": "Darius Garland",
+  "src": "https://commons.wikimedia.org/wiki/File:Darius_Garland_2021-2022.jpg",
+  "taken": "2022-02-01"
  },
  "daron-holmes-ii": {
   "author": "SneakinDeacon",
@@ -874,10 +928,16 @@
   "taken": "2022-12-07"
  },
  "darryn-peterson": {
+  "author": "Peter Zhan",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "DARRYN_PETERSON_sets_up_for_a_shot_against_the_LA_Clippers,_November_17,_2026.jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "name": "Darryn Peterson",
-  "skipped": "no clear face"
+  "page": "Darryn Peterson",
+  "src": "https://commons.wikimedia.org/wiki/File:DARRYN_PETERSON_sets_up_for_a_shot_against_the_LA_Clippers,_November_17,_2026.jpg",
+  "taken": "2026-11-17"
  },
  "david-jones": {
   "checked": "2026-12-25",
@@ -885,10 +945,16 @@
   "name": "David Jones"
  },
  "day-ron-sharpe": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Dayron_Sharpe_(51833854120)_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Day'Ron Sharpe",
-  "skipped": "no clear face"
+  "page": "Day'Ron Sharpe",
+  "src": "https://commons.wikimedia.org/wiki/File:Dayron_Sharpe_(51833854120)_(cropped).jpg",
+  "taken": "2022-01-19"
  },
  "de-aaron-fox": {
   "author": "NewishIdeas",
@@ -969,10 +1035,16 @@
   "taken": "2022-02-19"
  },
  "deni-avdija": {
+  "author": "MxMcPhoto",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Deni-Avdija.jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "name": "Deni Avdija",
-  "skipped": "no clear face"
+  "page": "Deni Avdija",
+  "src": "https://commons.wikimedia.org/wiki/File:Deni-Avdija.jpg",
+  "taken": "2026-11-07"
  },
  "dennis-schroder": {
   "author": "Steffen Prößdorf, crop by CalDoesIt",
@@ -998,10 +1070,16 @@
   "taken": "2025-03-31"
  },
  "derrick-jones-jr": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Derrick_Jones_Jr_2022.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Derrick Jones Jr.",
-  "skipped": "no clear face"
+  "page": "Derrick Jones Jr.",
+  "src": "https://commons.wikimedia.org/wiki/File:Derrick_Jones_Jr_2022.jpg",
+  "taken": "2022-01-01"
  },
  "derrick-white": {
   "author": "The White House",
@@ -1024,18 +1102,6 @@
   "page": "Desmond Bane",
   "src": "https://commons.wikimedia.org/wiki/File:Desmond_Bane,_Magic_vs_Raptors.png",
   "taken": "2026-02-05"
- },
- "devin-booker": {
-  "author": "Clément Bardot",
-  "checked": "2026-12-25",
-  "crop": "top",
-  "file": "Devin_Booker,_Olympic_Games_2024_(cropped).jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Devin Booker",
-  "page": "Devin Booker",
-  "src": "https://commons.wikimedia.org/wiki/File:Devin_Booker,_Olympic_Games_2024_(cropped).jpg",
-  "taken": "2024-08-03"
  },
  "devin-carter": {
   "author": "Gamecock Central",
@@ -1082,10 +1148,16 @@
   "taken": "2022-08-11"
  },
  "dominick-barlow": {
+  "author": "Pikraken",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Dominick_Barlow_2025.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "name": "Dominick Barlow",
-  "skipped": "no clear face"
+  "page": "Dominick Barlow",
+  "src": "https://commons.wikimedia.org/wiki/File:Dominick_Barlow_2025.jpg",
+  "taken": "2025-11-14"
  },
  "donovan-clingan": {
   "author": "The White House",
@@ -1116,10 +1188,16 @@
   "taken": "2025-02-19"
  },
  "draymond-green": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Draymond_Green_2022.jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "Draymond Green",
-  "skipped": "no clear face"
+  "page": "Draymond Green",
+  "src": "https://commons.wikimedia.org/wiki/File:Draymond_Green_2022.jpg",
+  "taken": "2022-02-19"
  },
  "drew-peterson": {
   "checked": "2026-12-25",
@@ -1280,10 +1358,16 @@
   "taken": "2023-03-26"
  },
  "gary-payton-ii": {
+  "author": "AlexanderJonesi",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Gary_Payton_II_Wizards_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Gary Payton II",
-  "skipped": "no clear face"
+  "page": "Gary Payton II",
+  "src": "https://commons.wikimedia.org/wiki/File:Gary_Payton_II_Wizards_(cropped).jpg",
+  "taken": "2020-01-10"
  },
  "gary-trent-jr": {
   "author": "All-Pro Reels from District of Columbia, USA",
@@ -1523,10 +1607,16 @@
   "taken": "2024-06-04"
  },
  "isaiah-stewart": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Isaiah_Stewart_2022_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Isaiah Stewart",
-  "skipped": "no clear face"
+  "page": "Isaiah Stewart",
+  "src": "https://commons.wikimedia.org/wiki/File:Isaiah_Stewart_2022_(cropped).jpg",
+  "taken": "2022-02-14"
  },
  "ivica-zubac": {
   "author": "All-Pro Reels",
@@ -1645,10 +1735,16 @@
   "taken": "2026-01-25"
  },
  "jalen-green": {
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Jalen_Green_2022_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Jalen Green",
-  "skipped": "no clear face"
+  "page": "Jalen Green",
+  "src": "https://commons.wikimedia.org/wiki/File:Jalen_Green_2022_(cropped).jpg",
+  "taken": "2022-01-05"
  },
  "jalen-johnson": {
   "author": "Unknown authorUnknown author",
@@ -1764,10 +1860,16 @@
   "taken": "2021-11-09"
  },
  "james-harden": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Harden_dribbling_midcourt,_Cavaliers_vs_Nets_on_January_17,_2022_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "James Harden",
-  "skipped": "no clear face"
+  "page": "James Harden",
+  "src": "https://commons.wikimedia.org/wiki/File:Harden_dribbling_midcourt,_Cavaliers_vs_Nets_on_January_17,_2022_(cropped).jpg",
+  "taken": "2022-01-17"
  },
  "jamison-battle": {
   "author": "MGoBlog",
@@ -2136,10 +2238,16 @@
   "name": "Joshua Jefferson"
  },
  "jrue-holiday": {
+  "author": "MxMcPhoto",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Jrue-Holiday.jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "name": "Jrue Holiday",
-  "skipped": "no clear face"
+  "page": "Jrue Holiday",
+  "src": "https://commons.wikimedia.org/wiki/File:Jrue-Holiday.jpg",
+  "taken": "2026-11-07"
  },
  "julian-champagnie": {
   "author": "Frenchieinportland",
@@ -2158,10 +2266,16 @@
   "name": "Julian Phillips"
  },
  "julian-reese": {
+  "author": "Maryland GovPics",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Julian_Reese_(54424016534)_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "Julian Reese",
-  "skipped": "no clear face"
+  "page": "Julian Reese",
+  "src": "https://commons.wikimedia.org/wiki/File:Julian_Reese_(54424016534)_(cropped).jpg",
+  "taken": "2025-03-31"
  },
  "julian-strawther": {
   "author": "Steve Cheng, Bruin Report Online",
@@ -2365,10 +2479,16 @@
   "taken": "2026-01-14"
  },
  "khalifa-diop": {
+  "author": "Zafer",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Khalifa_Diop_18_Saski_Baskonia_Euroleague_20250326_(4).jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "name": "Khalifa Diop",
-  "skipped": "no clear face"
+  "page": "Khalifa Diop",
+  "src": "https://commons.wikimedia.org/wiki/File:Khalifa_Diop_18_Saski_Baskonia_Euroleague_20250326_(4).jpg",
+  "taken": "26 March 2"
  },
  "khaman-maluach": {
   "author": "Hameltion",
@@ -2536,10 +2656,16 @@
   "skipped": "no clear face"
  },
  "lamelo-ball": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "LaMelo_Ball_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "LaMelo Ball",
-  "skipped": "no clear face"
+  "page": "LaMelo Ball",
+  "src": "https://commons.wikimedia.org/wiki/File:LaMelo_Ball_(cropped).jpg",
+  "taken": "2022-02-20"
  },
  "landry-shamet": {
   "author": "PhilipRomano",
@@ -2618,10 +2744,16 @@
   "taken": "2026-08-26"
  },
  "luka-garza": {
+  "author": "Alexander Jonesi",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Luka_Garza_2020.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Luka Garza",
-  "skipped": "no clear face"
+  "page": "Luka Garza",
+  "src": "https://commons.wikimedia.org/wiki/File:Luka_Garza_2020.jpg",
+  "taken": "2020-01-30"
  },
  "luke-kennard": {
   "author": "All-Pro Reels",
@@ -2852,10 +2984,16 @@
   "taken": "2025-07-17"
  },
  "mitchell-robinson": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Mitchell_Robinson_-_52976499477_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "Mitchell Robinson",
-  "skipped": "no clear face"
+  "page": "Mitchell Robinson",
+  "src": "https://commons.wikimedia.org/wiki/File:Mitchell_Robinson_-_52976499477_(cropped).jpg",
+  "taken": "2023-04-26"
  },
  "mohamed-diawara": {
   "checked": "2026-12-25",
@@ -3104,10 +3242,16 @@
   "taken": "2024-08-04"
  },
  "norchad-omier": {
+  "author": "TigerNet.com",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Norchad_Omier.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "Norchad Omier",
-  "skipped": "no clear face"
+  "page": "Norchad Omier",
+  "src": "https://commons.wikimedia.org/wiki/File:Norchad_Omier.jpg",
+  "taken": "2023-02-04"
  },
  "norman-powell": {
   "author": "GabboT",
@@ -3127,10 +3271,16 @@
   "skipped": "no clear face"
  },
  "og-anunoby": {
+  "author": "Keith Allison: Flickr, e-mail, Twitter, Instagram, website",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "OG_Anunoby_(41708749222)_(cropped).jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "name": "OG Anunoby",
-  "skipped": "no clear face"
+  "page": "OG Anunoby",
+  "src": "https://commons.wikimedia.org/wiki/File:OG_Anunoby_(41708749222)_(cropped).jpg",
+  "taken": "2018-04-27"
  },
  "olivier-maxence-prosper": {
   "checked": "2026-12-25",
@@ -3601,10 +3751,16 @@
   "taken": "2024-08-03"
  },
  "stephon-castle": {
+  "author": "Petsbikes",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "name": "Stephon Castle",
-  "skipped": "no clear face"
+  "page": "Stephon Castle",
+  "src": "https://commons.wikimedia.org/wiki/File:Stephon_Castle_in_2026_Western_Conference_Finals_(cropped).jpg",
+  "taken": "2026-05-24"
  },
  "steven-adams": {
   "author": "Keith Allison from Hanover, MD, USA",
@@ -4047,10 +4203,16 @@
   "taken": "2022-01-04"
  },
  "zion-williamson": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
+  "crop": "top",
+  "file": "Zion_Williamson_2020_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "name": "Zion Williamson",
-  "skipped": "no clear face"
+  "page": "Zion Williamson",
+  "src": "https://commons.wikimedia.org/wiki/File:Zion_Williamson_2020_(cropped).jpg",
+  "taken": "2020-01-28"
  },
  "zuby-ejiofor": {
   "author": "Kevindudes",
