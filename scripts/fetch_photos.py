@@ -26,11 +26,27 @@ from datetime import datetime, timezone
 import numpy as np
 from PIL import Image
 
-try:
-    import cv2
-    FACES = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-except Exception:  # no OpenCV: fall back to a plain top crop
-    cv2 = FACES = None
+import cv2
+
+
+def _cascade():
+    """OpenCV's bundled frontal-face model (its folder moved between OpenCV versions)."""
+    names = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "haarcascade_frontalface_default.xml")]  # copy kept in the repo
+    if getattr(cv2, "data", None) is not None:
+        names.append(os.path.join(cv2.data.haarcascades, "haarcascade_frontalface_default.xml"))
+    base = os.path.dirname(cv2.__file__)
+    for dirpath, _, files in os.walk(base):
+        if "haarcascade_frontalface_default.xml" in files:
+            names.append(os.path.join(dirpath, "haarcascade_frontalface_default.xml"))
+    for n in names:
+        c = cv2.CascadeClassifier(n)
+        if not c.empty():
+            print("face model:", n)
+            return c
+    raise SystemExit("OpenCV face model not found: refusing to crop without face detection")
+
+
+FACES = _cascade()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "assets", "ph")
@@ -101,8 +117,6 @@ def file_info(fname):
 def face_crop(img):
     """Square crop around the biggest clear face (head and shoulders). None if there is no clear face,
     or if the face is so small that the crop would be blurry."""
-    if FACES is None:
-        return square_crop(img)
     w, h = img.size
     gray = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)
     faces = FACES.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=7, minSize=(max(40, w // 25),) * 2)
