@@ -17,6 +17,11 @@
   "why": "face detector picked the wrong spot; the plain top crop is fine",
   "crop": "top"
  },
+ "alex-karaban": {
+  "name": "Alex Karaban",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "alpha-diallo": {
   "name": "Alpha Diallo",
   "why": "old photo (high school/college or far younger)"
@@ -24,6 +29,16 @@
  "amari-williams": {
   "name": "Amari Williams",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "amen-thompson": {
+  "name": "Amen Thompson",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "anthony-black": {
+  "name": "Anthony Black",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "anthony-gill": {
   "name": "Anthony Gill",
@@ -33,6 +48,16 @@
  "ayo-dosunmu": {
   "name": "Ayo Dosunmu",
   "why": "face too small in the crop"
+ },
+ "baba-miller": {
+  "name": "Baba Miller",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "bam-adebayo": {
+  "name": "Bam Adebayo",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "baylor-scheierman": {
   "name": "Baylor Scheierman",
@@ -51,6 +76,21 @@
   "why": "photo chosen by hand from Commons search",
   "manual": true
  },
+ "buddy-hield": {
+  "name": "Buddy Hield",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "cam-spencer": {
+  "name": "Cam Spencer",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "cam-thomas": {
+  "name": "Cam Thomas",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "caris-levert": {
   "name": "Caris LeVert",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
@@ -63,6 +103,11 @@
  "chaz-lanier": {
   "name": "Chaz Lanier",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "coby-white": {
+  "name": "Coby White",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "colin-castleton": {
   "name": "Colin Castleton",
@@ -77,13 +122,33 @@
   "name": "Dalen Terry",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "daniss-jenkins": {
+  "name": "Daniss Jenkins",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "danny-wolf": {
   "name": "Danny Wolf",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "darius-garland": {
+  "name": "Darius Garland",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "darryn-peterson": {
+  "name": "Darryn Peterson",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "davion-mitchell": {
   "name": "Davion Mitchell",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "day-ron-sharpe": {
+  "name": "Day'Ron Sharpe",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "deandre-ayton": {
   "name": "Deandre Ayton",
@@ -94,9 +159,19 @@
   "name": "DeAndre Jordan",
   "why": "old photo (high school/college or far younger)"
  },
+ "deni-avdija": {
+  "name": "Deni Avdija",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "dennis-schroder": {
   "name": "Dennis Schroder",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
+  "crop": "top"
+ },
+ "derrick-jones-jr": {
+  "name": "Derrick Jones Jr.",
+  "why": "face detector missed; the plain top crop passed review",
   "crop": "top"
  },
  "devin-booker": {
@@ -107,9 +182,19 @@
   "name": "Dillon Mitchell",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "dominick-barlow": {
+  "name": "Dominick Barlow",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "donovan-mitchell": {
   "name": "Donovan Mitchell",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "draymond-green": {
+  "name": "Draymond Green",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "duop-reath": {
   "name": "Duop Reath",
@@ -119,6 +204,11 @@
  "felix-okpara": {
   "name": "Felix Okpara",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "gary-payton-ii": {
+  "name": "Gary Payton II",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "grant-williams": {
   "name": "Grant Williams",
@@ -137,6 +227,11 @@
  "isaiah-jackson": {
   "name": "Isaiah Jackson",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "isaiah-stewart": {
+  "name": "Isaiah Stewart",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "ja-kobe-walter": {
   "name": "Ja'Kobe Walter",
@@ -158,6 +253,11 @@
   "name": "Jahmai Mashack",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "jalen-green": {
+  "name": "Jalen Green",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "jalen-pickett": {
   "name": "Jalen Pickett",
   "why": "photo chosen by hand from Commons search",
@@ -176,6 +276,11 @@
  "jamaree-bouyea": {
   "name": "Jamaree Bouyea",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
+  "crop": "top"
+ },
+ "james-harden": {
+  "name": "James Harden",
+  "why": "face detector missed; the plain top crop passed review",
   "crop": "top"
  },
  "james-wiseman": {
@@ -218,6 +323,16 @@
   "name": "Jordan Walsh",
   "why": "looks like a different person"
  },
+ "jrue-holiday": {
+  "name": "Jrue Holiday",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "julian-reese": {
+  "name": "Julian Reese",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "jusuf-nurkic": {
   "name": "Jusuf Nurkic",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
@@ -245,6 +360,16 @@
   "why": "face detector picked the wrong spot; the plain top crop is fine",
   "crop": "top"
  },
+ "khalifa-diop": {
+  "name": "Khalifa Diop",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "lamelo-ball": {
+  "name": "LaMelo Ball",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "larry-nance-jr": {
   "name": "Larry Nance Jr.",
   "why": "face crop shows the wrong thing or a tiny face"
@@ -252,6 +377,11 @@
  "leaky-black": {
   "name": "Leaky Black",
   "why": "old photo (high school/college or far younger)"
+ },
+ "luka-garza": {
+  "name": "Luka Garza",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
  },
  "maliq-brown": {
   "name": "Maliq Brown",
@@ -280,6 +410,11 @@
   "name": "Mike Conley",
   "why": "old photo (high school/college or far younger)"
  },
+ "mitchell-robinson": {
+  "name": "Mitchell Robinson",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
  "mo-bamba": {
   "name": "Mo Bamba",
   "why": "face crop shows the wrong thing or a tiny face"
@@ -287,6 +422,16 @@
  "nah-shon-hyland": {
   "name": "Nah'Shon Hyland",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
+  "crop": "top"
+ },
+ "norchad-omier": {
+  "name": "Norchad Omier",
+  "why": "face detector missed; the plain top crop passed review",
+  "crop": "top"
+ },
+ "og-anunoby": {
+  "name": "OG Anunoby",
+  "why": "face detector missed; the plain top crop passed review",
   "crop": "top"
  },
  "onyeka-okongwu": {
@@ -328,7 +473,7 @@
  },
  "sam-merrill": {
   "name": "Sam Merrill",
-  "why": "face crop shows the wrong thing or a tiny face"
+  "why": "two people in the photo, unclear which is him"
  },
  "sandro-mamukelashvili": {
   "name": "Sandro Mamukelashvili",
@@ -338,6 +483,11 @@
  "sion-james": {
   "name": "Sion James",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
+  "crop": "top"
+ },
+ "stephon-castle": {
+  "name": "Stephon Castle",
+  "why": "face detector missed; the plain top crop passed review",
   "crop": "top"
  },
  "tacko-fall": {
@@ -387,6 +537,11 @@
  "will-richard": {
   "name": "Will Richard",
   "why": "face detector picked the wrong spot; the plain top crop is fine",
+  "crop": "top"
+ },
+ "zion-williamson": {
+  "name": "Zion Williamson",
+  "why": "face detector missed; the plain top crop passed review",
   "crop": "top"
  }
 }
