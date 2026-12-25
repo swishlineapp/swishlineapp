@@ -22,9 +22,15 @@
   "taken": "2019-12-03"
  },
  "aaron-nesmith": {
+  "author": "Erik Drost",
   "checked": "2026-12-25",
-  "file": null,
-  "name": "Aaron Nesmith"
+  "file": "Aaron_Nesmith_(51688510120)_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "name": "Aaron Nesmith",
+  "page": "Aaron Nesmith",
+  "src": "https://commons.wikimedia.org/wiki/File:Aaron_Nesmith_(51688510120)_(cropped).jpg",
+  "taken": "2021-11-15"
  },
  "aaron-wiggins": {
   "author": "SneakinDeacon",
@@ -38,9 +44,15 @@
   "taken": "2020-03-08"
  },
  "aday-mara": {
+  "author": "TonyTheTiger",
   "checked": "2026-12-25",
-  "file": null,
-  "name": "Aday Mara"
+  "file": "20260211_Aday_Mara_and_Arrinten_Page_02.jpg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "name": "Aday Mara",
+  "page": "Aday Mara",
+  "src": "https://commons.wikimedia.org/wiki/File:20260211_Aday_Mara_and_Arrinten_Page_02.jpg",
+  "taken": "2026-02-11"
  },
  "adem-bona": {
   "author": "Zafer",
@@ -177,17 +189,6 @@
   "page": "Alperen Şengün",
   "src": "https://commons.wikimedia.org/wiki/File:Alperen_%C5%9Eeng%C3%BCn_23_T%C3%BCrkiye_20250823_(12).jpg",
   "taken": "23 August "
- },
- "alpha-diallo": {
-  "author": "Ken Jancef",
-  "checked": "2026-12-25",
-  "file": "Alpha_Diallo_(cropped).jpg",
-  "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "name": "Alpha Diallo",
-  "page": "Alpha Diallo (basketball, born 1997)",
-  "src": "https://commons.wikimedia.org/wiki/File:Alpha_Diallo_(cropped).jpg",
-  "taken": "2018-02-14"
  },
  "amari-williams": {
   "author": "TigerNet.com",
@@ -545,15 +546,10 @@
   "taken": "2026-01-28"
  },
  "brook-lopez": {
-  "author": "Peter Zhan",
   "checked": "2026-12-25",
-  "file": "BROOK_LOPEZ_rises_for_a_jumper_over_MO_BAMBA,_November_17,_2026_(cropped).jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "file": null,
   "name": "Brook Lopez",
-  "page": "Brook Lopez",
-  "src": "https://commons.wikimedia.org/wiki/File:BROOK_LOPEZ_rises_for_a_jumper_over_MO_BAMBA,_November_17,_2026_(cropped).jpg",
-  "taken": "2026-11-17"
+  "skipped": "licence ''"
  },
  "brooks-barnhizer": {
   "checked": "2026-12-25",
@@ -685,15 +681,15 @@
   "name": "Cameron Carr"
  },
  "cameron-johnson": {
-  "author": "WOWyerrr",
+  "author": "All-Pro Reels",
   "checked": "2026-12-25",
-  "file": "Cam_Johnson_PreGame.jpg",
+  "file": "Tre_Johnson_Media_Day.jpg",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "name": "Cameron Johnson",
-  "page": "Cameron Johnson",
-  "src": "https://commons.wikimedia.org/wiki/File:Cam_Johnson_PreGame.jpg",
-  "taken": "2025-02-07"
+  "page": "Tre Johnson (basketball)",
+  "src": "https://commons.wikimedia.org/wiki/File:Tre_Johnson_Media_Day.jpg",
+  "taken": "2025-09-29"
  },
  "caris-levert": {
   "author": "Erik Drost",
@@ -1163,17 +1159,6 @@
   "page": "Deandre Ayton",
   "src": "https://commons.wikimedia.org/wiki/File:Deande_Ayton_Bahamas.jpg",
   "taken": "2023-08-16"
- },
- "deandre-jordan": {
-  "author": "Verse Photography",
-  "checked": "2026-12-25",
-  "file": "DeAndre_Jordan_warmup_20131118_Clippers_v_Grizzles.jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "DeAndre Jordan",
-  "page": "DeAndre Jordan",
-  "src": "https://commons.wikimedia.org/wiki/File:DeAndre_Jordan_warmup_20131118_Clippers_v_Grizzles.jpg",
-  "taken": "2013-11-18"
  },
  "dejounte-murray": {
   "author": "Erik Drost",
@@ -1935,17 +1920,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Jaden_Bradley_(cropped).jpg",
   "taken": "2023-02-22"
  },
- "jaden-hardy": {
-  "author": "Clocked In TV",
-  "checked": "2026-12-25",
-  "file": "Jaden_Hardy.png",
-  "licence": "CC BY 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "name": "Jaden Hardy",
-  "page": "Jaden Hardy",
-  "src": "https://commons.wikimedia.org/wiki/File:Jaden_Hardy.png",
-  "taken": "2019-12-21"
- },
  "jaden-mcdaniels": {
   "author": "AWProductions",
   "checked": "2026-12-25",
@@ -1956,17 +1930,6 @@
   "page": "Jaden McDaniels",
   "src": "https://commons.wikimedia.org/wiki/File:Jaden_McDaniels_2023_Crawsover_Pro-Am_02.png",
   "taken": "2023-04-30"
- },
- "jae-sean-tate": {
-  "author": "MGoBlog",
-  "checked": "2026-12-25",
-  "file": "Jae'Sean_Tate_2018.jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Jae'Sean Tate",
-  "page": "Jae'Sean Tate",
-  "src": "https://commons.wikimedia.org/wiki/File:Jae%27Sean_Tate_2018.jpg",
-  "taken": "2018-02-18"
  },
  "jahmai-mashack": {
   "author": "Full Disclosure+",
@@ -2159,17 +2122,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Harden_dribbling_midcourt,_Cavaliers_vs_Nets_on_January_17,_2022_(cropped).jpg",
   "taken": "2022-01-17"
  },
- "james-wiseman": {
-  "author": "The Hoosier from Bloomington, IN, United States",
-  "checked": "2026-12-25",
-  "file": "James_Wiseman.jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "James Wiseman",
-  "page": "James Wiseman",
-  "src": "https://commons.wikimedia.org/wiki/File:James_Wiseman.jpg",
-  "taken": "2017-04-28"
- },
  "jamison-battle": {
   "author": "MGoBlog",
   "checked": "2026-12-25",
@@ -2256,28 +2208,6 @@
   "page": "Javon Small",
   "src": "https://commons.wikimedia.org/wiki/File:Javon_Small.jpg",
   "taken": "2025-03-01"
- },
- "javonte-green": {
-  "author": "Basketinside il basket a 360°",
-  "checked": "2026-12-25",
-  "file": "Javonte_Green_(cropped).jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Javonte Green",
-  "page": "Javonte Green",
-  "src": "https://commons.wikimedia.org/wiki/File:Javonte_Green_(cropped).jpg",
-  "taken": "2018-06-16"
- },
- "jaxson-hayes": {
-  "author": "LBJ Library from Austin",
-  "checked": "2026-12-25",
-  "file": "Jaxson_hayes.jpg",
-  "licence": "Public domain",
-  "licence_url": "",
-  "name": "Jaxson Hayes",
-  "page": "Jaxson Hayes",
-  "src": "https://commons.wikimedia.org/wiki/File:Jaxson_hayes.jpg",
-  "taken": "2018-11-27"
  },
  "jay-huff": {
   "author": "Capt. Robert Wooldridge",
@@ -2420,17 +2350,6 @@
   "file": null,
   "name": "Joan Beringer"
  },
- "jock-landale": {
-  "author": "Ron Sellers",
-  "checked": "2026-12-25",
-  "file": "Jock_Landale.jpg",
-  "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "name": "Jock Landale",
-  "page": "Jock Landale",
-  "src": "https://commons.wikimedia.org/wiki/File:Jock_Landale.jpg",
-  "taken": "2017-12-02"
- },
  "joel-embiid": {
   "author": "All-Pro Reels",
   "checked": "2026-12-25",
@@ -2529,17 +2448,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:JordanClarkson-byPhilipRomano.jpg",
   "taken": "2026-11-08"
  },
- "jordan-goodwin": {
-  "author": "TonyTheTiger",
-  "checked": "2026-12-25",
-  "file": "20150321_IHSA_Class_3A_championship_game_Jordan_Goodwin_(1)_cropped.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Jordan Goodwin",
-  "page": "Jordan Goodwin",
-  "src": "https://commons.wikimedia.org/wiki/File:20150321_IHSA_Class_3A_championship_game_Jordan_Goodwin_(1)_cropped.jpg",
-  "taken": "2015-03-21"
- },
  "jordan-hawkins": {
   "author": "The White House",
   "checked": "2026-12-25",
@@ -2551,17 +2459,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Jordan_Hawkins_White_House.jpg",
   "taken": "2023-05-26"
  },
- "jordan-mclaughlin": {
-  "author": "Tdorante10",
-  "checked": "2026-12-25",
-  "file": "Jordan_McLaughlin_2018.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Jordan McLaughlin",
-  "page": "Jordan McLaughlin",
-  "src": "https://commons.wikimedia.org/wiki/File:Jordan_McLaughlin_2018.jpg",
-  "taken": "2018-10-03"
- },
  "jordan-poole": {
   "author": "Chensiyuan",
   "checked": "2026-12-25",
@@ -2572,17 +2469,6 @@
   "page": "Jordan Poole",
   "src": "https://commons.wikimedia.org/wiki/File:1_jordan_poole_2024.jpg",
   "taken": "2024-03-30"
- },
- "jordan-walsh": {
-  "author": "Hameltion",
-  "checked": "2026-12-25",
-  "file": "Celtics_at_Wizards_2024-12-040.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Jordan Walsh",
-  "page": "Jordan Walsh",
-  "src": "https://commons.wikimedia.org/wiki/File:Celtics_at_Wizards_2024-12-040.jpg",
-  "taken": "2024-12-15"
  },
  "jose-alvarado": {
   "author": "Clément Bardot",
@@ -2927,17 +2813,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:KPJ_(cropped).jpg",
   "taken": "2022-01-05"
  },
- "kevon-looney": {
-  "author": "Bagumba",
-  "checked": "2026-12-25",
-  "file": "Kevon_Looney_at_2016_D-League_Showcase.JPG",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Kevon Looney",
-  "page": "Kevon Looney",
-  "src": "https://commons.wikimedia.org/wiki/File:Kevon_Looney_at_2016_D-League_Showcase.JPG",
-  "taken": "2016-01-08"
- },
  "keyonte-george": {
   "author": "Brady Saylor",
   "checked": "2026-12-25",
@@ -3059,9 +2934,15 @@
   "taken": "2026-11-17"
  },
  "kris-murray": {
+  "author": "Frenchieinportland",
   "checked": "2026-12-25",
-  "file": null,
-  "name": "Kris Murray"
+  "file": "Kris_Murray_2024_(cropped).jpg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "name": "Kris Murray",
+  "page": "Kris Murray",
+  "src": "https://commons.wikimedia.org/wiki/File:Kris_Murray_2024_(cropped).jpg",
+  "taken": "2024-10-16"
  },
  "kyle-anderson": {
   "author": "All-Pro Reels",
@@ -3183,17 +3064,6 @@
   "page": "Lawson Lovering",
   "src": "https://commons.wikimedia.org/wiki/File:Lawson_Lovering.jpg",
   "taken": "2024-04-02"
- },
- "leaky-black": {
-  "author": "SneakinDeacon",
-  "checked": "2026-12-25",
-  "file": "Leaky_Black_(cropped).jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Leaky Black",
-  "page": "Leaky Black",
-  "src": "https://commons.wikimedia.org/wiki/File:Leaky_Black_(cropped).jpg",
-  "taken": "2020-01-22"
  },
  "lebron-james": {
   "author": "Erik Drost",
@@ -3478,17 +3348,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Mikal_Bridges,_April_2024.jpg",
   "taken": "2024-04-04"
  },
- "mike-conley": {
-  "author": "Verse Photography",
-  "checked": "2026-12-25",
-  "file": "Mike_Conley_cropped_20131118_Clippers_v_Grizzles.jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Mike Conley",
-  "page": "Mike Conley (basketball)",
-  "src": "https://commons.wikimedia.org/wiki/File:Mike_Conley_cropped_20131118_Clippers_v_Grizzles.jpg",
-  "taken": "2013-11-18"
- },
  "mikel-brown-jr": {
   "checked": "2026-12-25",
   "file": null,
@@ -3697,9 +3556,15 @@
   "taken": "2023-08-09"
  },
  "nicolas-claxton": {
+  "author": "Erik Drost on Flickr",
   "checked": "2026-12-25",
-  "file": null,
-  "name": "Nicolas Claxton"
+  "file": "Nicolas_Claxton_(49165813553)_(cropped).jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "name": "Nicolas Claxton",
+  "page": "Nic Claxton",
+  "src": "https://commons.wikimedia.org/wiki/File:Nicolas_Claxton_(49165813553)_(cropped).jpg",
+  "taken": "2019-11-25"
  },
  "nikola-jokic": {
   "author": "All-Pro Reels",
@@ -3869,17 +3734,6 @@
   "page": "Ousmane Dieng",
   "src": "https://commons.wikimedia.org/wiki/File:Ousmane_Dieng_-_NBA_G_League.jpg",
   "taken": "2023-11-15"
- },
- "p-j-washington": {
-  "author": "File:20170329 MCDAAG P. J. Washington Jr. listens to Kevin Knox II.jpg: TonyTheT",
-  "checked": "2026-12-25",
-  "file": "P._J._Washington_Jr._(cropped).jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "P.J. Washington",
-  "page": "P. J. Washington",
-  "src": "https://commons.wikimedia.org/wiki/File:P._J._Washington_Jr._(cropped).jpg",
-  "taken": "2017-03-29"
  },
  "pacome-dadiet": {
   "author": "Sandro Halank, Wikimedia Commons",
@@ -4521,32 +4375,10 @@
   "src": "https://commons.wikimedia.org/wiki/File:Terrence_Shannon_Jr.jpg",
   "taken": "2020-01-21"
  },
- "thomas-bryant": {
-  "author": "User:Zafer",
-  "checked": "2026-12-25",
-  "file": "Thomas_Bryant_(basketball)_20260826_(cropped).JPG",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Thomas Bryant",
-  "page": "Thomas Bryant",
-  "src": "https://commons.wikimedia.org/wiki/File:Thomas_Bryant_(basketball)_20260826_(cropped).JPG",
-  "taken": "2026-08-26"
- },
  "tidjane-salaun": {
   "checked": "2026-12-25",
   "file": null,
   "name": "Tidjane Salaun"
- },
- "tim-hardaway-jr": {
-  "author": "TonyTheTiger",
-  "checked": "2026-12-25",
-  "file": "20150902_Quest_Multisport_clinic_Tim_Hardaway_(1).JPG",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Tim Hardaway Jr.",
-  "page": "Tim Hardaway",
-  "src": "https://commons.wikimedia.org/wiki/File:20150902_Quest_Multisport_clinic_Tim_Hardaway_(1).JPG",
-  "taken": "2015-09-02"
  },
  "tobe-awaka": {
   "author": "edwarddallas",
@@ -4585,17 +4417,6 @@
   "page": "Tolu Smith",
   "src": "https://commons.wikimedia.org/wiki/File:Tolu_Smith,_Ron_Holland,_%26_Lachlan_Olbrich_01072026_(cropped).jpg",
   "taken": "2026-01-07"
- },
- "tony-bradley": {
-  "author": "TonyTheTiger",
-  "checked": "2026-12-25",
-  "file": "20160330_MCDAAG_Tony_Bradley_Jr._attacks_T._J._Leaf_and_Jarrett_Allen_(1).jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Tony Bradley",
-  "page": "Tony Bradley (basketball)",
-  "src": "https://commons.wikimedia.org/wiki/File:20160330_MCDAAG_Tony_Bradley_Jr._attacks_T._J._Leaf_and_Jarrett_Allen_(1).jpg",
-  "taken": "2016-03-30"
  },
  "toumani-camara": {
   "author": "Frenchieinportland",
@@ -4674,17 +4495,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Tre_Mann_Florida.jpg",
   "taken": "2020-01-07"
  },
- "trendon-watford": {
-  "author": "The Hoosier from Bloomington, IN, United States",
-  "checked": "2026-12-25",
-  "file": "Trendon_Watford_(cropped).jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Trendon Watford",
-  "page": "Trendon Watford",
-  "src": "https://commons.wikimedia.org/wiki/File:Trendon_Watford_(cropped).jpg",
-  "taken": "2017-04-28"
- },
  "trevon-brazile": {
   "author": "Gamecock Central",
   "checked": "2026-12-25",
@@ -4728,17 +4538,6 @@
   "file": null,
   "name": "Tristan Enaruna"
  },
- "ty-jerome": {
-  "author": "SneakinDeacon from New River Valley, Va, United States",
-  "checked": "2026-12-25",
-  "file": "TY_JEROME_(cropped).jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Ty Jerome",
-  "page": "Ty Jerome",
-  "src": "https://commons.wikimedia.org/wiki/File:TY_JEROME_(cropped).jpg",
-  "taken": "2019-02-18"
- },
  "tyler-bilodeau": {
   "author": "The Stratman",
   "checked": "2026-12-25",
@@ -4749,28 +4548,6 @@
   "page": "Tyler Bilodeau",
   "src": "https://commons.wikimedia.org/wiki/File:Tyler_Bilodeau_Attempts_to_Get_Past_the_Screen_(cropped2).png",
   "taken": "2026-01-14"
- },
- "tyler-herro": {
-  "author": "Thomas Savoja",
-  "checked": "2026-12-25",
-  "file": "Tyler_Herro_(cropped).jpg",
-  "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "name": "Tyler Herro",
-  "page": "Tyler Herro",
-  "src": "https://commons.wikimedia.org/wiki/File:Tyler_Herro_(cropped).jpg",
-  "taken": "2019-03-23"
- },
- "tyler-kolek": {
-  "author": "PhilipRomano",
-  "checked": "2026-12-25",
-  "file": "TylerKolek-byPhilipRomano.jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Tyler Kolek",
-  "page": "Tyler Kolek (basketball)",
-  "src": "https://commons.wikimedia.org/wiki/File:TylerKolek-byPhilipRomano.jpg",
-  "taken": "2026-07-14"
  },
  "tyler-nickel": {
   "checked": "2026-12-25",
@@ -4874,17 +4651,6 @@
   "page": "Walter Clayton Jr.",
   "src": "https://commons.wikimedia.org/wiki/File:Walter_Clayton_Jr_(cropped).jpg",
   "taken": "2023-12-14"
- },
- "wendell-carter-jr": {
-  "author": "File:20170329 MCDAAG Wendell Carter Jr. walking.jpg: TonyTheTiger\nderivative wor",
-  "checked": "2026-12-25",
-  "file": "Wendell_Carter_Jr._(cropped).jpg",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "name": "Wendell Carter Jr.",
-  "page": "Wendell Carter Jr.",
-  "src": "https://commons.wikimedia.org/wiki/File:Wendell_Carter_Jr._(cropped).jpg",
-  "taken": "2017-03-29"
  },
  "will-richard": {
   "author": "Gorfiest",
