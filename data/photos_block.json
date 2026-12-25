@@ -27,8 +27,7 @@
  },
  "ayo-dosunmu": {
   "name": "Ayo Dosunmu",
-  "why": "face detector picked the wrong spot; the plain top crop is fine",
-  "crop": "top"
+  "why": "face too small in the crop"
  },
  "baylor-scheierman": {
   "name": "Baylor Scheierman",
@@ -92,8 +91,7 @@
  },
  "devin-booker": {
   "name": "Devin Booker",
-  "why": "face detector picked the wrong spot; the plain top crop is fine",
-  "crop": "top"
+  "why": "face too small in the crop"
  },
  "dillon-mitchell": {
   "name": "Dillon Mitchell",
