@@ -244,10 +244,16 @@
   "taken": "2026-07-07"
  },
  "anthony-gill": {
+  "author": "Sakhalinio",
   "checked": "2026-12-25",
-  "file": null,
+  "file": "Anthony Gill (basketball) 13 BC Khimki EuroLeague 20180321 (3).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "manual": true,
   "name": "Anthony Gill",
-  "skipped": "no clear face"
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:Anthony_Gill_(basketball)_13_BC_Khimki_EuroLeague_20180321_(3).jpg",
+  "taken": "2018-03-21"
  },
  "asa-newell": {
   "checked": "2026-12-25",
@@ -443,10 +449,16 @@
   "taken": "2026-01-28"
  },
  "brook-lopez": {
+  "author": "User:Zafer",
   "checked": "2026-12-25",
-  "file": null,
+  "file": "Brook Lopez 20260826 (13).JPG",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "manual": true,
   "name": "Brook Lopez",
-  "skipped": "licence ''"
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:Brook_Lopez_20260826_(13).JPG",
+  "taken": "2026-08-26"
  },
  "brooks-barnhizer": {
   "checked": "2026-12-25",
@@ -1649,6 +1661,18 @@
   "src": "https://commons.wikimedia.org/wiki/File:Jalen-Johnson.jpg",
   "taken": "2026-02-03"
  },
+ "jalen-pickett": {
+  "author": "Tim Weight",
+  "checked": "2026-12-25",
+  "file": "Jalen Pickett Penn State.jpg",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "manual": true,
+  "name": "Jalen Pickett",
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:Jalen_Pickett_Penn_State.jpg",
+  "taken": "2021-11-22"
+ },
  "jalen-slawson": {
   "checked": "2026-12-25",
   "file": null,
@@ -2229,10 +2253,16 @@
   "skipped": "no clear face"
  },
  "kawhi-leonard": {
+  "author": "Chensiyuan",
   "checked": "2026-12-25",
-  "file": null,
+  "file": "1 kawhi leonard 2019 nba finals (cropped).jpg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "manual": true,
   "name": "Kawhi Leonard",
-  "skipped": "no clear face"
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:1_kawhi_leonard_2019_nba_finals_(cropped).jpg",
+  "taken": "2019-06-02"
  },
  "keaton-wagler": {
   "author": "Maybemintz",
@@ -2744,9 +2774,16 @@
   "taken": "2023-11-25"
  },
  "meleek-thomas": {
+  "author": "Inside Arkansas",
   "checked": "2026-12-25",
-  "file": null,
-  "name": "Meleek Thomas"
+  "file": "Meleek Thomas 2026.png",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "manual": true,
+  "name": "Meleek Thomas",
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:Meleek_Thomas_2026.png",
+  "taken": "2026-03-09"
  },
  "micah-peavy": {
   "checked": "2026-12-25",
@@ -3102,10 +3139,16 @@
   "skipped": "no clear face"
  },
  "oscar-tshiebwe": {
+  "author": "OSU Athletics",
   "checked": "2026-12-25",
-  "file": null,
+  "file": "Oscar Tshiebwe.jpg",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "manual": true,
   "name": "Oscar Tshiebwe",
-  "skipped": "no clear face"
+  "page": null,
+  "src": "https://commons.wikimedia.org/wiki/File:Oscar_Tshiebwe.jpg",
+  "taken": "2020-01-06"
  },
  "oso-ighodaro": {
   "checked": "2026-12-25",

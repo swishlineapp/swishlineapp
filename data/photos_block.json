@@ -25,6 +25,11 @@
   "name": "Amari Williams",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "anthony-gill": {
+  "name": "Anthony Gill",
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
+ },
  "ayo-dosunmu": {
   "name": "Ayo Dosunmu",
   "why": "face too small in the crop"
@@ -40,6 +45,11 @@
  "branden-carlson": {
   "name": "Branden Carlson",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "brook-lopez": {
+  "name": "Brook Lopez",
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
  },
  "caris-levert": {
   "name": "Caris LeVert",
@@ -150,7 +160,8 @@
  },
  "jalen-pickett": {
   "name": "Jalen Pickett",
-  "why": "face crop shows the wrong thing or a tiny face"
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
  },
  "jalen-smith": {
   "name": "Jalen Smith",
@@ -212,6 +223,11 @@
   "why": "face detector picked the wrong spot; the plain top crop is fine",
   "crop": "top"
  },
+ "kawhi-leonard": {
+  "name": "Kawhi Leonard",
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
+ },
  "keon-ellis": {
   "name": "Keon Ellis",
   "why": "face crop shows the wrong thing or a tiny face"
@@ -255,6 +271,11 @@
   "name": "Maxime Raynaud",
   "why": "face crop shows the wrong thing or a tiny face"
  },
+ "meleek-thomas": {
+  "name": "Meleek Thomas",
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
+ },
  "mike-conley": {
   "name": "Mike Conley",
   "why": "old photo (high school/college or far younger)"
@@ -271,6 +292,11 @@
  "onyeka-okongwu": {
   "name": "Onyeka Okongwu",
   "why": "face crop shows the wrong thing or a tiny face"
+ },
+ "oscar-tshiebwe": {
+  "name": "Oscar Tshiebwe",
+  "why": "photo chosen by hand from Commons search",
+  "manual": true
  },
  "ousmane-dieng": {
   "name": "Ousmane Dieng",
