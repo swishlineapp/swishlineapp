@@ -124,8 +124,42 @@ def initials(name):
     return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper() if parts else "?"
 
 
+PHOTOS = {}   # player name -> (slug, credit) for free Wikimedia photos that passed review (see load_photos)
+
+
+def load_photos(root):
+    """Photos from scripts/fetch_photos.py, only those checked by eye (data/photos_ok.json)."""
+    PHOTOS.clear()
+    try:
+        db = json.loads((root / "data" / "photos.json").read_text(encoding="utf-8"))
+        ok = set(json.loads((root / "data" / "photos_ok.json").read_text(encoding="utf-8")))
+    except Exception:
+        return
+    seen = {}
+    for slug, rec in db.items():
+        if slug in ok and rec.get("file") and (root / "assets" / "ph" / f"{slug}.webp").exists():
+            seen.setdefault(rec["name"], []).append((slug, rec))
+    for name, recs in seen.items():
+        if len(recs) == 1:          # two players with the same name: no photo rather than the wrong one
+            PHOTOS[name] = recs[0]
+
+
+def photo_credit(name):
+    """'Photo: author, licence, via Wikimedia Commons' with links, or ''."""
+    if name not in PHOTOS:
+        return ""
+    _, r = PHOTOS[name]
+    lic = f'<a href="{E(r["licence_url"])}" target="_blank" rel="noopener license">{E(r["licence"])}</a>' if r.get("licence_url") else E(r["licence"])
+    return f'Photo: <a href="{E(r["src"])}" target="_blank" rel="noopener">{E(r["author"])}</a>, {lic}, via Wikimedia Commons'
+
+
 def avatar(name, team, size="md", num=""):
-    """Jersey number in team colour; initials only when the number is unknown."""
+    """Free-licensed photo when one passed review; otherwise jersey number in team colour (initials if no number)."""
+    if name in PHOTOS:
+        slug, r = PHOTOS[name]
+        px = {"sm": 34, "md": 44, "lg": 84, "xl": 116}.get(size, 44)
+        return (f'<img class="av av-{size} ph" style="--tc:{color(team)}" src="/assets/ph/{slug}.webp?v={E(r.get("checked", ""))}" '
+                f'alt="{E(name)}" width="{px}" height="{px}" loading="lazy" decoding="async">')
     num = str(num or "").strip()
     if num and len(num) <= 3:
         return f'<span class="av av-{size} jn" style="--tc:{color(team)}" title="#{E(num)}">{E(num)}</span>'
@@ -324,6 +358,7 @@ def page(title, body, description, model, depth=0, active="", root=None, canonic
       <a href="{root}accuracy/">Accuracy</a>
       <a href="{root}privacy/">Privacy</a>
       <a href="{root}responsible-gambling/">Play responsibly</a>
+      <a href="{root}photo-credits/">Photo credits</a>
       <a href="https://x.com/swishlineapp" target="_blank" rel="noopener">X</a>
       <a href="https://www.tiktok.com/@swishlineapp" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.instagram.com/swishlineapp" target="_blank" rel="noopener">Instagram</a>
@@ -579,6 +614,7 @@ def player_page(pl, model):
     {next_html}
     <div class="pacts"><a class="pbtn" href="../../compare/?a={model['links'][pl['id']]}">⇄ Compare</a>{f'<button class="pbtn" type="button" id="share">↗ Share</button><button class="pbtn fol" type="button" data-slug="{model["links"][pl["id"]]}">☆ Follow</button>' if accounts_cfg().get("enabled") else ''}</div>
     {'<p class="soc" id="soc-f" hidden></p>' if accounts_cfg().get("enabled") else ''}
+    {f'<p class="phcred">{photo_credit(pl["name"])}</p>' if pl["name"] in PHOTOS else ''}
   </div>
 </section>
 <div class="tiles">{tiles}</div>
@@ -1661,12 +1697,25 @@ def not_found_page(model):
 
 
 # --------------------------------------------------------------------- write
+def photo_credits_html(model):
+    """Every player photo on the site with its author and licence (CC BY and CC BY-SA ask for this)."""
+    rows = []
+    for name in sorted(PHOTOS, key=lambda n: n.split(" ")[-1] + n):
+        slug, r = PHOTOS[name]
+        rows.append(f'<li><a href="../players/{slug}/">{E(name)}</a>: {photo_credit(name)[len("Photo: "):]}</li>')
+    return (f"""<p>Player photos on swishline are free-licensed photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
+cropped and resized. They are used to illustrate the stats and don't mean that any player or photographer endorses swishline.
+Players without a suitable free photo are shown with their jersey number. Photographers who would like a photo credited differently or removed
+can write to <a href="mailto:swishlineapp@gmail.com">swishlineapp@gmail.com</a>.</p>
+<h2>Photos ({len(rows)})</h2><ul class="credits">{''.join(rows)}</ul>""")
+
+
 def write_site(model, root: Path):
     import math
     for t in model.get("trends", []) + model.get("near", []):
         pl = model["players"].get(t["player_id"])
         t["est"] = est_pct(pl, model, t["market"], math.ceil(t["line"])) if pl and t["market"] not in YESNO else None
-    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account", "accuracy", "top-calls", "community", "u"):
+    for folder in ("players", "games", "trends", "teams", "data/p", "compare", "about", "privacy", "responsible-gambling", "account", "accuracy", "top-calls", "community", "u", "photo-credits"):
         p = root / folder
         if p.exists():
             shutil.rmtree(p)
@@ -1676,6 +1725,7 @@ def write_site(model, root: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
 
+    load_photos(root)
     import track
     sm = track.summary(track.update(model, root, est_pct))
     w(root / "index.html", home_page(model, sm))
@@ -1694,6 +1744,7 @@ def write_site(model, root: Path):
     if acfg.get("enabled"):
         w(root / "account" / "index.html", account_page(model, acfg))
     w(root / "responsible-gambling" / "index.html", text_page(model, "responsible-gambling", "Play responsibly", "swishline is a stats site and takes no bets. If you do bet elsewhere, here is how to keep it safe and where to find help in Belgium and beyond.", RESPONSIBLE))
+    w(root / "photo-credits" / "index.html", text_page(model, "photo-credits", "Photo credits", "Credits and licences for the player photos on swishline. All are free-licensed photos from Wikimedia Commons.", photo_credits_html(model)))
     w(root / "404.html", not_found_page(model))
     base = "https://www.swishline.app/"
     urls = ["", "games/", "trends/", "teams/", "compare/"] + [f"teams/{t['slug']}/" for t in model.get("team_info", {}).values()] + ["top-calls/", "accuracy/", "community/", "about/", "privacy/", "responsible-gambling/"] + \

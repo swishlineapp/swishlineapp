@@ -931,3 +931,10 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .up-own{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 -8px;padding:12px 14px;border-radius:14px;background:var(--violet-soft,#efeaff);font-size:14px}
 .up-own span{flex:1;min-width:220px}.up-own.priv{background:var(--soft);border:1px dashed var(--line)}
 .up-priv{margin:4px 0 0}.acc-pubnote{margin:4px 0 2px}
+
+/* free-licensed player photos */
+img.av.ph{object-fit:cover;background:var(--tc);box-shadow:0 0 0 2px var(--tc)}
+.av-sm.ph{box-shadow:0 0 0 1.5px var(--tc)}
+.phcred{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.phcred a{color:inherit;text-decoration:underline;text-decoration-color:var(--line)}
+ul.credits{font-size:13px;line-height:1.6;padding-left:18px}
