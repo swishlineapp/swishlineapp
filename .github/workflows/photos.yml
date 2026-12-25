@@ -9,6 +9,10 @@ on:
         description: "Re-check every player (not only new ones)"
         type: boolean
         default: false
+      candidates:
+        description: "Search Commons for players without a photo (saves review candidates only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,13 +36,18 @@ jobs:
         run: pip install --quiet "pillow>=11,<13" numpy "opencv-python-headless==4.10.0.84"
 
       - name: Find and save photos
+        if: ${{ !inputs.candidates }}
         run: python scripts/fetch_photos.py ${{ inputs.all && '--all' || '' }}
+
+      - name: Search Commons for review candidates
+        if: ${{ inputs.candidates }}
+        run: python scripts/photo_candidates.py
 
       - name: Save photos to the repository
         run: |
           git config user.name "swishline-bot"
           git config user.email "swishline-bot@users.noreply.github.com"
-          git add assets/ph data/photos.json
+          git add assets/ph data/photos.json review
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

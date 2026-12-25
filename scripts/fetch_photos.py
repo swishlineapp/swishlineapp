@@ -158,6 +158,8 @@ def main():
     found = 0
     for slug, name in players:
         path = os.path.join(OUT_DIR, slug + ".webp")
+        if (block.get(slug) or {}).get("manual"):   # photo picked by hand (photo_candidates.py --promote): leave it alone
+            continue
         top_only = (block.get(slug) or {}).get("crop") == "top"   # reviewed: the face detector misses, a top crop is fine
         if slug in block and not top_only:
             db.pop(slug, None)
