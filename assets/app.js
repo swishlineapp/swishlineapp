@@ -350,9 +350,9 @@
   const P = JSON.parse(pdata.textContent);
   const nChart = () => (window.innerWidth < 360 ? 8 : window.innerWidth < 560 ? 10 : 20);
   const C = { date: 0, opp: 1, home: 2, min: 3, pts: 4, reb: 5, ast: 6, fg3m: 7, stl: 8, blk: 9, slug: 10, tov: 11, win: 12 };
-  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", stl: "STEALS", blk: "BLOCKS",
-                    dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE", pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", sb: "STL+BLK", tov: "TURNOVERS" };
-  const MAIN = ["pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "dd", "td"];   // always shown; the rest sit behind "More"
+  const MARKETS = { pts: "POINTS", reb: "REBOUNDS", ast: "ASSISTS", fg3m: "3-POINTERS", pra: "PTS+REB+AST", stl: "STEALS", blk: "BLOCKS", tov: "TURNOVERS",
+                    dd: "DOUBLE-DOUBLE", td: "TRIPLE-DOUBLE", pr: "PTS+REB", pa: "PTS+AST", ra: "REB+AST", sb: "STL+BLK" };
+  const MAIN = ["pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "tov", "dd", "td"];   // always shown; the rest sit behind "More"
   const COMBO = { pra: [C.pts, C.reb, C.ast], pr: [C.pts, C.reb], pa: [C.pts, C.ast], ra: [C.reb, C.ast], sb: [C.stl, C.blk] };
   const SAVEABLE = new Set(["pts", "reb", "ast", "fg3m", "pra", "stl", "blk", "sb", "pr", "pa", "ra", "tov"]);
   let moreOpen = false;

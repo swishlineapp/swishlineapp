@@ -888,6 +888,10 @@ def est_inputs(pl, model):
             if lg > 0 and n >= 3:
                 mu *= 1 + n / (n + EST["ko"]) * (o / lg - 1)
         mean = sum(vals) / len(vals)
+        if mean < 1.0:
+            # he averages under one of these a game (blocks for a guard, threes for a centre): a % for it says
+            # little, so no estimate (Arthur, Dec 25)
+            continue
         pv = sum((v - mean) ** 2 for v in vals) / len(vals)
         disp = pv / max(mean, 0.1)
         disp = (len(vals) * disp + EST["kd"] * EST["disp"][k]) / (len(vals) + EST["kd"])
@@ -901,7 +905,7 @@ def est_inputs(pl, model):
 def est_pct(pl, model, k, t):
     """Calibrated chance (0-100) that the player gets t or more of stat k in his next game."""
     inp = est_inputs(pl, model) if k in EST_STATS else None
-    if not inp:
+    if not inp or k not in inp:
         return None
     return round(100 * calibrate(nb_tail(inp[k][0], inp[k][1], t)))
 
@@ -1637,7 +1641,7 @@ ABOUT = """
 <h2>How the estimate works</h2>
 <p><span id="estimate"></span>The swishline estimate is the chance a player reaches a number in his next game. It combines his production per minute this season, his expected minutes (recent and season, only the games since he came back if he just returned from an absence, plus extra minutes when a regular teammate is listed as out), how much the opponent allows to his position, and how much his numbers usually swing from game to game.</p>
 <p>We tested it on every game since 20 November using only information from before each game: when it said 60–70%, it happened 64% of the time, and it beat both last-10 and season hit rates for every stat. A 70% estimate still misses 3 times in 10. It's a statistic, not a tip.</p>
-<p>Steals, blocks, turnovers and the two-stat combos (PTS+REB, PTS+AST, REB+AST, STL+BLK) were added in December and tested the same way on December's games: each one beat the last-10 hit rate. For steals, blocks and turnovers the estimate doesn't adjust for the opponent.</p>
+<p>Steals, blocks, turnovers and the two-stat combos (PTS+REB, PTS+AST, REB+AST, STL+BLK) were added in December and tested the same way on December's games: each one beat the last-10 hit rate. For steals, blocks and turnovers the estimate doesn't adjust for the opponent. When a player averages under one of a stat per game (blocks for most guards, threes for most centres), there's no estimate for that stat: a percentage would say very little.</p>
 <h2>What swishline is not</h2>
 <p>swishline is a stats and research site. We don't take bets, we don't sell picks, and nothing here is betting advice. A hit rate describes the past; it doesn't predict the future. If you bet, only bet what you can afford to lose, and only if you're of legal age: 21 in Belgium, and at least 18 in most other countries.</p>
 <h2 id="support">Help swishline stay free</h2>
