@@ -171,8 +171,7 @@
  },
  "derrick-jones-jr": {
   "name": "Derrick Jones Jr.",
-  "why": "face detector missed; the plain top crop passed review",
-  "crop": "top"
+  "why": "face too small in the crop"
  },
  "devin-booker": {
   "name": "Devin Booker",
