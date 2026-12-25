@@ -7,7 +7,7 @@ is frozen: nothing for that date changes again except the results.
 
 After the games, each call is graded from the box score: "hit", "miss", or "void" if he didn't play.
 
-The 10 calls the estimate is most sure about each night are marked as "Top calls" (rank 1-10).
+Each night the 5 strongest overs and the 5 strongest unders are marked as "Top calls" (rank 1-10).
 
 Files: data/track/<slate date>.json, one per night. Finished nights never change, so the history stays small.
 """
@@ -61,18 +61,26 @@ def _calls_for_slate(model, est_pct):
                 "po": p_over, "side": side, "c": p_over if side == "o" else 100 - p_over,
                 "v": None, "r": None,
             })
-    # top calls: most confident first; ties go to the bigger stat (points before rebounds ...), then name
+    # top calls: the 5 strongest overs and the 5 strongest unders (from Dec 25; unders come true more often
+    # against last-10 lines, so a pure top 10 was nearly all unders), one call per player, then ranked by
+    # confidence. If one side has fewer than 5, the other side fills the gap. Ties: bigger stat first, then name.
     order = {k: i for i, k in enumerate(STATS)}
     ranked = sorted(out, key=lambda x: (-x["c"], order[x["k"]], x["n"]))
-    seen = set()
-    rank = 0
-    for x in ranked:
-        if rank >= TOP_N:
+    seen, picked = set(), []
+    for side in ("o", "u"):
+        n = 0
+        for x in ranked:
+            if n >= TOP_N // 2:
+                break
+            if x["side"] != side or x["id"] in seen:
+                continue
+            seen.add(x["id"]); picked.append(x); n += 1
+    for x in ranked:                      # fill up if a side ran short
+        if len(picked) >= TOP_N:
             break
-        if x["id"] in seen:            # one call per player keeps the list varied
-            continue
-        seen.add(x["id"])
-        rank += 1
+        if x["id"] not in seen:
+            seen.add(x["id"]); picked.append(x)
+    for rank, x in enumerate(sorted(picked, key=lambda x: (-x["c"], order[x["k"]], x["n"])), 1):
         x["top"] = rank
     return out
 

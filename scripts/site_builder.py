@@ -1510,7 +1510,7 @@ def top_calls_page(model, sm):
           '<div class="tc-rec"><b>New</b><span>The record starts with the first night\'s results.</span></div>'
     body = f"""
 <section class="pagehead"><div class="eyebrow">{E(nice_date(model.get('slate_date')))}</div><h1>Top calls tonight</h1>
-<p class="muted">The 10 outcomes the swishline estimate is most sure about in tonight's games, one per player. They're chosen automatically from the stats, locked when the first game tips off, and graded after the games. No odds and no bookmakers: just what the numbers say.</p></section>
+<p class="muted">The 5 overs and 5 unders the swishline estimate is most sure about in tonight's games, one per player. They're chosen automatically from the stats, locked when the first game tips off, and graded after the games. No odds and no bookmakers: just what the numbers say.</p></section>
 {rec}
 <div class="tc-list">{rows}</div>
 {f'<section class="tc-bystat">{sec("Strongest calls by stat")}<p class="muted small">The 5 calls the estimate is most sure about for each stat. These aren\'t part of the top-10 record, but every one of them counts on the <a href="../accuracy/">accuracy page</a>.</p><div class="tc-stats">{bystat}</div></section>' if bystat else ''}
@@ -1518,7 +1518,7 @@ def top_calls_page(model, sm):
 <p class="muted small tc-foot">How sure the estimate is comes from each player's minutes, recent form, tonight's opponent and who's out. See <a href="../accuracy/">how accurate it has been</a> and <a href="../about/#estimate">how it works</a>. For fun and information only.</p>
 """
     return page("Top Calls Tonight: The NBA Stats Most Likely to Happen · swishline", body,
-                "The 10 player stats the swishline estimate is most sure about in tonight's NBA games, with a public record of how often they came true.",
+                "The 5 overs and 5 unders the swishline estimate is most sure about in tonight's NBA games, with a public record of how often they came true.",
                 model, 1, active="calls", canonical="top-calls/")
 
 
