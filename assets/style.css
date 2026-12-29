@@ -938,3 +938,7 @@ img.av.ph{object-fit:cover;background:var(--tc);box-shadow:0 0 0 2px var(--tc)}
 .phcred{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.4}
 .phcred a{color:inherit;text-decoration:underline;text-decoration-color:var(--line)}
 ul.credits{font-size:13px;line-height:1.6;padding-left:18px}
+
+/* username step */
+.acc-pick{border:1px solid var(--violet);border-radius:16px;padding:18px;margin-bottom:16px;background:var(--card)}
+.acc-pick h2{margin:0 0 6px;font-size:20px}

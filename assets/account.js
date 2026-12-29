@@ -12,6 +12,16 @@
     clear() { try { localStorage.removeItem(PENDING); } catch (e) {} },
   };
   const say = (el, text, bad) => { el.textContent = text; el.classList.toggle("bad", !!bad); };
+  /* usernames: same rules as the database (3-20 of a-z 0-9 _), no reserved or rude words */
+  const DEFAULT_HANDLE = /^user\d+$/;
+  const RUDE = /(fuck|shit|bitch|cunt|nigg|fag|whore|slut|dick|pussy|rape|nazi|hitler|porn|sex|kill)/i;
+  function handleProblem(h) {
+    if (!/^[a-z0-9_]{3,20}$/.test(h)) return "Username: 3 to 20 lowercase letters, numbers or _.";
+    if (/(swishline|admin|support|official|moderator|staff|nba)/.test(h) || DEFAULT_HANDLE.test(h)) return "That username is reserved, please pick another.";
+    if (RUDE.test(h)) return "Please keep your username friendly.";
+    return "";
+  }
+  const cleanHandle = el => { el.value = el.value.toLowerCase().replace(/[^a-z0-9_]/g, ""); };
 
   /* ---- founding members: the first 100 accounts keep a badge for good ---- */
   const FOUNDING = 100;
@@ -144,11 +154,10 @@
       const m = $("prof-msg");
       const dn = $("prof-dn").value.trim().replace(/\s+/g, " "), h = $("prof-h").value.trim(), num = $("prof-num").value.trim(), team = sel.value;
       if (dn.length > 30) return say(m, "Display name: 30 characters at most.", true);
-      if (h && !/^[a-z0-9_]{3,20}$/.test(h)) return say(m, "Handle: 3 to 20 lowercase letters, numbers or _.", true);
-      if (h && /(swishline|admin|support|official|moderator|staff|nba)/.test(h)) return say(m, "That handle is reserved, please pick another.", true);
+      if (handleProblem(h)) return say(m, handleProblem(h), true);
       if (BLOCK.test(dn) || BLOCK.test(h)) return say(m, "Please keep your name and handle friendly.", true);
       if (num && !/^\d{1,2}$/.test(num)) return say(m, "Jersey number: 0 to 99.", true);
-      const upd = { display_name: dn || null, handle: h || null, avatar_num: num || null, avatar_team: team || null };
+      const upd = { display_name: dn || null, handle: h, avatar_num: num || null, avatar_team: team || null };
       $("prof-save").disabled = true; say(m, "Saving…");
       const { error } = await sb.from("profiles").update(upd).eq("id", user.id);
       $("prof-save").disabled = false;
@@ -160,6 +169,12 @@
 
   /* ---- signed out ---- */
   const msg = $("acc-msg");
+  $("acc-handle").addEventListener("input", () => cleanHandle($("acc-handle")));
+  function needHandle() {
+    const p = handleProblem($("acc-handle").value.trim());
+    if (!p) return false;
+    say(msg, p, true); $("acc-handle").focus(); return true;
+  }
   function needAge() {
     if ($("acc-age").checked) return false;
     say(msg, "Please confirm you're of legal age first.", true);
@@ -169,19 +184,20 @@
   $("acc-form").addEventListener("submit", async e => {
     e.preventDefault();
     const email = $("acc-email").value.trim();
+    if (needHandle()) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(msg, "That email address doesn't look right.", true); return; }
     if (needAge()) return;
     const btn = $("acc-send"); btn.disabled = true; say(msg, "Sending…");
     const mkt = $("acc-mkt").checked;
-    store.set({ age_ok: true, marketing_opt_in: mkt, hide: $("acc-hide").checked });
+    store.set({ age_ok: true, marketing_opt_in: mkt, hide: $("acc-hide").checked, handle: $("acc-handle").value.trim() });
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: here, data: { age_ok: true, marketing_opt_in: mkt } } });
     btn.disabled = false;
     if (error) { say(msg, /rate/i.test(error.message) ? "Too many tries, please wait a minute and try again." : "Couldn't send the email: " + error.message, true); return; }
     say(msg, "Check your inbox: we sent a sign-in link to " + email + ". It works once, in this browser.");
   });
   $("acc-google").addEventListener("click", async () => {
-    if (needAge()) return;
-    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked, hide: $("acc-hide").checked });
+    if (needHandle() || needAge()) return;
+    store.set({ age_ok: true, marketing_opt_in: $("acc-mkt").checked, hide: $("acc-hide").checked, handle: $("acc-handle").value.trim() });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: here } });
     if (error) say(msg, "Google sign-in isn't available right now.", true);
   });
@@ -206,12 +222,37 @@
       if (pending.marketing_opt_in && !prof.marketing_opt_in) { upd.marketing_opt_in = true; upd.marketing_opt_in_at = new Date().toISOString(); }
       if (pending.hide && prof.is_public) { upd.is_public = false; upd.public_at = null; }
       if (Object.keys(upd).length) { await sb.from("profiles").update(upd).eq("id", user.id); Object.assign(prof, upd); }
+      // the username picked on the sign-up form (if it got taken meanwhile, they pick another below)
+      if (pending.handle && DEFAULT_HANDLE.test(prof.handle || "") && !handleProblem(pending.handle)) {
+        const { error } = await sb.from("profiles").update({ handle: pending.handle }).eq("id", user.id);
+        if (!error) prof.handle = pending.handle;
+      }
     }
     store.clear();
     if (!prof) { say(msg2, "Your account is being set up. Refresh in a moment.", true); return; }
+    // No username yet (account made before usernames were asked, or the one they picked was taken): ask for one first.
+    if (!prof.handle || DEFAULT_HANDLE.test(prof.handle)) {
+      const pick = $("acc-pick"), inp = $("pick-h"), pm = $("pick-msg");
+      pick.hidden = false; $("prof").hidden = true;
+      if (pending && pending.handle) say(pm, "@" + pending.handle + " was just taken, please pick another.", true);
+      inp.oninput = () => cleanHandle(inp);
+      inp.focus();
+      await new Promise(done => {
+        pick.onsubmit = async e => {
+          e.preventDefault();
+          const h = inp.value.trim(), p = handleProblem(h);
+          if (p) return say(pm, p, true);
+          $("pick-save").disabled = true; say(pm, "Saving…");
+          const { error } = await sb.from("profiles").update({ handle: h }).eq("id", user.id);
+          $("pick-save").disabled = false;
+          if (error) return say(pm, /duplicate|unique|23505/i.test(error.message + error.code) ? "@" + h + " is taken, try another." : "Couldn't save that, please try again.", true);
+          prof.handle = h; pick.hidden = true; $("prof").hidden = false; done();
+        };
+      });
+    }
     // Came here from a player's Follow button? Go back there now that they're signed in.
     let back = null; try { back = localStorage.getItem("sl-after-login"); localStorage.removeItem("sl-after-login"); } catch (e) {}
-    if (back && /^\/[a-z0-9\-\/]*$/.test(back)) { location.replace(back); return; }
+    if (back && /^\/[a-z0-9\-\/]*$/.test(back)) { try { localStorage.setItem("sl-handle", prof.handle); } catch (e) {} location.replace(back); return; }
     window.dispatchEvent(new Event("sl-member"));
     $("acc-no").textContent = "#" + prof.member_no;
     document.querySelectorAll(".acc-spots").forEach(x => x.remove());

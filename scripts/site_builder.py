@@ -1367,10 +1367,13 @@ def account_page(model, cfg):
       <li><b>Early-member offer.</b> If swishline ever adds paid features, members from now get a special deal.</li>
     </ul>
     <form id="acc-form" novalidate>
+      <label class="acc-lbl" for="acc-handle">Pick a username</label>
+      <div class="prof-at"><span>@</span><input class="acc-in" id="acc-handle" maxlength="20" autocapitalize="off" autocomplete="username" spellcheck="false" placeholder="e.g. hooper23" required></div>
+      <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _. It's your public name on swishline, and you can change it later.</p>
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
-      <p class="acc-fine acc-pubnote">Every member gets a public profile page with a username (you can change it). Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
+      <p class="acc-fine acc-pubnote">Every member gets a public profile page with this username. Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
       <label class="acc-chk"><input type="checkbox" id="acc-hide"> <span>Hide my saved lines, record and followed players. You can change this any time.</span></label>
       <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
       <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
@@ -1383,6 +1386,14 @@ def account_page(model, cfg):
     </form>
   </div>
   <div class="acc-box" id="acc-in" hidden>
+    <form class="acc-pick" id="acc-pick" hidden novalidate>
+      <h2>Choose your username</h2>
+      <p class="acc-fine">Everyone on swishline has one. It's shown on your profile and on the Community page instead of your email.</p>
+      <div class="prof-at"><span>@</span><input class="acc-in" id="pick-h" maxlength="20" autocapitalize="off" autocomplete="username" spellcheck="false" placeholder="e.g. hooper23" required></div>
+      <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _.</p>
+      <button class="acc-btn" type="submit" id="pick-save">Save username</button>
+      <p class="acc-msg" id="pick-msg" role="status"></p>
+    </form>
     <section class="prof" id="prof" data-teams="{teams}">
       <div class="prof-top">
         <span class="av av-lg jn prof-av" id="prof-av" style="--tc:#6D3BFF">?</span>

@@ -286,7 +286,8 @@
           (a.querySelector("span") || a).textContent = "Profile"; a.setAttribute("aria-label", "My profile"); a.classList.add("in");
           // signed in: the button opens the member's own profile page (settings are one tap away from there)
           const h = localStorage.getItem("sl-handle");
-          if (h && /^[a-z0-9_]{3,20}$/.test(h)) a.href = (document.body.dataset.root || "/") + "u/" + h;
+          // members still on a default "user1234" name go to the account page, which asks them to pick one
+          if (h && /^[a-z0-9_]{3,20}$/.test(h) && !/^user\d+$/.test(h)) a.href = (document.body.dataset.root || "/") + "u/" + h;
           break;
         }
       }
