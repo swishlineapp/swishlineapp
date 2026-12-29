@@ -818,6 +818,14 @@ th.sth:focus:not(:focus-visible){outline:none;background:transparent}
 .tc-n{white-space:nowrap;flex:none}
 .tc-dots{display:flex;gap:4px;flex:1}
 .tc-dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tc-day > summary{cursor:pointer;list-style:none}
+.tc-day > summary::-webkit-details-marker{display:none}
+.tc-day > summary:hover b{color:var(--violet)}
+.tc-chev{flex:none;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);margin:0 4px;transition:transform .15s}
+.tc-day[open] .tc-chev{transform:translateY(2px) rotate(-135deg)}
+.tc-daybody{padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.tc-gh{margin:12px 0 8px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tc-gh.hit{color:#16a34a}.tc-gh.miss{color:var(--bad)}
 .tc-dot.hit{background:#16a34a}.tc-dot.miss{background:#dc2626}.tc-dot.void{background:transparent;border:1.5px solid var(--line)}
 .tc-foot{margin-top:18px;max-width:760px}
 .acc-big{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}

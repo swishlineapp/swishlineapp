@@ -1503,12 +1503,17 @@ def _pct(x):
     return f"{round(x)}%"
 
 
-def tc_row(model, c, pre="../", rank=True):
+def tc_row(model, c, pre="../", rank=True, past=False):
     pl = model["players"].get(c["id"]) or {}
     res = {"hit": '<span class="tc-r hit">✓</span>', "miss": '<span class="tc-r miss">✗</span>', "void": '<span class="tc-r void">–</span>'}.get(c["r"], "")
-    val = f'<small>{c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}</small>' if c["v"] is not None else ""
+    val = f'<small>{c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}</small>' if c["v"] is not None and not past else ""
+    if past:
+        got = ("Didn't play" if c["r"] == "void" else f'had {c["v"]} {E(SHORT_LABEL.get(c["k"], ""))}' if c["v"] is not None else "result soon")
+        sub = f'{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {got}'
+    else:
+        sub = f'{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {E(_l10(model, c))}'
     return (f'<a class="tc-row" href="{pre}{call_link(c)}">{f"""<span class="tc-k">{c["top"]}</span>""" if rank and c.get("top") else ""}{avatar(c["n"], c["t"], "sm", pl.get("num"))}'
-            f'<span class="tc-main"><b>{E(c["n"])}</b><span>{E(call_text(c))}</span><small>{E(c["t"])} {"vs" if c["h"] else "@"} {E(c["o"])} · {E(_l10(model, c))}</small></span>'
+            f'<span class="tc-main"><b>{E(c["n"])}</b><span>{E(call_text(c))}</span><small>{sub}</small></span>'
             f'<span class="tc-p">{c["c"]}%</span>{res}{val}</a>')
 
 
@@ -1554,8 +1559,14 @@ def top_calls_page(model, sm):
         if not t:
             continue
         marks = "".join(f'<span class="tc-dot {c["r"] or "wait"}" title="{E(c["n"])}: {E(call_text(c))}{(" · " + str(c["v"])) if c["v"] is not None else ""}"></span>' for c in t)
-        past += (f'<div class="tc-past"><b>{E(date.fromisoformat(d["date"]).strftime("%a %-d %b"))}</b><span class="tc-dots">{marks}</span>'
-                 f'<span class="tc-n">{sum(c["r"] == "hit" for c in g)} of {len(g)}</span></div>')
+        groups = ""
+        for r, title in (("hit", "Came true"), ("miss", "Didn't come true"), ("void", "Didn't play"), (None, "Waiting for the result")):
+            xs = [c for c in t if c["r"] == r]
+            if xs:
+                groups += f'<h4 class="tc-gh {r or "wait"}">{title} · {len(xs)}</h4><div class="tc-list">{"".join(tc_row(model, c, rank=False, past=True) for c in xs)}</div>'
+        past += (f'<details class="tc-day"><summary class="tc-past"><b>{E(date.fromisoformat(d["date"]).strftime("%a %-d %b"))}</b><span class="tc-dots">{marks}</span>'
+                 f'<span class="tc-n">{sum(c["r"] == "hit" for c in g)} of {len(g)}</span><span class="tc-chev" aria-hidden="true"></span></summary>'
+                 f'<div class="tc-daybody">{groups}</div></details>')
     rec = (f'<div class="tc-rec"><b>{sm["top_hits"]} of {sm["top_n"]}</b><span>top calls came true{f" ({_pct(100 * sm["top_hits"] / sm["top_n"])})" if sm["top_n"] else ""}'
            f'{f" since {E(nice_date(sm["since"]))}" if sm["since"] else ""}</span></div>') if sm["top_n"] else \
           '<div class="tc-rec"><b>New</b><span>The record starts with the first night\'s results.</span></div>'
@@ -1565,7 +1576,7 @@ def top_calls_page(model, sm):
 {rec}
 <div class="tc-list">{rows}</div>
 {f'<section class="tc-bystat">{sec("Strongest calls by stat")}<p class="muted small">The 5 calls the estimate is most sure about for each stat. These aren\'t part of the top-10 record, but every one of them counts on the <a href="../accuracy/">accuracy page</a>.</p><div class="tc-stats">{bystat}</div></section>' if bystat else ''}
-{f'<section class="tc-hist">{sec("Earlier nights")}{past}</section>' if past else ''}
+{f'<section class="tc-hist">{sec("Earlier nights")}<p class="muted small">Tap a night to see every call and how it ended.</p>{past}</section>' if past else ''}
 <p class="muted small tc-foot">How sure the estimate is comes from each player's minutes, recent form, tonight's opponent and who's out. See <a href="../accuracy/">how accurate it has been</a> and <a href="../about/#estimate">how it works</a>. For fun and information only.</p>
 """
     return page("Top Calls Tonight: The NBA Stats Most Likely to Happen · swishline", body,
