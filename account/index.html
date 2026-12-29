@@ -46,8 +46,8 @@
 </header>
 <div class="ticker"><div class="wrap tk-in"><div class="tk-track"><span class="tk-sep first tn">Tonight</span><a class="tk" href="../games/2026-12-28-nop-at-tor/" data-live="NOP-TOR" data-day="2026-12-28">
         <span class="tk-t"><time datetime="2026-12-29T00:30:00.000Z" data-t="2026-12-29T00:30:00.000Z" data-fmt="time">7:30 PM ET</time></span>
-        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#0C2340">NOP</span><em>8-25</em></span>
-        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#CE1141">TOR</span><em>12-19</em></span></a><a class="tk" href="../games/2026-12-28-cle-at-bos/" data-live="CLE-BOS" data-day="2026-12-28">
+        <span class="tk-r" data-side="away"><span class="tb " style="--tc:#0C2340">NOP</span><em>8-26</em></span>
+        <span class="tk-r" data-side="home"><span class="tb " style="--tc:#CE1141">TOR</span><em>13-19</em></span></a><a class="tk" href="../games/2026-12-28-cle-at-bos/" data-live="CLE-BOS" data-day="2026-12-28">
         <span class="tk-t"><time datetime="2026-12-29T01:00:00.000Z" data-t="2026-12-29T01:00:00.000Z" data-fmt="time">8:00 PM ET</time></span>
         <span class="tk-r" data-side="away"><span class="tb " style="--tc:#860038">CLE</span><em>15-17</em></span>
         <span class="tk-r" data-side="home"><span class="tb " style="--tc:#007A33">BOS</span><em>24-8</em></span></a><a class="tk" href="../games/2026-12-28-gsw-at-phx/" data-live="GSW-PHX" data-day="2026-12-28">
@@ -92,10 +92,13 @@
       <li><b>Early-member offer.</b> If swishline ever adds paid features, members from now get a special deal.</li>
     </ul>
     <form id="acc-form" novalidate>
+      <label class="acc-lbl" for="acc-handle">Pick a username</label>
+      <div class="prof-at"><span>@</span><input class="acc-in" id="acc-handle" maxlength="20" autocapitalize="off" autocomplete="username" spellcheck="false" placeholder="e.g. hooper23" required></div>
+      <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _. It's your public name on swishline, and you can change it later.</p>
       <label class="acc-lbl" for="acc-email">Email</label>
       <input class="acc-in" id="acc-email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label class="acc-chk"><input type="checkbox" id="acc-age"> <span>I'm of legal age to gamble where I live (21 in Belgium, at least 18 elsewhere).</span></label>
-      <p class="acc-fine acc-pubnote">Every member gets a public profile page with a username (you can change it). Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
+      <p class="acc-fine acc-pubnote">Every member gets a public profile page with this username. Your saved lines, record and followed players show there and on the <a href="../community/">Community</a> page, unless you hide them. Your email is never shown.</p>
       <label class="acc-chk"><input type="checkbox" id="acc-hide"> <span>Hide my saved lines, record and followed players. You can change this any time.</span></label>
       <label class="acc-chk"><input type="checkbox" id="acc-mkt"> <span>Email me when swishline launches paid features, with my early-member offer. Optional, unsubscribe any time.</span></label>
       <button class="acc-btn" type="submit" id="acc-send">Email me a sign-in link</button>
@@ -108,6 +111,14 @@
     </form>
   </div>
   <div class="acc-box" id="acc-in" hidden>
+    <form class="acc-pick" id="acc-pick" hidden novalidate>
+      <h2>Choose your username</h2>
+      <p class="acc-fine">Everyone on swishline has one. It's shown on your profile and on the Community page instead of your email.</p>
+      <div class="prof-at"><span>@</span><input class="acc-in" id="pick-h" maxlength="20" autocapitalize="off" autocomplete="username" spellcheck="false" placeholder="e.g. hooper23" required></div>
+      <p class="acc-fine">3 to 20 characters: lowercase letters, numbers and _.</p>
+      <button class="acc-btn" type="submit" id="pick-save">Save username</button>
+      <p class="acc-msg" id="pick-msg" role="status"></p>
+    </form>
     <section class="prof" id="prof" data-teams="{&quot;ATL&quot;: &quot;#E03A3E&quot;, &quot;BKN&quot;: &quot;#2b2b2b&quot;, &quot;BOS&quot;: &quot;#007A33&quot;, &quot;CHA&quot;: &quot;#1D1160&quot;, &quot;CHI&quot;: &quot;#CE1141&quot;, &quot;CLE&quot;: &quot;#860038&quot;, &quot;DAL&quot;: &quot;#00538C&quot;, &quot;DEN&quot;: &quot;#0E2240&quot;, &quot;DET&quot;: &quot;#C8102E&quot;, &quot;GSW&quot;: &quot;#1D428A&quot;, &quot;HOU&quot;: &quot;#CE1141&quot;, &quot;IND&quot;: &quot;#002D62&quot;, &quot;LAC&quot;: &quot;#C8102E&quot;, &quot;LAL&quot;: &quot;#552583&quot;, &quot;MEM&quot;: &quot;#5D76A9&quot;, &quot;MIA&quot;: &quot;#98002E&quot;, &quot;MIL&quot;: &quot;#00471B&quot;, &quot;MIN&quot;: &quot;#0C2340&quot;, &quot;NOP&quot;: &quot;#0C2340&quot;, &quot;NYK&quot;: &quot;#F58426&quot;, &quot;OKC&quot;: &quot;#007AC1&quot;, &quot;ORL&quot;: &quot;#0077C0&quot;, &quot;PHI&quot;: &quot;#006BB6&quot;, &quot;PHX&quot;: &quot;#1D1160&quot;, &quot;POR&quot;: &quot;#E03A3E&quot;, &quot;SAC&quot;: &quot;#5A2D81&quot;, &quot;SAS&quot;: &quot;#6b7378&quot;, &quot;TOR&quot;: &quot;#CE1141&quot;, &quot;UTA&quot;: &quot;#002B5C&quot;, &quot;WAS&quot;: &quot;#002B5C&quot;}">
       <div class="prof-top">
         <span class="av av-lg jn prof-av" id="prof-av" style="--tc:#6D3BFF">?</span>
