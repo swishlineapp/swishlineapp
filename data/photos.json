@@ -1069,18 +1069,6 @@
   "src": "https://commons.wikimedia.org/wiki/File:Derik_Queen_(54424016534)_(cropped).jpg",
   "taken": "2025-03-31"
  },
- "derrick-jones-jr": {
-  "author": "All-Pro Reels",
-  "checked": "2026-12-25",
-  "crop": "top",
-  "file": "Derrick_Jones_Jr_2022.jpg",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "name": "Derrick Jones Jr.",
-  "page": "Derrick Jones Jr.",
-  "src": "https://commons.wikimedia.org/wiki/File:Derrick_Jones_Jr_2022.jpg",
-  "taken": "2022-01-01"
- },
  "derrick-white": {
   "author": "The White House",
   "checked": "2026-12-25",
@@ -1169,6 +1157,12 @@
   "page": "Donovan Clingan",
   "src": "https://commons.wikimedia.org/wiki/File:Donovan_Clingan_White_House_(cropped).jpg",
   "taken": "2023-05-26"
+ },
+ "donte-divincenzo": {
+  "checked": "2027-01-01",
+  "file": null,
+  "name": "Donte DiVincenzo",
+  "skipped": "no clear face"
  },
  "dorian-finney-smith": {
   "checked": "2026-12-25",
@@ -3469,6 +3463,11 @@
   "page": "Quinten Post",
   "src": "https://commons.wikimedia.org/wiki/File:Quinten_Post_(cropped).jpg",
   "taken": "2024-03-13"
+ },
+ "rafael-castro": {
+  "checked": "2027-01-01",
+  "file": null,
+  "name": "Rafael Castro"
  },
  "rasheer-fleming": {
   "checked": "2026-12-25",
